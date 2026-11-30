@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Minimal static file server for previewing the web pages locally.
-// Serves the repository root so web/ can fetch files from content/.
+// Minimal static file server for previewing the app in a browser.
+// Serves web/ at the site root and content/ at /content/, the same layout
+// the desktop app is built with (see tools/build-web.mjs).
 //
-// Usage: node tools/serve.mjs [port]   then open http://localhost:8000/web/
+// Usage: node tools/serve.mjs [port]   then open http://localhost:8000/
 
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -25,12 +26,10 @@ const types = {
 
 createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
-  if (url.pathname === "/") {
-    res.writeHead(302, { Location: "/web/" }).end();
-    return;
-  }
-  let path = resolve(join(root, decodeURIComponent(url.pathname)));
-  if (path !== root && !path.startsWith(root + sep)) {
+  const pathname = decodeURIComponent(url.pathname);
+  const base = pathname.startsWith("/content/") ? root : join(root, "web");
+  let path = resolve(join(base, pathname));
+  if (path !== base && !path.startsWith(base + sep)) {
     res.writeHead(403).end("Forbidden");
     return;
   }
@@ -46,5 +45,5 @@ createServer(async (req, res) => {
     res.writeHead(404).end("Not found");
   }
 }).listen(port, "127.0.0.1", () => {
-  console.log(`Serving ${root}\nOpen http://localhost:${port}/web/`);
+  console.log(`Serving ${root}\nOpen http://localhost:${port}/`);
 });

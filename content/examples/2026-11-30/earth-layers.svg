@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="t">
   <title id="t">Cross-section of Earth's layers</title>
-  <rect width="640" height="360" fill="#fbf7ee"/>
+  <rect width="640" height="360" fill="#f4f6fb"/>
   <g transform="translate(200 180)">
     <circle r="160" fill="#8a6b4f"/>
     <circle r="150" fill="#c96a4a"/>
     <circle r="95" fill="#e0a24a"/>
     <circle r="55" fill="#f2d16b"/>
-    <path d="M0 0 L160 0 A160 160 0 0 0 0 -160 Z" fill="#fbf7ee"/>
+    <path d="M0 0 L160 0 A160 160 0 0 0 0 -160 Z" fill="#f4f6fb"/>
     <path d="M0 0 L160 0 A160 160 0 0 0 0 -160 Z" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
   </g>
   <g font-family="Georgia, serif" font-size="17" fill="#1a1a1a">

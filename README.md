@@ -3,8 +3,8 @@
 A daily app with two parts: a short briefing on world events, and a guided lesson on one new topic each day.
 
 ## Platforms
-- Desktop: Windows, Linux, macOS
-- Mobile: iPhone (iOS), Samsung / Android
+- Now: desktop app for Windows and macOS, plus Linux at no extra cost
+- Later: iPhone (iOS) and Samsung / Android, from the same codebase
 - Goal: one shared codebase across all platforms where possible
 
 ## Tab 1: World Today
@@ -52,8 +52,10 @@ Each day the app picks one topic and teaches it as a short sequence of pages.
 - Clean, professional, article-style typography that is easy to read on a phone
 
 **Colours:**
-- Primary: black and white; a slight cream for elements that need to stand out gently
-- Secondary: a medium blue and a medium red (neither dark nor bright), used sparingly for emphasis
+- Primary: black and white, with cream used only rarely
+- Blue `#7195e3` for main interactive elements: progress, buttons, citations, selected navigation, key terms
+- Red `#e66855` for moments that need extra pop: the top story, the final step, lesson completion
+- Fills use dark text (white text on these colours is too low-contrast); small coloured text on white uses deeper shades `#3f6bc9` and `#c24a37`
 
 ## Open questions
 - Tech stack and cross-platform framework
@@ -82,9 +84,9 @@ Requires Node.js 18 or later.
 ```bash
 npm install
 npm run validate   # check every file under content/ against the schemas
-npm run serve      # preview at http://localhost:8000/web/
+npm run serve      # preview at http://localhost:8000/
 ```
 
 The validator also checks what a schema can't express: every cited source exists, sections cite at least two publishers, and Daily Learn pages are in the right order.
 
-The preview pages in `web/` are plain HTML, CSS and JavaScript with no build step. They need to be served over HTTP (not opened as files) because they load the JSON with `fetch`. Add `?date=YYYY-MM-DD` to load another folder from `content/examples/`. Lesson progress is saved in the browser; clear site data to start again.
+The app's pages in `web/` are plain HTML, CSS and JavaScript with no build step. The preview server serves `web/` at the site root and `content/` at `/content/`. Pages need to be served over HTTP (not opened as files) because they load the JSON with `fetch`. The layout is desktop-first (sidebar navigation) and switches to a phone layout with a bottom tab bar below 900px wide. Add `?date=YYYY-MM-DD` to load another folder from `content/examples/`. Lesson progress is saved in the browser; clear site data to start again.

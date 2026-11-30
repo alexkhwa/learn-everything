@@ -10,7 +10,7 @@ export function selectedDate() {
 
 /** Folder holding one day's files. Image paths in the JSON are relative to it. */
 export function contentBase(date) {
-  return new URL(`../content/examples/${date}/`, location.href);
+  return new URL(`content/examples/${date}/`, location.href);
 }
 
 export async function loadContent(kind, date = selectedDate()) {
@@ -116,7 +116,7 @@ export function showError(el, err) {
   el.innerHTML = `<div class="wrap load-error">
     <p><strong>Couldn't load today's content.</strong></p>
     <p>${esc(err.message)}</p>
-    <p>Pages must be served over HTTP, not opened as files. From the repository root run <code>npm run serve</code> and open <code>http://localhost:8000/web/</code>.</p>
+    <p>Pages must be served over HTTP, not opened as files. From the repository root run <code>npm run serve</code> and open <code>http://localhost:8000/</code>.</p>
   </div>`;
 }
 
@@ -129,4 +129,42 @@ export function carryDate() {
     u.searchParams.set("date", q);
     a.href = u.pathname + u.search;
   });
+}
+
+// ---------- App navigation ----------
+
+const ICONS = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>',
+  world: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
+  learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>',
+};
+export { ICONS };
+
+const NAV = [
+  { id: "home", href: "index.html", label: "Today", icon: "home" },
+  { id: "world-today", href: "world-today.html", label: "World Today", icon: "world" },
+  { id: "daily-learn", href: "daily-learn.html", label: "Daily Learn", icon: "learn" },
+];
+
+/** Render the desktop sidebar and phone tab bar. `active` is a NAV id. */
+export function mountNav(active) {
+  const date = selectedDate();
+  const link = (n, cls) =>
+    `<a class="${cls}" href="${n.href}" data-keep-date${n.id === active ? ' aria-current="page"' : ""}>${ICONS[n.icon]}<span>${esc(n.label)}</span></a>`;
+
+  const sidebar = document.createElement("aside");
+  sidebar.className = "sidebar";
+  sidebar.innerHTML = `
+    <a class="brand" href="index.html" data-keep-date><span class="brand-mark">L</span>Learn Everything</a>
+    <nav aria-label="Main">${NAV.map((n) => link(n, "nav-item")).join("")}</nav>
+    <div class="sidebar-foot">${esc(formatDate(date, { weekday: "short", day: "numeric", month: "short", year: "numeric" }))}</div>`;
+  document.body.prepend(sidebar);
+
+  const tabbar = document.createElement("footer");
+  tabbar.className = "tabbar";
+  tabbar.innerHTML = `<nav aria-label="Tabs">${NAV.map((n) => link(n, "")).join("")}</nav>`;
+  document.body.append(tabbar);
+
+  document.body.classList.add("app", "has-tabbar");
+  carryDate();
 }

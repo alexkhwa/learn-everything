@@ -8,6 +8,7 @@ const backBtn = document.getElementById("back");
 const continueBtn = document.getElementById("continue");
 const hint = document.getElementById("hint");
 const action = document.getElementById("action");
+const countEl = document.getElementById("count");
 
 // Space covered by the fixed Continue bar; the "bottom" of a page is above it.
 const actionHeight = () => action.getBoundingClientRect().height;
@@ -124,6 +125,7 @@ function buildProgress() {
 }
 
 function updateProgress(scrollFraction = 0) {
+  countEl.textContent = finished ? "Done" : `${state.current + 1}/${doc.pages.length}`;
   progressEl.querySelectorAll("button").forEach((b, i) => {
     let p = 0;
     if (finished || state.done.has(i)) p = 1;
@@ -150,16 +152,19 @@ function scrollFraction() {
 function updateAction() {
   const last = state.current === doc.pages.length - 1;
   const unlocked = state.done.has(state.current);
+  const keys = `<span class="kbd-hint"><kbd>←</kbd> back · <kbd>→</kbd> continue</span>`;
   if (finished) {
     continueBtn.disabled = false;
+    continueBtn.classList.remove("red");
     continueBtn.textContent = "Back to home";
-    hint.textContent = "";
+    hint.innerHTML = "";
     return;
   }
   const wasDisabled = continueBtn.disabled;
   continueBtn.disabled = !unlocked;
+  continueBtn.classList.toggle("red", last);
   continueBtn.textContent = last ? "Finish lesson" : state.current === 0 ? "Let's begin" : "Continue";
-  hint.textContent = unlocked ? "" : "Read to the end of the page to continue";
+  hint.innerHTML = unlocked ? keys : "Read to the end of the page to continue";
   if (wasDisabled && unlocked) {
     continueBtn.classList.remove("unlocked");
     void continueBtn.offsetWidth;

@@ -6,32 +6,16 @@
   <title>World Today</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="has-tabbar">
-  <header class="topbar">
-    <div class="wrap">
-      <a class="icon-btn" href="index.html" data-keep-date aria-label="Home" style="margin-left:-10px">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      </a>
-      <span class="topbar-title">World Today</span>
-      <span class="topbar-meta" id="meta"></span>
-    </div>
-  </header>
-
-  <main id="app"></main>
-
-  <footer class="tabbar">
-    <nav aria-label="Tabs">
-      <a href="world-today.html" data-keep-date aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
-        World Today
-      </a>
-      <a href="daily-learn.html" data-keep-date>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>
-        Daily Learn
-      </a>
-    </nav>
-  </footer>
-
+<body>
+  <div class="app-main">
+    <header class="topbar mobile-only">
+      <div class="wrap">
+        <span class="topbar-title">World Today</span>
+        <span class="topbar-meta" id="meta"></span>
+      </div>
+    </header>
+    <main id="app" class="wt-page"></main>
+  </div>
   <script type="module" src="world-today.js"></script>
 </body>
 </html>

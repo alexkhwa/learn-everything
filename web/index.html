@@ -7,39 +7,45 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="wrap">
-    <header class="home-hero">
-      <div class="eyebrow" id="today">Today</div>
-      <h1 class="display">Learn Everything</h1>
-      <p class="lede">A short look at the world, and one new idea, every day.</p>
-    </header>
+  <main class="app-main home">
+    <div class="wrap">
+      <header class="home-hero">
+        <div class="eyebrow blue" id="today">Today</div>
+        <h1 class="display">Good to see you.</h1>
+        <p class="lede">A short look at the world, and one new idea, every day.</p>
+      </header>
 
-    <div class="home-cards">
-      <a class="home-card" href="world-today.html" data-keep-date>
-        <div class="eyebrow">Tab 1 · World Today</div>
-        <h2 id="wt-headline">Today's briefing</h2>
-        <p id="wt-desc">Eight short sections on world events, each linked to its sources.</p>
-        <span class="go">Read the briefing <span aria-hidden="true">→</span></span>
-      </a>
+      <div class="home-cards">
+        <a class="home-card" href="world-today.html" data-keep-date>
+          <span class="card-icon" data-icon="world"></span>
+          <div class="eyebrow">World Today</div>
+          <h2 id="wt-headline">Today's briefing</h2>
+          <p id="wt-desc">Eight short sections on world events, each linked to its sources.</p>
+          <span class="go">Read the briefing <span aria-hidden="true">→</span></span>
+        </a>
 
-      <a class="home-card featured" href="daily-learn.html" data-keep-date>
-        <div class="eyebrow">Tab 2 · Daily Learn</div>
-        <h2 id="dl-title">Today's lesson</h2>
-        <p id="dl-desc">One topic, taught as a short journey of pages.</p>
-        <span class="go" id="dl-go">Start learning <span aria-hidden="true">→</span></span>
-      </a>
+        <a class="home-card featured" href="daily-learn.html" data-keep-date>
+          <span class="badge" id="dl-badge">New today</span>
+          <span class="card-icon" data-icon="learn"></span>
+          <div class="eyebrow">Daily Learn</div>
+          <h2 id="dl-title">Today's lesson</h2>
+          <p id="dl-desc">One topic, taught as a short journey of pages.</p>
+          <span class="go" id="dl-go">Start learning <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+
+      <p class="home-foot">
+        Showing the example files in <code>content/examples/</code>.
+        Add <code>?date=YYYY-MM-DD</code> to the address to view another day's folder.
+      </p>
     </div>
-
-    <p class="home-foot">
-      Local preview of the example files in <code>content/examples/</code>.
-      Add <code>?date=YYYY-MM-DD</code> to view another day's folder.
-    </p>
   </main>
 
   <script type="module">
-    import { loadContent, formatDate, selectedDate, esc, carryDate } from "./common.js";
+    import { loadContent, formatDate, selectedDate, mountNav, ICONS } from "./common.js";
 
-    carryDate();
+    mountNav("home");
+    document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon]));
     const date = selectedDate();
     document.getElementById("today").textContent = formatDate(date);
 
@@ -53,10 +59,17 @@
       document.getElementById("dl-title").textContent = doc.topic.title;
       document.getElementById("dl-desc").textContent =
         `${doc.topic.subtitle ? doc.topic.subtitle + " · " : ""}${doc.pages.length} pages · ${doc.topic.estimatedMinutes} min`;
+      const go = document.getElementById("dl-go");
+      const badge = document.getElementById("dl-badge");
       try {
         const saved = JSON.parse(localStorage.getItem(`le:learn:${doc.date}:${doc.topic.id}`) || "null");
-        if (saved?.completed) document.getElementById("dl-go").innerHTML = `Completed ✓ · Review <span aria-hidden="true">→</span>`;
-        else if (saved?.furthest > 0) document.getElementById("dl-go").innerHTML = `Continue lesson <span aria-hidden="true">→</span>`;
+        if (saved?.completed) {
+          go.innerHTML = `Review the lesson <span aria-hidden="true">→</span>`;
+          badge.textContent = "Completed ✓";
+        } else if (saved?.furthest > 0) {
+          go.innerHTML = `Continue lesson <span aria-hidden="true">→</span>`;
+          badge.textContent = "In progress";
+        }
       } catch {}
     }).catch(() => {});
   </script>
