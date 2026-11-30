@@ -6,10 +6,15 @@
   "description": "Daily World Today briefing and Daily Learn lesson.",
   "scripts": {
     "validate": "node tools/validate.mjs",
-    "serve": "node tools/serve.mjs"
+    "serve": "node tools/serve.mjs",
+    "build:web": "node tools/build-web.mjs",
+    "tauri": "tauri",
+    "app:dev": "tauri dev",
+    "app:build": "tauri build"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "@tauri-apps/cli": "2.12.4"
   }
 }

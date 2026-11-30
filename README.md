@@ -58,7 +58,6 @@ Each day the app picks one topic and teaches it as a short sequence of pages.
 - Fills use dark text (white text on these colours is too low-contrast); small coloured text on white uses deeper shades `#3f6bc9` and `#c24a37`
 
 ## Open questions
-- Tech stack and cross-platform framework
 - Where news and topics come from (news APIs, RSS feeds, etc.)
 - How summaries and lessons are generated (e.g. an AI model via API) and what that costs
 - Format of the middle Daily Learn pages (for now: titled lists of content blocks)
@@ -78,6 +77,11 @@ Example files are in `content/examples/2026-11-30/`. The World Today example is 
 ## Status
 Planning stage. Content schemas, example files and a web preview exist; the app itself is not built yet.
 
+## Tech stack
+- **App pages:** plain HTML, CSS and JavaScript in `web/`, no framework or build step
+- **Desktop app:** [Tauri 2](https://tauri.app) in `src-tauri/`. It wraps the same pages in a native window using the system's web engine (Edge WebView2 on Windows, WebKit on macOS and Linux), so installers stay small. Tauri can also build iOS and Android apps from the same code later.
+- No accounts or paid services are needed to build or run the app.
+
 ## How to run
 Requires Node.js 18 or later.
 
@@ -90,3 +94,21 @@ npm run serve      # preview at http://localhost:8000/
 The validator also checks what a schema can't express: every cited source exists, sections cite at least two publishers, and Daily Learn pages are in the right order.
 
 The app's pages in `web/` are plain HTML, CSS and JavaScript with no build step. The preview server serves `web/` at the site root and `content/` at `/content/`. Pages need to be served over HTTP (not opened as files) because they load the JSON with `fetch`. The layout is desktop-first (sidebar navigation) and switches to a phone layout with a bottom tab bar below 900px wide. Add `?date=YYYY-MM-DD` to load another folder from `content/examples/`. Lesson progress is saved in the browser; clear site data to start again.
+
+### Desktop app
+Building the app on your own computer needs, in addition to Node.js:
+- [Rust](https://rustup.rs) (free, no account)
+- Windows: Microsoft C++ Build Tools ("Desktop development with C++"). WebView2 is already part of Windows 10 and 11.
+- macOS: Xcode Command Line Tools (`xcode-select --install`; a free Apple ID is not needed for this)
+- Linux: the WebKitGTK packages listed in [Tauri's prerequisites](https://v2.tauri.app/start/prerequisites/)
+
+```bash
+npm run app:dev     # open the app in a window, reloading on changes
+npm run app:build   # build an installer for the current platform
+```
+
+Installers end up in `src-tauri/target/release/bundle/`. A Mac app can only be built on a Mac, so the GitHub Actions workflow in `.github/workflows/desktop.yml` builds all three platforms in the cloud. Download the results from the run's **Artifacts** section in the repository's Actions tab.
+
+The builds are not code-signed, which costs money and isn't needed for personal use. The first time you open the app:
+- **Windows:** SmartScreen may say it protected your PC. Click **More info**, then **Run anyway**.
+- **macOS:** the app is blocked because the developer can't be verified. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. Alternatively, run `xattr -dr com.apple.quarantine "/Applications/Learn Everything.app"` once.

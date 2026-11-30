@@ -168,3 +168,16 @@ export function mountNav(active) {
   document.body.classList.add("app", "has-tabbar");
   carryDate();
 }
+
+// ---------- Desktop app integration ----------
+
+// Inside the Tauri desktop app, open external links in the system browser
+// rather than inside the app window. In a normal browser this does nothing.
+if (window.__TAURI__?.opener) {
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[target="_blank"]');
+    if (!a || !/^https?:/.test(a.href)) return;
+    e.preventDefault();
+    window.__TAURI__.opener.openUrl(a.href);
+  });
+}
