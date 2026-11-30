@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-11-30",
+  "edition": "global",
+  "generatedAt": "2026-11-30T05:00:00Z",
+  "generator": { "method": "manual", "reviewed": true },
+  "sample": true,
+  "topic": {
+    "id": "plate-tectonics",
+    "title": "Plate Tectonics",
+    "subtitle": "Why continents drift, mountains rise and the ground shakes",
+    "subject": "earth-science",
+    "tags": ["geology", "earthquakes", "volcanoes"],
+    "difficulty": "beginner",
+    "estimatedMinutes": 8
+  },
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "The ground beneath you is moving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Right now, the continent you are sitting on is drifting. It moves only a few centimetres a year, about as fast as your fingernails grow, but over millions of years that is enough to open oceans and push up mountain ranges."
+        },
+        {
+          "type": "paragraph",
+          "text": "The theory that explains this is called **plate tectonics**. It is one of the big ideas of modern science, and it ties together earthquakes, volcanoes, mountains and the shape of the continents.",
+          "sourceIds": ["usgs-dynamic-earth"]
+        },
+        {
+          "type": "callout",
+          "tone": "cream",
+          "label": "By the end",
+          "text": "You'll know what plates are, why they move, and what happens where they meet, including **why Iceland is slowly splitting in two**."
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "type": "lesson",
+      "title": "Inside the Earth",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To understand plates, start with what the Earth is made of. It has layers, a bit like an onion: a thin **crust**, a thick **mantle**, and a metal **core** at the centre.",
+          "sourceIds": ["usgs-dynamic-earth"]
+        },
+        {
+          "type": "image",
+          "url": "earth-layers.svg",
+          "alt": "Cross-section of the Earth showing the crust, mantle, liquid outer core and solid inner core",
+          "caption": "Layer thicknesses are approximate and not to scale.",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "type": "keyTerm",
+          "term": "Lithosphere",
+          "definition": "The rigid outer shell of the Earth: the crust plus the very top of the mantle. It is this shell that is broken into plates.",
+          "sourceIds": ["britannica-plate-tectonics"]
+        },
+        {
+          "type": "keyTerm",
+          "term": "Asthenosphere",
+          "definition": "A hotter, softer layer of the upper mantle just below the lithosphere. It is solid rock, but it can flow very slowly, which lets the plates above it move.",
+          "sourceIds": ["britannica-plate-tectonics"]
+        }
+      ]
+    },
+    {
+      "id": "plates",
+      "type": "lesson",
+      "title": "A cracked shell",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The lithosphere is not one solid piece. It is broken into about **15 major plates** and many smaller ones, fitted together like a cracked eggshell.",
+          "sourceIds": ["natgeo-plate-tectonics"]
+        },
+        {
+          "type": "paragraph",
+          "text": "Plates carry both continents and ocean floor. The Pacific Plate is almost entirely ocean, while the North American Plate carries a continent and half of the Atlantic sea floor.",
+          "sourceIds": ["usgs-dynamic-earth"]
+        },
+        {
+          "type": "heading",
+          "text": "Why do they move?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Heat from deep inside the Earth keeps the mantle slowly churning. Plates are also pulled along by their own weight: where old, cold, dense ocean floor sinks back into the mantle, it drags the rest of the plate behind it. Scientists call this **slab pull**, and think it is one of the strongest forces involved.",
+          "sourceIds": ["britannica-plate-tectonics", "wikipedia-plate-tectonics"]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Did you know?",
+          "text": "In 1912 Alfred Wegener argued that the continents had once been joined in a supercontinent he called **Pangaea**. Most geologists rejected the idea for decades, because he could not explain what moved them.",
+          "sourceIds": ["usgs-dynamic-earth"]
+        }
+      ]
+    },
+    {
+      "id": "boundaries",
+      "type": "lesson",
+      "title": "Where plates meet",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Most of the action happens at the edges, called **plate boundaries**. There are three main kinds.",
+          "sourceIds": ["usgs-dynamic-earth"]
+        },
+        {
+          "type": "heading",
+          "text": "1. Divergent: pulling apart"
+        },
+        {
+          "type": "paragraph",
+          "text": "Plates move away from each other and molten rock rises to fill the gap, creating new crust. The Mid-Atlantic Ridge runs right through **Iceland**, which is why the island is slowly being pulled in two.",
+          "sourceIds": ["usgs-dynamic-earth"]
+        },
+        {
+          "type": "heading",
+          "text": "2. Convergent: pushing together"
+        },
+        {
+          "type": "paragraph",
+          "text": "When plates collide, one may slide beneath the other in a process called **subduction**, forming deep ocean trenches and chains of volcanoes. When two continents collide, neither sinks easily, so the crust crumples upward. That is how the Himalayas formed.",
+          "sourceIds": ["natgeo-plate-tectonics"]
+        },
+        {
+          "type": "heading",
+          "text": "3. Transform: sliding past"
+        },
+        {
+          "type": "paragraph",
+          "text": "Plates grind sideways past each other. They tend to lock, build up strain and then slip suddenly, causing earthquakes. California's **San Andreas Fault** is a famous example.",
+          "sourceIds": ["usgs-dynamic-earth"]
+        },
+        {
+          "type": "callout",
+          "tone": "red",
+          "label": "Ring of Fire",
+          "text": "Most of the world's earthquakes and active volcanoes lie along the edges of the Pacific Plate, a horseshoe-shaped zone known as the Ring of Fire.",
+          "sourceIds": ["natgeo-plate-tectonics"]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "The Earth's rigid outer shell, the **lithosphere**, is broken into about 15 major plates and many smaller ones.",
+        "Plates ride on the softer **asthenosphere** and move a few centimetres a year.",
+        "They are driven by heat in the mantle and by **slab pull**, as dense ocean floor sinks back into the mantle.",
+        "**Divergent** boundaries pull apart and create new crust, as in Iceland.",
+        "**Convergent** boundaries push together, forming trenches, volcanoes and mountains such as the Himalayas.",
+        "**Transform** boundaries slide past each other and cause earthquakes, as along the San Andreas Fault."
+      ],
+      "keyTerms": [
+        { "term": "Lithosphere", "definition": "The rigid crust and uppermost mantle, broken into plates." },
+        { "term": "Asthenosphere", "definition": "The soft, slowly flowing layer beneath the plates." },
+        { "term": "Subduction", "definition": "One plate sinking beneath another at a convergent boundary." },
+        { "term": "Pangaea", "definition": "The supercontinent that existed about 300 to 200 million years ago." }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This lesson was put together from these references. Each is worth reading if you want to go deeper."
+    }
+  ],
+  "sources": [
+    {
+      "id": "usgs-dynamic-earth",
+      "title": "This Dynamic Earth: The Story of Plate Tectonics",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://pubs.usgs.gov/gip/dynamic/dynamic.html",
+      "author": "W. Jacquelyne Kious and Robert I. Tilling"
+    },
+    {
+      "id": "britannica-plate-tectonics",
+      "title": "Plate tectonics",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/science/plate-tectonics"
+    },
+    {
+      "id": "natgeo-plate-tectonics",
+      "title": "Plate Tectonics",
+      "publisher": "National Geographic Education",
+      "url": "https://education.nationalgeographic.org/resource/plate-tectonics/"
+    },
+    {
+      "id": "wikipedia-plate-tectonics",
+      "title": "Plate tectonics",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Plate_tectonics"
+    }
+  ]
+}

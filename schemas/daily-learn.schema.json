@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learn-everything.local/schemas/daily-learn.schema.json",
+  "title": "Learn Everything: Daily Learn",
+  "description": "One day's lesson: an intro page, one or more lesson pages, a summary sheet and a sources page, in that order.",
+  "allOf": [{ "$ref": "common.schema.json#/$defs/envelope" }],
+  "type": "object",
+  "unevaluatedProperties": false,
+  "required": ["topic", "pages"],
+  "properties": {
+    "kind": { "const": "daily-learn" },
+    "topic": { "$ref": "#/$defs/topic" },
+    "pages": {
+      "description": "Order is checked by tools/validate.mjs: intro first, summary second-last, sources last, lesson pages in between.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 12,
+      "prefixItems": [{ "$ref": "#/$defs/introPage" }],
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/lessonPage" },
+          { "$ref": "#/$defs/summaryPage" },
+          { "$ref": "#/$defs/sourcesPage" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "subject", "estimatedMinutes"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subtitle": { "type": "string", "maxLength": 140 },
+        "subject": { "$ref": "common.schema.json#/$defs/id" },
+        "tags": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/id" },
+          "uniqueItems": true
+        },
+        "difficulty": { "enum": ["beginner", "intermediate", "advanced"] },
+        "estimatedMinutes": { "type": "integer", "minimum": 1, "maximum": 60 }
+      }
+    },
+    "pageBase": {
+      "type": "object",
+      "required": ["id", "type", "title"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/block" },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "introPage": {
+      "allOf": [{ "$ref": "#/$defs/pageBase" }],
+      "unevaluatedProperties": false,
+      "required": ["blocks"],
+      "properties": {
+        "type": { "const": "intro" },
+        "blocks": { "$ref": "#/$defs/blocks" }
+      }
+    },
+    "lessonPage": {
+      "description": "Middle page. Its format is still being designed, so for now it is a titled list of blocks.",
+      "allOf": [{ "$ref": "#/$defs/pageBase" }],
+      "unevaluatedProperties": false,
+      "required": ["blocks"],
+      "properties": {
+        "type": { "const": "lesson" },
+        "blocks": { "$ref": "#/$defs/blocks" }
+      }
+    },
+    "summaryPage": {
+      "allOf": [{ "$ref": "#/$defs/pageBase" }],
+      "unevaluatedProperties": false,
+      "required": ["keyPoints"],
+      "properties": {
+        "type": { "const": "summary" },
+        "keyPoints": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/inlineText" },
+          "minItems": 2,
+          "maxItems": 10
+        },
+        "keyTerms": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/keyTerm" },
+          "maxItems": 12
+        }
+      }
+    },
+    "sourcesPage": {
+      "description": "Has no data of its own: the app lists the file's top-level 'sources'.",
+      "allOf": [{ "$ref": "#/$defs/pageBase" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "sources" },
+        "intro": { "$ref": "common.schema.json#/$defs/inlineText" }
+      }
+    }
+  }
+}

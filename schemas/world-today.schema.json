@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learn-everything.local/schemas/world-today.schema.json",
+  "title": "Learn Everything: World Today",
+  "description": "One day's current-events briefing: eight sections in a fixed order, each summarised in the app's own words and linked to the articles it draws on.",
+  "allOf": [{ "$ref": "common.schema.json#/$defs/envelope" }],
+  "type": "object",
+  "unevaluatedProperties": false,
+  "required": ["sections"],
+  "properties": {
+    "kind": { "const": "world-today" },
+    "readingTimeMinutes": { "type": "integer", "minimum": 1, "maximum": 15 },
+    "sections": {
+      "description": "Exactly eight sections, in the order given in the README.",
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "prefixItems": [
+        { "$ref": "#/$defs/section", "properties": { "id": { "const": "geopolitics" } } },
+        { "$ref": "#/$defs/section", "properties": { "id": { "const": "politics-us" } } },
+        { "$ref": "#/$defs/section", "properties": { "id": { "const": "politics-europe" } } },
+        { "$ref": "#/$defs/section", "properties": { "id": { "const": "politics-asia" } } },
+        { "$ref": "#/$defs/section", "properties": { "id": { "const": "politics-africa" } } },
+        { "$ref": "#/$defs/section", "properties": { "id": { "const": "economics" } } },
+        { "$ref": "#/$defs/section", "properties": { "id": { "const": "technology" } } },
+        { "$ref": "#/$defs/section", "properties": { "id": { "const": "environment" } } }
+      ]
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "headline", "blocks", "sourceIds"],
+      "properties": {
+        "id": {
+          "enum": [
+            "geopolitics",
+            "politics-us",
+            "politics-europe",
+            "politics-asia",
+            "politics-africa",
+            "economics",
+            "technology",
+            "environment"
+          ]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "blocks": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/block" },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "sourceIds": {
+          "description": "Every article this section draws on, for the 'Read the originals' list. At least two.",
+          "allOf": [{ "$ref": "common.schema.json#/$defs/sourceIds" }],
+          "minItems": 2
+        }
+      }
+    }
+  }
+}

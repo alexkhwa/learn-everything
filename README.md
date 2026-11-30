@@ -59,12 +59,32 @@ Each day the app picks one topic and teaches it as a short sequence of pages.
 - Tech stack and cross-platform framework
 - Where news and topics come from (news APIs, RSS feeds, etc.)
 - How summaries and lessons are generated (e.g. an AI model via API) and what that costs
-- Format of the middle Daily Learn pages
+- Format of the middle Daily Learn pages (for now: titled lists of content blocks)
 - Whether content is generated once a day for everyone or per user
 - Offline reading support
 
+## Content format
+Each day's content is two JSON files, defined by JSON Schemas in `schemas/`:
+
+- `world-today.json`: the eight sections, in order, each with a headline, content blocks and the ids of the articles it draws on
+- `daily-learn.json`: the topic plus its pages (`intro`, one or more `lesson`, `summary`, `sources`)
+
+Both files share a `sources` list. Text cites sources by id, so the app can link every summary to its originals. Text is made of typed blocks (`paragraph`, `callout`, `keyTerm`, `list`, `quote`, `image`, `heading`), and apps skip block types they don't recognise. Text may only use `**bold**` and `*italic*`.
+
+Example files are in `content/examples/2026-11-30/`. The World Today example is invented, with placeholder sources; the Daily Learn example is a real lesson with real sources.
+
 ## Status
-Planning stage. Nothing built yet.
+Planning stage. Content schemas, example files and a web preview exist; the app itself is not built yet.
 
 ## How to run
-To be added once the first version works.
+Requires Node.js 18 or later.
+
+```bash
+npm install
+npm run validate   # check every file under content/ against the schemas
+npm run serve      # preview at http://localhost:8000/web/
+```
+
+The validator also checks what a schema can't express: every cited source exists, sections cite at least two publishers, and Daily Learn pages are in the right order.
+
+The preview pages in `web/` are plain HTML, CSS and JavaScript with no build step. They need to be served over HTTP (not opened as files) because they load the JSON with `fetch`. Add `?date=YYYY-MM-DD` to load another folder from `content/examples/`. Lesson progress is saved in the browser; clear site data to start again.

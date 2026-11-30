@@ -1,0 +1,148 @@
+#!/usr/bin/env node
+// Validates daily content files against the JSON Schemas in schemas/,
+// then runs checks a schema cannot express (source references, page order).
+//
+// Usage:
+//   node tools/validate.mjs                 # every *.json under content/
+//   node tools/validate.mjs path/to/file.json ...
+
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, dirname, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
+
+const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false, strictRequired: false, strictTuples: false });
+addFormats(ajv);
+for (const name of ["common", "world-today", "daily-learn"]) {
+  ajv.addSchema(readJson(join(root, "schemas", `${name}.schema.json`)));
+}
+const validators = {
+  "world-today": ajv.getSchema("https://learn-everything.local/schemas/world-today.schema.json"),
+  "daily-learn": ajv.getSchema("https://learn-everything.local/schemas/daily-learn.schema.json"),
+};
+
+function findJson(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) return findJson(p);
+    return name.endsWith(".json") ? [p] : [];
+  });
+}
+
+function collectSourceIds(blocks = []) {
+  return blocks.flatMap((b) => b.sourceIds ?? []);
+}
+
+function duplicates(values) {
+  return [...new Set(values.filter((v, i) => values.indexOf(v) !== i))];
+}
+
+function semanticChecks(doc, file) {
+  const errors = [];
+  const warnings = [];
+  const sourceIds = doc.sources.map((s) => s.id);
+  const known = new Set(sourceIds);
+  const used = new Set();
+
+  for (const d of duplicates(sourceIds)) errors.push(`duplicate source id "${d}"`);
+
+  const checkRefs = (ids, where) => {
+    for (const id of ids) {
+      used.add(id);
+      if (!known.has(id)) errors.push(`${where}: unknown source id "${id}"`);
+    }
+  };
+
+  const checkImages = (blocks, where) => {
+    for (const b of blocks) {
+      if (b.type === "image" && !/^https?:\/\//.test(b.url)) {
+        const p = join(dirname(file), b.url);
+        if (!existsSync(p)) errors.push(`${where}: image file not found: ${b.url}`);
+      }
+    }
+  };
+
+  if (doc.kind === "world-today") {
+    for (const s of doc.sections) {
+      const where = `section "${s.id}"`;
+      checkRefs(s.sourceIds, where);
+      const blockRefs = collectSourceIds(s.blocks);
+      checkRefs(blockRefs, where);
+      for (const id of blockRefs) {
+        if (!s.sourceIds.includes(id)) {
+          errors.push(`${where}: block cites "${id}" but the section's sourceIds does not list it`);
+        }
+      }
+      const publishers = new Set(
+        s.sourceIds.map((id) => doc.sources.find((x) => x.id === id)?.publisher).filter(Boolean),
+      );
+      if (publishers.size < 2) errors.push(`${where}: needs sources from at least 2 publishers`);
+      checkImages(s.blocks, where);
+    }
+  }
+
+  if (doc.kind === "daily-learn") {
+    const pages = doc.pages;
+    const types = pages.map((p) => p.type);
+    for (const d of duplicates(pages.map((p) => p.id))) errors.push(`duplicate page id "${d}"`);
+    if (types[0] !== "intro") errors.push(`first page must be "intro", got "${types[0]}"`);
+    if (types.at(-2) !== "summary") errors.push(`second-last page must be "summary", got "${types.at(-2)}"`);
+    if (types.at(-1) !== "sources") errors.push(`last page must be "sources", got "${types.at(-1)}"`);
+    types.slice(1, -2).forEach((t, i) => {
+      if (t !== "lesson") errors.push(`page ${i + 2} must be "lesson", got "${t}"`);
+    });
+    if (!types.slice(1, -2).length) errors.push(`needs at least one "lesson" page`);
+    for (const p of pages) {
+      if (p.blocks) {
+        checkRefs(collectSourceIds(p.blocks), `page "${p.id}"`);
+        checkImages(p.blocks, `page "${p.id}"`);
+      }
+    }
+  }
+
+  for (const id of sourceIds) {
+    if (!used.has(id)) warnings.push(`source "${id}" is listed but never cited`);
+  }
+  return { errors, warnings };
+}
+
+const files = process.argv.length > 2
+  ? process.argv.slice(2).map((p) => resolve(p))
+  : findJson(join(root, "content"));
+
+let failed = 0;
+for (const file of files) {
+  const name = relative(root, file);
+  let doc;
+  try {
+    doc = readJson(file);
+  } catch (e) {
+    console.log(`✗ ${name}\n    invalid JSON: ${e.message}`);
+    failed++;
+    continue;
+  }
+  const validate = validators[doc.kind];
+  if (!validate) {
+    console.log(`✗ ${name}\n    unknown "kind": ${JSON.stringify(doc.kind)}`);
+    failed++;
+    continue;
+  }
+  const errors = [];
+  if (!validate(doc)) {
+    for (const e of validate.errors) errors.push(`${e.instancePath || "/"} ${e.message}`);
+  }
+  const extra = errors.length ? { errors: [], warnings: [] } : semanticChecks(doc, file);
+  errors.push(...extra.errors);
+
+  console.log(`${errors.length ? "✗" : "✓"} ${name} (${doc.kind})`);
+  for (const e of errors) console.log(`    error: ${e}`);
+  for (const w of extra.warnings) console.log(`    warning: ${w}`);
+  if (errors.length) failed++;
+}
+
+console.log(`\n${files.length - failed}/${files.length} file(s) valid`);
+process.exit(failed ? 1 : 0);

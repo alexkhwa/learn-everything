@@ -1,0 +1,132 @@
+// Shared helpers for the preview pages: loading content, rendering blocks.
+
+export const DEFAULT_DATE = "2026-11-30";
+
+/** Read ?date=YYYY-MM-DD from the URL, falling back to the example day. */
+export function selectedDate() {
+  const d = new URLSearchParams(location.search).get("date");
+  return d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : DEFAULT_DATE;
+}
+
+/** Folder holding one day's files. Image paths in the JSON are relative to it. */
+export function contentBase(date) {
+  return new URL(`../content/examples/${date}/`, location.href);
+}
+
+export async function loadContent(kind, date = selectedDate()) {
+  const url = new URL(`${kind}.json`, contentBase(date));
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`Could not load ${url.pathname} (HTTP ${res.status})`);
+  const doc = await res.json();
+  if (doc.kind !== kind) throw new Error(`${url.pathname} has kind "${doc.kind}", expected "${kind}"`);
+  return { doc, base: contentBase(date) };
+}
+
+export function formatDate(iso, opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) {
+  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(undefined, { ...opts, timeZone: "UTC" });
+}
+
+export function formatShortDate(iso) {
+  return formatDate(iso, { day: "numeric", month: "short", year: "numeric" });
+}
+
+const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
+
+/** The schema allows only **bold** and *italic*. Everything else is escaped. */
+export function inline(text) {
+  return esc(text)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, "$1<em>$2</em>");
+}
+
+export function safeUrl(url, base) {
+  try {
+    const u = new URL(url, base);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : "#";
+  } catch {
+    return "#";
+  }
+}
+
+/**
+ * Render citation markers. citeFor(id) returns { n, href, title, external }.
+ */
+function cites(ids, citeFor) {
+  if (!ids?.length || !citeFor) return "";
+  const links = ids
+    .map(citeFor)
+    .filter(Boolean)
+    .map(
+      (c) =>
+        `<a href="${esc(c.href)}" title="${esc(c.title)}"${c.external ? ' target="_blank" rel="noopener"' : ""}>${c.n}</a>`,
+    );
+  return links.length ? `<sup class="cite">${links.join(",")}</sup>` : "";
+}
+
+/** Render a list of content blocks to HTML. Unknown block types are skipped. */
+export function renderBlocks(blocks, { citeFor, base } = {}) {
+  return blocks
+    .map((b) => {
+      const c = cites(b.sourceIds, citeFor);
+      switch (b.type) {
+        case "heading":
+          return `<h3 class="b-heading">${esc(b.text)}</h3>`;
+        case "paragraph":
+          return `<p class="b-paragraph">${inline(b.text)}${c}</p>`;
+        case "callout":
+          return `<aside class="b-callout tone-${esc(b.tone)}">${b.label ? `<span class="label">${esc(b.label)}</span>` : ""}${inline(b.text)}${c}</aside>`;
+        case "list": {
+          const tag = b.style === "numbered" ? "ol" : "ul";
+          return `<${tag} class="b-list">${b.items.map((i) => `<li>${inline(i)}</li>`).join("")}</${tag}>${c ? `<p class="b-paragraph" style="margin-top:4px">${c}</p>` : ""}`;
+        }
+        case "keyTerm":
+          return `<dl class="b-keyterm"><dt>${esc(b.term)}</dt><dd>${inline(b.definition)}${c}</dd></dl>`;
+        case "quote":
+          return `<blockquote class="b-quote">${inline(b.text)}<footer>${esc(b.attribution)}${c}</footer></blockquote>`;
+        case "image": {
+          const dims = b.width && b.height ? ` width="${b.width}" height="${b.height}"` : "";
+          const cap = [b.caption ? inline(b.caption) : "", b.credit ? `Credit: ${esc(b.credit)}` : ""].filter(Boolean).join(" ");
+          return `<figure class="b-image"><img src="${esc(safeUrl(b.url, base))}" alt="${esc(b.alt)}" loading="lazy"${dims}>${cap || c ? `<figcaption>${cap}${c}</figcaption>` : ""}</figure>`;
+        }
+        default:
+          return `<div class="unknown-block" data-type="${esc(b.type)}"></div>`;
+      }
+    })
+    .join("");
+}
+
+export function renderSourceItem(s, { anchor } = {}) {
+  const meta = [s.publisher, s.author, s.publishedAt ? formatShortDate(s.publishedAt) : ""].filter(Boolean).join(" · ");
+  return `<li class="src-item"${anchor ? ` id="${esc(anchor)}"` : ""}>
+    <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">
+      <div class="src-title">${esc(s.title)}</div>
+      <div class="src-meta">${esc(meta)}</div>
+    </a>
+  </li>`;
+}
+
+export const sampleBanner = (doc, what) =>
+  doc.sample
+    ? `<p class="sample-banner"><strong>Example content.</strong> ${esc(what)}</p>`
+    : "";
+
+export function showError(el, err) {
+  el.innerHTML = `<div class="wrap load-error">
+    <p><strong>Couldn't load today's content.</strong></p>
+    <p>${esc(err.message)}</p>
+    <p>Pages must be served over HTTP, not opened as files. From the repository root run <code>npm run serve</code> and open <code>http://localhost:8000/web/</code>.</p>
+  </div>`;
+}
+
+/** Keep the ?date= parameter on links between pages. */
+export function carryDate() {
+  const q = new URLSearchParams(location.search).get("date");
+  if (!q) return;
+  document.querySelectorAll("a[data-keep-date]").forEach((a) => {
+    const u = new URL(a.getAttribute("href"), location.href);
+    u.searchParams.set("date", q);
+    a.href = u.pathname + u.search;
+  });
+}
