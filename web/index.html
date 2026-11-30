@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Learn Everything</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="home-hero">
+      <div class="eyebrow" id="today">Today</div>
+      <h1 class="display">Learn Everything</h1>
+      <p class="lede">A short look at the world, and one new idea, every day.</p>
+    </header>
+
+    <div class="home-cards">
+      <a class="home-card" href="world-today.html" data-keep-date>
+        <div class="eyebrow">Tab 1 · World Today</div>
+        <h2 id="wt-headline">Today's briefing</h2>
+        <p id="wt-desc">Eight short sections on world events, each linked to its sources.</p>
+        <span class="go">Read the briefing <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="home-card featured" href="daily-learn.html" data-keep-date>
+        <div class="eyebrow">Tab 2 · Daily Learn</div>
+        <h2 id="dl-title">Today's lesson</h2>
+        <p id="dl-desc">One topic, taught as a short journey of pages.</p>
+        <span class="go" id="dl-go">Start learning <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+
+    <p class="home-foot">
+      Local preview of the example files in <code>content/examples/</code>.
+      Add <code>?date=YYYY-MM-DD</code> to view another day's folder.
+    </p>
+  </main>
+
+  <script type="module">
+    import { loadContent, formatDate, selectedDate, esc, carryDate } from "./common.js";
+
+    carryDate();
+    const date = selectedDate();
+    document.getElementById("today").textContent = formatDate(date);
+
+    loadContent("world-today", date).then(({ doc }) => {
+      document.getElementById("wt-headline").textContent = doc.sections[0].headline;
+      document.getElementById("wt-desc").textContent =
+        `${doc.sections.length} sections · about ${doc.readingTimeMinutes ?? 5} minutes${doc.sample ? " · example content" : ""}`;
+    }).catch(() => {});
+
+    loadContent("daily-learn", date).then(({ doc }) => {
+      document.getElementById("dl-title").textContent = doc.topic.title;
+      document.getElementById("dl-desc").textContent =
+        `${doc.topic.subtitle ? doc.topic.subtitle + " · " : ""}${doc.pages.length} pages · ${doc.topic.estimatedMinutes} min`;
+      try {
+        const saved = JSON.parse(localStorage.getItem(`le:learn:${doc.date}:${doc.topic.id}`) || "null");
+        if (saved?.completed) document.getElementById("dl-go").innerHTML = `Completed ✓ · Review <span aria-hidden="true">→</span>`;
+        else if (saved?.furthest > 0) document.getElementById("dl-go").innerHTML = `Continue lesson <span aria-hidden="true">→</span>`;
+      } catch {}
+    }).catch(() => {});
+  </script>
+</body>
+</html>

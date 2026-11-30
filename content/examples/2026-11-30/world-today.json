@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "kind": "world-today",
+  "date": "2026-11-30",
+  "edition": "global",
+  "generatedAt": "2026-11-30T05:00:00Z",
+  "generator": { "method": "manual", "reviewed": true },
+  "sample": true,
+  "readingTimeMinutes": 6,
+  "sections": [
+    {
+      "id": "geopolitics",
+      "title": "The World Today",
+      "headline": "Diplomacy picks up as winter energy worries ease",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Several long-running disputes saw **renewed talks** this week. Mediators reported progress on prisoner exchanges and humanitarian corridors, though no side has agreed to a lasting ceasefire.",
+          "sourceIds": ["geo-1", "geo-2"]
+        },
+        {
+          "type": "paragraph",
+          "text": "Milder-than-expected weather and full gas storage have eased fears of a winter energy crunch, giving governments more room to focus on security and trade.",
+          "sourceIds": ["geo-3"]
+        }
+      ],
+      "sourceIds": ["geo-1", "geo-2", "geo-3"]
+    },
+    {
+      "id": "politics-us",
+      "title": "United States",
+      "headline": "Congress races to pass spending bills before the holiday recess",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Lawmakers have about three weeks to agree a funding package or pass another short-term extension. The main sticking points are **defence spending** and disaster-relief money for states hit by this year's storms.",
+          "sourceIds": ["us-1", "us-2"]
+        },
+        {
+          "type": "callout",
+          "tone": "cream",
+          "label": "Why it matters",
+          "text": "Without a deal, parts of the federal government would begin shutting down in late December."
+        }
+      ],
+      "sourceIds": ["us-1", "us-2"]
+    },
+    {
+      "id": "politics-europe",
+      "title": "Europe",
+      "headline": "EU leaders prepare for a December summit on defence and enlargement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ahead of next month's summit, member states are divided on how to fund a joint defence programme: some favour shared borrowing, while others insist on national budgets.",
+          "sourceIds": ["eu-1"]
+        },
+        {
+          "type": "paragraph",
+          "text": "Talks on admitting new members are also on the agenda, with candidate countries pressing for firm timelines.",
+          "sourceIds": ["eu-2"]
+        }
+      ],
+      "sourceIds": ["eu-1", "eu-2"]
+    },
+    {
+      "id": "politics-asia",
+      "title": "Asia",
+      "headline": "Regional trade ministers meet as export controls tighten",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Trade ministers from across the Asia-Pacific met to discuss supply chains for **semiconductors and critical minerals**. They agreed to share more data on shortages but stopped short of a formal pact.",
+          "sourceIds": ["asia-1", "asia-2"]
+        }
+      ],
+      "sourceIds": ["asia-1", "asia-2"]
+    },
+    {
+      "id": "politics-africa",
+      "title": "Africa",
+      "headline": "Two national elections approach as the continental free-trade area expands",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voters in two countries go to the polls in December. Observers from regional bodies have been invited, and both campaigns have focused on jobs and food prices.",
+          "sourceIds": ["africa-1"]
+        },
+        {
+          "type": "paragraph",
+          "text": "Separately, more goods now qualify for reduced tariffs under the African Continental Free Trade Area, which aims to make it cheaper to trade between African countries.",
+          "sourceIds": ["africa-2"]
+        }
+      ],
+      "sourceIds": ["africa-1", "africa-2"]
+    },
+    {
+      "id": "economics",
+      "title": "Economics",
+      "headline": "Inflation cools in major economies, raising hopes of rate cuts",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "New figures show price growth slowing in several large economies. Markets now expect at least one major central bank to **cut interest rates** early next year.",
+          "sourceIds": ["econ-1", "econ-2"]
+        },
+        {
+          "type": "list",
+          "style": "bullet",
+          "items": [
+            "Energy and used-car prices fell month on month.",
+            "Services inflation, including rents, remains sticky.",
+            "Wage growth is slowing but still above pre-pandemic levels."
+          ],
+          "sourceIds": ["econ-1"]
+        }
+      ],
+      "sourceIds": ["econ-1", "econ-2"]
+    },
+    {
+      "id": "technology",
+      "title": "Technology",
+      "headline": "Regulators publish first detailed guidance for general-purpose AI",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Regulators released guidance explaining how developers of large AI models should document training data and test for risks. Industry groups welcomed the clarity but warned about compliance costs for smaller firms.",
+          "sourceIds": ["tech-1", "tech-2"]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Term to know",
+          "text": "A **general-purpose AI model** is one trained to handle many tasks, rather than built for a single job."
+        }
+      ],
+      "sourceIds": ["tech-1", "tech-2"]
+    },
+    {
+      "id": "environment",
+      "title": "Environment",
+      "headline": "Climate talks close with a new finance target and unresolved fossil-fuel wording",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The annual UN climate conference ended with countries agreeing a larger target for climate finance to poorer nations. Negotiators could not agree on stronger language about phasing out fossil fuels.",
+          "sourceIds": ["env-1", "env-2"]
+        },
+        {
+          "type": "callout",
+          "tone": "red",
+          "text": "Scientists say current national plans still put the world on track for well over **2°C** of warming this century.",
+          "sourceIds": ["env-3"]
+        }
+      ],
+      "sourceIds": ["env-1", "env-2", "env-3"]
+    }
+  ],
+  "sources": [
+    { "id": "geo-1", "title": "Mediators report progress on prisoner exchange talks", "publisher": "Example World Wire", "url": "https://example.com/world/prisoner-exchange-talks", "publishedAt": "2026-11-29T09:30:00Z" },
+    { "id": "geo-2", "title": "Humanitarian corridor agreed for 30 days", "publisher": "Sample Daily", "url": "https://example.org/news/humanitarian-corridor", "publishedAt": "2026-11-28T17:05:00Z" },
+    { "id": "geo-3", "title": "Gas storage near capacity as mild weather persists", "publisher": "Placeholder Times", "url": "https://example.net/energy/gas-storage-winter", "publishedAt": "2026-11-29T06:00:00Z" },
+    { "id": "us-1", "title": "Spending deadline looms as Congress returns", "publisher": "Example World Wire", "url": "https://example.com/us/spending-deadline", "publishedAt": "2026-11-29T12:00:00Z" },
+    { "id": "us-2", "title": "Disaster relief funding divides lawmakers", "publisher": "Sample Daily", "url": "https://example.org/politics/disaster-relief", "publishedAt": "2026-11-28T15:40:00Z" },
+    { "id": "eu-1", "title": "Member states split over joint defence borrowing", "publisher": "Placeholder Times", "url": "https://example.net/europe/defence-borrowing", "publishedAt": "2026-11-29T08:15:00Z" },
+    { "id": "eu-2", "title": "Candidate countries push for enlargement timeline", "publisher": "Example World Wire", "url": "https://example.com/europe/enlargement-timeline", "publishedAt": "2026-11-27T11:00:00Z" },
+    { "id": "asia-1", "title": "Trade ministers agree on chip supply data sharing", "publisher": "Sample Daily", "url": "https://example.org/asia/chip-supply-data", "publishedAt": "2026-11-29T03:20:00Z" },
+    { "id": "asia-2", "title": "Critical minerals top the regional trade agenda", "publisher": "Placeholder Times", "url": "https://example.net/asia/critical-minerals", "publishedAt": "2026-11-28T22:10:00Z" },
+    { "id": "africa-1", "title": "Observers deploy ahead of December elections", "publisher": "Example World Wire", "url": "https://example.com/africa/election-observers", "publishedAt": "2026-11-28T10:00:00Z" },
+    { "id": "africa-2", "title": "More goods qualify for free-trade-area tariff cuts", "publisher": "Sample Daily", "url": "https://example.org/africa/afcfta-tariffs", "publishedAt": "2026-11-27T14:30:00Z" },
+    { "id": "econ-1", "title": "Inflation slows for a third straight month", "publisher": "Placeholder Times", "url": "https://example.net/economy/inflation-slows", "publishedAt": "2026-11-29T13:30:00Z" },
+    { "id": "econ-2", "title": "Markets price in early rate cut", "publisher": "Example World Wire", "url": "https://example.com/markets/rate-cut-bets", "publishedAt": "2026-11-29T16:45:00Z" },
+    { "id": "tech-1", "title": "Regulators publish guidance for large AI models", "publisher": "Sample Daily", "url": "https://example.org/tech/ai-guidance", "publishedAt": "2026-11-28T09:00:00Z" },
+    { "id": "tech-2", "title": "Smaller AI firms worry about compliance costs", "publisher": "Placeholder Times", "url": "https://example.net/tech/ai-compliance-costs", "publishedAt": "2026-11-29T07:25:00Z" },
+    { "id": "env-1", "title": "Climate summit ends with new finance goal", "publisher": "Example World Wire", "url": "https://example.com/climate/summit-finance-goal", "publishedAt": "2026-11-23T20:00:00Z" },
+    { "id": "env-2", "title": "Fossil fuel language dropped from final text", "publisher": "Sample Daily", "url": "https://example.org/climate/fossil-fuel-text", "publishedAt": "2026-11-24T08:30:00Z" },
+    { "id": "env-3", "title": "Emissions gap report: plans fall short of 2°C", "publisher": "Placeholder Times", "url": "https://example.net/climate/emissions-gap", "publishedAt": "2026-11-20T10:00:00Z" }
+  ]
+}

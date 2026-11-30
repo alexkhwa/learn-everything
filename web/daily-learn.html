@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Daily Learn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dl-shell">
+    <header class="dl-top">
+      <div class="wrap">
+        <button class="icon-btn" id="back" aria-label="Previous page" style="margin-left:-10px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <ol class="progress" id="progress" aria-label="Lesson progress"></ol>
+        <a class="icon-btn" href="index.html" data-keep-date aria-label="Close lesson" style="margin-right:-10px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="dl-stage" id="stage" aria-live="polite"></main>
+
+    <div class="dl-action" id="action">
+      <div class="wrap">
+        <p class="hint" id="hint"></p>
+        <button class="btn-primary" id="continue" disabled>Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="daily-learn.js"></script>
+</body>
+</html>

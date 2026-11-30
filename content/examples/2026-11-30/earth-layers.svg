@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="t">
+  <title id="t">Cross-section of Earth's layers</title>
+  <rect width="640" height="360" fill="#fbf7ee"/>
+  <g transform="translate(200 180)">
+    <circle r="160" fill="#8a6b4f"/>
+    <circle r="150" fill="#c96a4a"/>
+    <circle r="95" fill="#e0a24a"/>
+    <circle r="55" fill="#f2d16b"/>
+    <path d="M0 0 L160 0 A160 160 0 0 0 0 -160 Z" fill="#fbf7ee"/>
+    <path d="M0 0 L160 0 A160 160 0 0 0 0 -160 Z" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+  </g>
+  <g font-family="Georgia, serif" font-size="17" fill="#1a1a1a">
+    <line x1="352" y1="96" x2="410" y2="70" stroke="#1a1a1a"/><text x="416" y="75">Crust (5–70 km)</text>
+    <line x1="330" y1="140" x2="410" y2="130" stroke="#1a1a1a"/><text x="416" y="135">Mantle (~2,900 km)</text>
+    <line x1="280" y1="200" x2="410" y2="200" stroke="#1a1a1a"/><text x="416" y="205">Outer core (liquid)</text>
+    <line x1="230" y1="215" x2="410" y2="265" stroke="#1a1a1a"/><text x="416" y="270">Inner core (solid)</text>
+  </g>
+</svg>

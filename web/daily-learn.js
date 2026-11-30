@@ -1,0 +1,263 @@
+import { loadContent, esc, inline, renderBlocks, renderSourceItem, sampleBanner, showError, carryDate } from "./common.js";
+
+carryDate();
+
+const stage = document.getElementById("stage");
+const progressEl = document.getElementById("progress");
+const backBtn = document.getElementById("back");
+const continueBtn = document.getElementById("continue");
+const hint = document.getElementById("hint");
+const action = document.getElementById("action");
+
+// Space covered by the fixed Continue bar; the "bottom" of a page is above it.
+const actionHeight = () => action.getBoundingClientRect().height;
+
+let doc, base, storeKey;
+const state = {
+  current: 0,     // page on screen
+  furthest: 0,    // highest page the user may open
+  done: new Set(), // pages whose bottom has been reached
+  completed: false,
+};
+let finished = false; // showing the completion screen
+let observer;
+
+function save() {
+  try {
+    localStorage.setItem(storeKey, JSON.stringify({
+      current: state.current,
+      furthest: state.furthest,
+      done: [...state.done],
+      completed: state.completed,
+    }));
+  } catch {}
+}
+
+function restore() {
+  try {
+    const s = JSON.parse(localStorage.getItem(storeKey) || "null");
+    if (!s) return;
+    const max = doc.pages.length - 1;
+    state.furthest = Math.min(Math.max(0, s.furthest | 0), max);
+    state.current = Math.min(Math.max(0, s.current | 0), state.furthest);
+    state.done = new Set((s.done || []).filter((i) => i >= 0 && i <= max));
+    state.completed = !!s.completed;
+  } catch {}
+}
+
+// ---------- Page renderers ----------
+
+const sourceIndex = () => new Map(doc.sources.map((s, i) => [s.id, i + 1]));
+
+function citeFor(id) {
+  const n = sourceIndex().get(id);
+  const s = doc.sources[n - 1];
+  return n ? { n, href: s.url, title: `${s.publisher}: ${s.title}`, external: true } : null;
+}
+
+function kicker(page, i) {
+  const label = { intro: "Introduction", lesson: `Part ${i}`, summary: "Recap", sources: "Further reading" }[page.type] ?? "";
+  if (page.type === "intro") {
+    return `<div class="page-kicker">
+      <span class="topic-chip">${esc(doc.topic.title)} · ${doc.topic.estimatedMinutes} min</span>
+    </div>`;
+  }
+  return `<div class="page-kicker"><span class="eyebrow">${esc(label)} · ${i + 1} of ${doc.pages.length}</span></div>`;
+}
+
+function renderPage(page, i) {
+  let body;
+  switch (page.type) {
+    case "summary":
+      body = `
+        <div class="summary-card"><ol>${page.keyPoints.map((k) => `<li><span>${inline(k)}</span></li>`).join("")}</ol></div>
+        ${page.keyTerms?.length ? `
+          <h3 class="terms-title">Key terms</h3>
+          <div class="terms">${page.keyTerms.map((t) => `<dl class="b-keyterm"><dt>${esc(t.term)}</dt><dd>${inline(t.definition)}</dd></dl>`).join("")}</div>` : ""}`;
+      break;
+    case "sources":
+      body = `
+        ${page.intro ? `<p class="b-paragraph" style="margin-bottom:22px">${inline(page.intro)}</p>` : ""}
+        <ol class="sources-list">${doc.sources.map((s) => renderSourceItem(s)).join("")}</ol>`;
+      break;
+    default: // intro, lesson, and any future block-based page type
+      body = `<div class="blocks">${renderBlocks(page.blocks ?? [], { citeFor, base })}</div>
+        ${page.type === "intro" ? sampleBanner(doc, "A sample lesson showing the Daily Learn format.") : ""}`;
+  }
+  return `
+    <article class="wrap">
+      ${kicker(page, i)}
+      <h1 class="page-title">${esc(page.title)}</h1>
+      ${body}
+      <div class="end-marker" aria-hidden="true"></div>
+    </article>`;
+}
+
+function renderDone() {
+  const lessonPages = doc.pages.filter((p) => p.type === "lesson").length;
+  return `
+    <div class="wrap done">
+      <div class="done-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h1>Lesson complete</h1>
+      <p>You've learned the basics of <strong>${esc(doc.topic.title.toLowerCase())}</strong>. Come back tomorrow for a new topic.</p>
+      <div class="done-stats">
+        <div class="stat"><b>${lessonPages}</b><span>lesson pages</span></div>
+        <div class="stat"><b>${doc.topic.estimatedMinutes} min</b><span>reading</span></div>
+        <div class="stat"><b>${doc.sources.length}</b><span>sources</span></div>
+      </div>
+      <button class="btn-secondary" id="review">Review the lesson</button>
+    </div>`;
+}
+
+// ---------- Progress bar ----------
+
+function buildProgress() {
+  progressEl.innerHTML = doc.pages
+    .map((p, i) => `<li><button type="button" data-i="${i}" aria-label="Page ${i + 1}: ${esc(p.title)}"><span class="fill"></span></button></li>`)
+    .join("");
+  progressEl.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-i]");
+    if (b && !b.disabled) go(Number(b.dataset.i));
+  });
+}
+
+function updateProgress(scrollFraction = 0) {
+  progressEl.querySelectorAll("button").forEach((b, i) => {
+    let p = 0;
+    if (finished || state.done.has(i)) p = 1;
+    else if (i === state.current) p = scrollFraction;
+    b.querySelector(".fill").style.setProperty("--p", p.toFixed(3));
+    b.disabled = i > state.furthest;
+    if (i === state.current && !finished) b.setAttribute("aria-current", "step");
+    else b.removeAttribute("aria-current");
+  });
+}
+
+function scrollFraction() {
+  const marker = stage.querySelector(".end-marker");
+  if (!marker) return 1;
+  const visibleBottom = window.innerHeight - actionHeight();
+  const markerTop = marker.getBoundingClientRect().top + window.scrollY;
+  const range = markerTop - visibleBottom;
+  if (range <= 0) return 1;
+  return Math.min(1, Math.max(0, window.scrollY / range));
+}
+
+// ---------- Navigation ----------
+
+function updateAction() {
+  const last = state.current === doc.pages.length - 1;
+  const unlocked = state.done.has(state.current);
+  if (finished) {
+    continueBtn.disabled = false;
+    continueBtn.textContent = "Back to home";
+    hint.textContent = "";
+    return;
+  }
+  const wasDisabled = continueBtn.disabled;
+  continueBtn.disabled = !unlocked;
+  continueBtn.textContent = last ? "Finish lesson" : state.current === 0 ? "Let's begin" : "Continue";
+  hint.textContent = unlocked ? "" : "Read to the end of the page to continue";
+  if (wasDisabled && unlocked) {
+    continueBtn.classList.remove("unlocked");
+    void continueBtn.offsetWidth;
+    continueBtn.classList.add("unlocked");
+  }
+  backBtn.disabled = state.current === 0;
+}
+
+function markBottomReached() {
+  if (finished || state.done.has(state.current)) return;
+  state.done.add(state.current);
+  state.furthest = Math.max(state.furthest, Math.min(state.current + 1, doc.pages.length - 1));
+  save();
+  updateProgress();
+  updateAction();
+}
+
+function show(direction) {
+  observer?.disconnect();
+  stage.innerHTML = finished ? renderDone() : renderPage(doc.pages[state.current], state.current);
+  const el = stage.firstElementChild;
+  el.classList.add("dl-page");
+  if (direction) el.classList.add(direction > 0 ? "enter-fwd" : "enter-back");
+  window.scrollTo({ top: 0, behavior: "instant" });
+  document.title = finished ? `Lesson complete · ${doc.topic.title}` : `${doc.pages[state.current].title} · ${doc.topic.title}`;
+
+  if (finished) {
+    stage.querySelector("#review").addEventListener("click", () => {
+      finished = false;
+      go(0);
+    });
+  } else {
+    // The page counts as read once its end marker scrolls above the Continue bar.
+    observer = new IntersectionObserver(
+      (entries) => entries.some((e) => e.isIntersecting) && markBottomReached(),
+      { rootMargin: `0px 0px -${Math.round(actionHeight())}px 0px` },
+    );
+    observer.observe(stage.querySelector(".end-marker"));
+  }
+  updateProgress(finished ? 1 : scrollFraction());
+  updateAction();
+}
+
+function go(i) {
+  if (i < 0 || i > state.furthest || i >= doc.pages.length) return;
+  const dir = finished ? -1 : Math.sign(i - state.current) || 0;
+  finished = false;
+  state.current = i;
+  save();
+  show(dir);
+}
+
+continueBtn.addEventListener("click", () => {
+  if (continueBtn.disabled) return;
+  if (finished) {
+    location.href = document.querySelector('a[aria-label="Close lesson"]').href;
+    return;
+  }
+  if (state.current < doc.pages.length - 1) {
+    go(state.current + 1);
+  } else {
+    state.completed = true;
+    finished = true;
+    save();
+    show(1);
+  }
+});
+
+backBtn.addEventListener("click", () => {
+  if (finished) return go(doc.pages.length - 1);
+  go(state.current - 1);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("a, button") && (e.key === "Enter" || e.key === " ")) return;
+  if (e.key === "ArrowRight" || e.key === "Enter") continueBtn.click();
+  if (e.key === "ArrowLeft") backBtn.click();
+});
+
+let ticking = false;
+window.addEventListener("scroll", () => {
+  if (ticking || finished) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    updateProgress(scrollFraction());
+    ticking = false;
+  });
+}, { passive: true });
+
+// ---------- Start ----------
+
+try {
+  ({ doc, base } = await loadContent("daily-learn"));
+  storeKey = `le:learn:${doc.date}:${doc.topic.id}`;
+  restore();
+  buildProgress();
+  show(0);
+} catch (err) {
+  action.hidden = true;
+  showError(stage, err);
+}
