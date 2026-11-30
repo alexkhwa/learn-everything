@@ -45,6 +45,8 @@
     import { loadContent, formatDate, selectedDate, mountNav, ICONS } from "./common.js";
 
     mountNav("home");
+    // The address-bar hint only applies to the browser preview.
+    if (window.__TAURI__) document.querySelector(".home-foot").hidden = true;
     document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon]));
     const date = selectedDate();
     document.getElementById("today").textContent = formatDate(date);
