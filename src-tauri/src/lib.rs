@@ -39,12 +39,64 @@ fn ratings_file_path(app: tauri::AppHandle) -> Result<String, String> {
     Ok(ratings_path(&app)?.display().to_string())
 }
 
+/// Downloaded content (manifest, day files, topic catalogue) is kept in a
+/// "cache" folder in the app's data folder for offline reading. Keys are
+/// plain file names, checked so they can't point outside that folder.
+fn store_path(app: &tauri::AppHandle, key: &str) -> Result<PathBuf, String> {
+    let valid = !key.is_empty()
+        && key.len() <= 100
+        && !key.starts_with('.')
+        && key.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '-' | '_' | '.'));
+    if !valid {
+        return Err(format!("invalid store key: {key}"));
+    }
+    let dir = app.path().app_data_dir().map_err(|e| e.to_string())?.join("cache");
+    fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    Ok(dir.join(key))
+}
+
+#[tauri::command]
+fn read_store(app: tauri::AppHandle, key: String) -> Result<Option<String>, String> {
+    match fs::read_to_string(store_path(&app, &key)?) {
+        Ok(text) => Ok(Some(text)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(e.to_string()),
+    }
+}
+
+#[tauri::command]
+fn write_store(app: tauri::AppHandle, key: String, contents: String) -> Result<(), String> {
+    if contents.len() > 10 * 1024 * 1024 {
+        return Err("too large to store".into());
+    }
+    let path = store_path(&app, &key)?;
+    let tmp = path.with_extension("tmp");
+    fs::write(&tmp, contents).map_err(|e| e.to_string())?;
+    fs::rename(&tmp, &path).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn remove_store(app: tauri::AppHandle, key: String) -> Result<(), String> {
+    match fs::remove_file(store_path(&app, &key)?) {
+        Ok(()) => Ok(()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(e.to_string()),
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = tauri::Builder::default()
         // Opens source links in the user's normal web browser.
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![read_ratings, write_ratings, ratings_file_path]);
+        .invoke_handler(tauri::generate_handler![
+            read_ratings,
+            write_ratings,
+            ratings_file_path,
+            read_store,
+            write_store,
+            remove_store
+        ]);
 
     // Remembers the window's size and position between launches (desktop only).
     #[cfg(desktop)]

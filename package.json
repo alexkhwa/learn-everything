@@ -10,7 +10,8 @@
     "build:web": "node tools/build-web.mjs",
     "tauri": "tauri",
     "app:dev": "tauri dev",
-    "app:build": "tauri build"
+    "app:build": "tauri build",
+    "sync-topics": "node tools/sync-topics.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

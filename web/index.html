@@ -35,24 +35,20 @@
         </a>
       </div>
 
-      <p class="home-foot">
-        Showing the example files in <code>content/examples/</code>.
-        Add <code>?date=YYYY-MM-DD</code> to the address to view another day's folder.
-      </p>
+      <p class="home-foot" id="content-status" role="status"></p>
     </div>
   </main>
 
   <script type="module">
     import { loadContent, formatDate, selectedDate, mountNav, ICONS } from "./common.js";
+    import { contentStatus } from "./sources.js";
 
     mountNav("home");
-    // The address-bar hint only applies to the browser preview.
-    if (window.__TAURI__) document.querySelector(".home-foot").hidden = true;
     document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon]));
     const date = selectedDate();
-    document.getElementById("today").textContent = formatDate(date);
 
     loadContent("world-today", date).then(({ doc }) => {
+      document.getElementById("today").textContent = formatDate(doc.date);
       document.getElementById("wt-headline").textContent = doc.sections[0].headline;
       document.getElementById("wt-desc").textContent =
         `${doc.sections.length} sections · about ${doc.readingTimeMinutes ?? 5} minutes${doc.sample ? " · example content" : ""}`;
@@ -74,6 +70,12 @@
           badge.textContent = "In progress";
         }
       } catch {}
+    }).catch(() => {});
+
+    contentStatus().then((s) => {
+      const el = document.getElementById("content-status");
+      el.textContent = s.text;
+      el.dataset.origin = s.origin;
     }).catch(() => {});
   </script>
 </body>

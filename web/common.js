@@ -2,26 +2,23 @@
 
 import { SETTINGS_ICONS } from "./settings.js";
 
-export const DEFAULT_DATE = "2026-11-30";
+import { loadDay } from "./sources.js";
 
-/** Read ?date=YYYY-MM-DD from the URL, falling back to the example day. */
+/** The ?date=YYYY-MM-DD in the URL, or null for the newest day. */
 export function selectedDate() {
   const d = new URLSearchParams(location.search).get("date");
-  return d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : DEFAULT_DATE;
+  return d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null;
 }
 
-/** Folder holding one day's files. Image paths in the JSON are relative to it. */
-export function contentBase(date) {
-  return new URL(`content/examples/${date}/`, location.href);
-}
-
+/**
+ * Load one of the day's files ("world-today" or "daily-learn") from the
+ * content source (see sources.js). Returns { doc, base, date, origin };
+ * base is the folder that image paths in the file are relative to.
+ */
 export async function loadContent(kind, date = selectedDate()) {
-  const url = new URL(`${kind}.json`, contentBase(date));
-  const res = await fetch(url, { cache: "no-store" });
-  if (!res.ok) throw new Error(`Could not load ${url.pathname} (HTTP ${res.status})`);
-  const doc = await res.json();
-  if (doc.kind !== kind) throw new Error(`${url.pathname} has kind "${doc.kind}", expected "${kind}"`);
-  return { doc, base: contentBase(date) };
+  const result = await loadDay(kind, date);
+  if (result.doc?.kind !== kind) throw new Error(`The ${kind} file for ${result.date} isn't valid`);
+  return result;
 }
 
 export function formatDate(iso, opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) {
@@ -118,7 +115,7 @@ export function showError(el, err) {
   el.innerHTML = `<div class="wrap load-error">
     <p><strong>Couldn't load today's content.</strong></p>
     <p>${esc(err.message)}</p>
-    <p>Pages must be served over HTTP, not opened as files. From the repository root run <code>npm run serve</code> and open <code>http://localhost:8000/</code>.</p>
+    <p>If you're previewing in a browser, pages must be served over HTTP, not opened as files: from the repository root run <code>npm run serve</code> and open <code>http://localhost:8000/</code>.</p>
   </div>`;
 }
 
@@ -150,7 +147,7 @@ const NAV = [
 
 /** Render the desktop sidebar and phone tab bar. `active` is a NAV id. */
 export function mountNav(active) {
-  const date = selectedDate();
+  const today = new Date().toISOString().slice(0, 10);
   const link = (n, cls) =>
     `<a class="${cls}" href="${n.href}" data-keep-date${n.id === active ? ' aria-current="page"' : ""}>${ICONS[n.icon]}<span>${esc(n.label)}</span></a>`;
 
@@ -160,7 +157,7 @@ export function mountNav(active) {
     <a class="brand" href="index.html" data-keep-date><span class="brand-mark">L</span>Learn Everything</a>
     <nav aria-label="Main">${NAV.map((n) => link(n, "nav-item")).join("")}</nav>
     <button type="button" class="nav-item" data-open-settings aria-haspopup="dialog">${SETTINGS_ICONS.gear}<span>Settings</span></button>
-    <div class="sidebar-foot">${esc(formatDate(date, { weekday: "short", day: "numeric", month: "short", year: "numeric" }))}</div>`;
+    <div class="sidebar-foot">${esc(formatDate(today, { weekday: "short", day: "numeric", month: "short", year: "numeric" }))}</div>`;
   document.body.prepend(sidebar);
 
   const tabbar = document.createElement("footer");

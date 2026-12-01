@@ -86,11 +86,15 @@ Each day's content is two JSON files, defined by JSON Schemas in `schemas/`:
 
 Both files share a `sources` list. Text cites sources by id, so the app can link every summary to its originals. Text is made of typed blocks (`paragraph`, `callout`, `keyTerm`, `list`, `quote`, `image`, `heading`), and apps skip block types they don't recognise. Text may only use `**bold**` and `*italic*`.
 
-`content/topics.json` lists every Daily Learn topic: 1,095 of them, three years' worth, across the 33 areas in `docs/topic-areas.md`. One topic per line, each with an id, title, area, level (known, mid or niche), era, region, five tags, a few keywords, a one-line hook and a `used` flag.
+Daily content is published in the content repository [`alexkhwa/learn-everything-content`](https://github.com/alexkhwa/learn-everything-content): a `manifest.json` (`schemas/manifest.schema.json`) lists every published day and points to its files, and the app reads it first. The app's download code is in `web/sources.js`; saved copies live in the app data folder's `cache` folder (browser storage in the preview). Check a checkout of the content repository with `node tools/validate.mjs ../learn-everything-content`.
+
+The topic catalogue lists every Daily Learn topic: 1,095 of them, three years' worth, across the 33 areas in `docs/topic-areas.md`. One topic per line, each with an id, title, area, level (known, mid or niche), era, region, five tags, a few keywords, a one-line hook and a `used` flag.
 
 Tags come from a fixed vocabulary of 194 general tags in 10 groups (`tagVocabulary` at the top of the file), such as `urban_planning`, `cold_war`, `paradoxes` or `unsung_heroes`. Every tag is shared by at least five topics, so a rating on one topic tells the interests profile something about others; the validator enforces both rules. Specific names and places (`brazil`, `buses`) go in `keywords`, which are kept for search but not used for profiling. Topics are picked at random with equal chance from those not yet used, so nothing repeats until all have been used; level doesn't affect picking.
 
-Example files are in `content/examples/2026-11-30/`. The World Today example is invented, with placeholder sources; the Daily Learn example is a real lesson with real sources.
+The master catalogue is `topics.json` in the content repository, where the daily task marks topics as used. `content/topics.json` here is the copy built into the app for first launch and offline use; refresh it with `npm run sync-topics` (expects the content repository cloned next to this one).
+
+Example files are in `content/examples/2026-11-30/`; they are also the built-in fallback day. The World Today example is invented, with placeholder sources; the Daily Learn example is a real lesson with real sources.
 
 ## Status
 Proof of concept. Built so far: the app pages (home, World Today, Daily Learn, Settings), thumbs-up/down ratings with an interests profile, the 1,095-topic catalogue with its tag vocabulary, file formats and a validator, and a Windows desktop build. All content is still the bundled demo day: nothing generates or downloads daily content yet.
@@ -99,9 +103,9 @@ Proof of concept. Built so far: the app pages (home, World Today, Daily Learn, S
 The plan agreed on 1 December 2026. Tick items off as they land; add new ones rather than rewriting history.
 
 ### Phase 1: Daily content pipeline (shared edition)
-Every day at about 00:02 (Paris time), a Claude scheduled task writes that day's content and publishes it; the app downloads it.
-- [ ] Public content repository holding only daily content files (no code), served by GitHub's free hosting. Must be created as public by the owner, or created private and switched to public.
-- [ ] App: download the day's files from a content source, keep them for offline reading, fall back to the last downloaded day or the bundled demo, and show when content was last updated
+Every day at 00:02 Paris time (all year, so CET in winter and CEST in summer), a Claude scheduled task writes that day's content and publishes it; the app downloads it.
+- [x] Content repository [`alexkhwa/learn-everything-content`](https://github.com/alexkhwa/learn-everything-content), holding only content files (no code): `manifest.json`, one folder per day, and the master `topics.json`. *Created private; the app can download from it once it is switched to public.*
+- [x] App: downloads the newest day listed in the manifest, keeps a copy on the device for offline reading (last 14 days), falls back to the saved copy or the built-in demo day, and shows on the home page where the content came from and when it was updated
 - [ ] `pipeline/` in this repo: the daily prompt, a list of news feeds, and helper scripts to pick a random unused topic, read the feeds, validate the output and publish it
 - [ ] World Today from free RSS feeds (starting list: BBC, The Guardian, Al Jazeera, Deutsche Welle, NPR, France 24), summarised in the app's own words with links to the originals
 - [ ] Daily Learn lesson on a random unused topic, with real sources found on the web; the task marks the topic as used
@@ -154,9 +158,10 @@ These rules keep later phases, new APIs and new content types from needing a rew
 | 2026-12-01 | "Sign in" means connecting a profile to a content source, not signing in with a Claude account | There's no official way for another app to sign in with a Claude account and use its plan: apps reach Claude only through API keys or developer sign-ins, which are billed separately. Each person's own Claude scheduled task writing their own feed achieves the same goal for free |
 | 2026-12-01 | A carousel with a refresh button instead of infinite scroll | More efficient; works from a growing pool rather than generating on demand |
 | 2026-12-01 | Games come after the carousel | Core reading loop first |
+| 2026-12-01 | Daily schedule at 00:02 Paris time all year | Follows local clock changes |
+| 2026-12-01 | The content repository holds the master topic catalogue; the app bundles a copy (`npm run sync-topics`) | The daily task updates `used` flags there; the bundled copy covers first launch and offline use |
 
 ## Open questions
-- Exact schedule time: 00:02 Paris time all year (00:02 CEST in summer), or 00:02 CET all year (01:02 in summer)?
 - Final news feed list (starting list in phase 1)
 - Format of the middle Daily Learn pages (for now: titled lists of content blocks)
 - Balance of the topic catalogue: it leans niche (6% well known), towards Europe and North America, and towards the 20th century

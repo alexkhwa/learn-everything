@@ -1046,3 +1046,5 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink-3) 4
 .interests-where { margin: 4px 0 6px; font-size: 12px; color: var(--ink-3); word-break: break-all; }
 .btn-secondary.danger { color: var(--red-text); padding-left: 0; }
 .btn-secondary.danger:hover { background: var(--red-soft); padding-left: 12px; }
+.home-foot[data-origin="saved"]::before { content: "●"; color: var(--red); margin-right: 6px; }
+.home-foot[data-origin="network"]::before { content: "●"; color: var(--blue); margin-right: 6px; }

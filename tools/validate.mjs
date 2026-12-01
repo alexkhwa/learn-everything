@@ -17,7 +17,7 @@ const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false, strictRequired: false, strictTuples: false });
 addFormats(ajv);
-for (const name of ["common", "world-today", "daily-learn", "topics", "ratings"]) {
+for (const name of ["common", "world-today", "daily-learn", "topics", "ratings", "manifest"]) {
   ajv.addSchema(readJson(join(root, "schemas", `${name}.schema.json`)));
 }
 const validators = {
@@ -25,6 +25,7 @@ const validators = {
   "daily-learn": ajv.getSchema("https://learn-everything.local/schemas/daily-learn.schema.json"),
   topics: ajv.getSchema("https://learn-everything.local/schemas/topics.schema.json"),
   ratings: ajv.getSchema("https://learn-everything.local/schemas/ratings.schema.json"),
+  manifest: ajv.getSchema("https://learn-everything.local/schemas/manifest.schema.json"),
 };
 
 function findJson(dir) {
@@ -101,6 +102,17 @@ function catalogue() {
 
 function semanticChecks(doc, file) {
   if (doc.kind === "topics") return topicChecks(doc);
+  if (doc.kind === "manifest") {
+    const errors = [];
+    const dates = doc.days.map((d) => d.date);
+    for (const d of duplicates(dates)) errors.push(`day ${d} is listed more than once`);
+    if ([...dates].sort().join() !== dates.join()) errors.push("days must be listed oldest first");
+    if (!dates.includes(doc.latest)) errors.push(`latest (${doc.latest}) is not in days`);
+    else if (doc.latest !== dates.at(-1)) errors.push(`latest (${doc.latest}) is not the newest day`);
+    const paths = [doc.topics, ...doc.days.flatMap((d) => [d.worldToday, d.dailyLearn])].filter(Boolean);
+    for (const p of paths) if (!existsSync(join(dirname(file), p))) errors.push(`file not found: ${p}`);
+    return { errors, warnings: [] };
+  }
   if (doc.kind === "ratings") {
     const errors = duplicates(doc.ratings.map((r) => r.topicId)).map((d) => `topic "${d}" is rated more than once`);
     const warnings = doc.ratings.filter((r) => !catalogue().has(r.topicId)).map((r) => `rated topic "${r.topicId}" is not in content/topics.json`);
@@ -175,8 +187,10 @@ function semanticChecks(doc, file) {
   return { errors, warnings };
 }
 
+// Arguments may be files or folders (searched for .json files), e.g. a
+// checkout of the content repository.
 const files = process.argv.length > 2
-  ? process.argv.slice(2).map((p) => resolve(p))
+  ? process.argv.slice(2).flatMap((p) => (statSync(resolve(p)).isDirectory() ? findJson(resolve(p)) : [resolve(p)]))
   : findJson(join(root, "content"));
 
 let failed = 0;

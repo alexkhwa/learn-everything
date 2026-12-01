@@ -6,9 +6,11 @@
 //
 // The list of ratings is the source of truth. The profile (likes and dislikes
 // per tag, area, era, region and level) is recalculated from it on every save,
-// using each topic's current tags from content/topics.json, so it stays right
+// using each topic's current tags from the topic catalogue, so it stays right
 // if tags change. Each rating also keeps a snapshot of the topic's labels, used
 // if the topic is ever removed from the catalogue.
+
+import { loadTopicsText } from "./sources.js";
 
 const STORAGE_KEY = "le:ratings";
 const invoke = () => window.__TAURI__?.core?.invoke;
@@ -49,10 +51,10 @@ export async function loadRatings() {
 // ---------- Topic catalogue ----------
 
 let cataloguePromise;
-/** Map of topic id -> topic from content/topics.json (loaded once). */
+/** Map of topic id -> topic, from the content source's catalogue (loaded once). */
 export function loadCatalogue() {
-  cataloguePromise ??= fetch(new URL("content/topics.json", location.href), { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : { topics: [], areas: {} }))
+  cataloguePromise ??= loadTopicsText()
+    .then((text) => JSON.parse(text))
     .then((d) => ({ topics: new Map(d.topics.map((t) => [t.id, t])), areas: d.areas || {} }))
     .catch(() => ({ topics: new Map(), areas: {} }));
   return cataloguePromise;
