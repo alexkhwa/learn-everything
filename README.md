@@ -46,6 +46,7 @@ Each day the app picks one topic and teaches it as a short sequence of pages.
 
 ## Planning notes
 - [`docs/topic-areas.md`](docs/topic-areas.md): every Daily Learn topic area, what it covers and example topics (reference only; not used by the app)
+- [`docs/stress-test-2026-12-01.md`](docs/stress-test-2026-12-01.md): stress test results and the fixes they led to
 
 ## Settings
 A Settings window (sidebar, phone tab bar, or the gear in a lesson) offers:
@@ -63,7 +64,7 @@ The file holds:
 - `ratings`: one entry per rated topic (topic id, up or down, when), the permanent record
 - `profile`: likes and dislikes tallied per tag, area, era, region and level, each with a score from −1 (disliked) to +1 (liked), recalculated from `ratings` on every save using the topics' current tags
 
-The format is in `schemas/ratings.schema.json`; check a saved file with `node tools/validate.mjs path/to/ratings.json`. Settings shows the profile under "Your interests", where it can also be cleared. Ratings don't affect which topic is picked yet; the data is collected for later use.
+If `ratings.json` is ever damaged, the app keeps it as `ratings.damaged-<time>.json` next to it before writing a new file, so earlier ratings can be recovered. The format is in `schemas/ratings.schema.json`; check a saved file with `node tools/validate.mjs path/to/ratings.json`. Settings shows the profile under "Your interests", where it can also be cleared. Ratings don't affect which topic is picked yet; the data is collected for later use.
 
 ## Design
 **Feel:** minimal and tappable, similar to Duolingo or Brilliant. Moving through the pages should feel like a journey that encourages the reader to keep going.

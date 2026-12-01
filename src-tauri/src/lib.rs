@@ -27,6 +27,17 @@ fn write_ratings(app: tauri::AppHandle, contents: String) -> Result<(), String> 
     }
     serde_json::from_str::<serde_json::Value>(&contents).map_err(|e| format!("not valid JSON: {e}"))?;
     let path = ratings_path(&app)?;
+    // If the existing file is damaged (not valid JSON), set it aside instead
+    // of overwriting it, so earlier ratings can still be recovered by hand.
+    if let Ok(existing) = fs::read_to_string(&path) {
+        if serde_json::from_str::<serde_json::Value>(&existing).is_err() {
+            let stamp = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_secs())
+                .unwrap_or(0);
+            let _ = fs::rename(&path, path.with_file_name(format!("ratings.damaged-{stamp}.json")));
+        }
+    }
     // Write to a temporary file first, then swap it in, so a crash mid-write
     // can't leave a half-written ratings file.
     let tmp = path.with_extension("json.tmp");

@@ -27,7 +27,14 @@ const CLOCKS = ["system", "12", "24"];
 export function timeFormatOptions(clock = loadSettings().clock) {
   if (clock === "12") return { hour: "numeric", minute: "2-digit", hour12: true };
   if (clock === "24") return { hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
-  return { hour: "numeric", minute: "2-digit" };
+  // System: follow the computer's own 12/24-hour choice. 24-hour clocks get
+  // two-digit hours (09:05, not 9:05); 12-hour clocks don't (9:05 AM).
+  return systemUses24Hour() ? { hour: "2-digit", minute: "2-digit" } : { hour: "numeric", minute: "2-digit" };
+}
+
+function systemUses24Hour() {
+  const cycle = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hourCycle;
+  return cycle === "h23" || cycle === "h24";
 }
 
 export const formatTime = (date, clock) => date.toLocaleTimeString(undefined, timeFormatOptions(clock));

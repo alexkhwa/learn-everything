@@ -150,6 +150,29 @@ export function getManifest() {
 
 const FIELD = { "world-today": "worldToday", "daily-learn": "dailyLearn" };
 
+/**
+ * A quick check that a day's file has the parts the pages rely on, so a
+ * broken file (valid JSON, wrong shape) is treated like a failed download:
+ * it is never saved, and the saved copy or built-in day is used instead.
+ * Full validation is tools/validate.mjs; this only guards against crashes.
+ */
+function isUsableDay(kind, doc) {
+  if (!doc || doc.kind !== kind || !Array.isArray(doc.sources)) return false;
+  const blocksOk = (blocks) => Array.isArray(blocks) && blocks.every((b) => b && typeof b.type === "string");
+  if (kind === "world-today") {
+    return Array.isArray(doc.sections) && doc.sections.length > 0 &&
+      doc.sections.every((s) => s && s.id && s.title && s.headline && blocksOk(s.blocks) && Array.isArray(s.sourceIds));
+  }
+  if (kind === "daily-learn") {
+    const p = doc.pages;
+    return !!(doc.topic && doc.topic.id && doc.topic.title) && Array.isArray(p) && p.length >= 4 &&
+      p.every((page) => page && page.id && page.type && page.title) &&
+      p.filter((page) => page.type === "intro" || page.type === "lesson").every((page) => blocksOk(page.blocks)) &&
+      p.filter((page) => page.type === "summary").every((page) => Array.isArray(page.keyPoints));
+  }
+  return false;
+}
+
 async function loadBundled(kind) {
   const info = bundledManifest();
   const url = new URL(`${BUNDLED_DATE}/${kind}.json`, info.base);
@@ -177,6 +200,7 @@ export async function loadDay(kind, date = null) {
     try {
       const text = await fetchText(url.href);
       const doc = JSON.parse(text);
+      if (!isUsableDay(kind, doc)) throw new Error("the file is incomplete");
       await storeWrite(key, text);
       await rememberDay(entry.date);
       return result(doc, "network");
@@ -186,7 +210,10 @@ export async function loadDay(kind, date = null) {
   }
   try {
     const saved = await storeRead(key);
-    if (saved) return result(JSON.parse(saved), "saved");
+    if (saved) {
+      const doc = JSON.parse(saved);
+      if (isUsableDay(kind, doc)) return result(doc, "saved");
+    }
   } catch {}
   return loadBundled(kind);
 }
