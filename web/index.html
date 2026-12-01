@@ -11,7 +11,9 @@
   <main class="app-main home">
     <div class="wrap">
       <header class="home-hero">
-        <div class="eyebrow blue" id="today">Today</div>
+        <div class="eyebrow blue home-now">
+          <time id="today-date"></time><span class="home-now-sep" aria-hidden="true">·</span><time id="clock" class="clock"></time>
+        </div>
         <h1 class="display">Good to see you.</h1>
         <p class="lede">A short look at the world, and one new idea, every day.</p>
       </header>
@@ -19,7 +21,7 @@
       <div class="home-cards">
         <a class="home-card" href="world-today.html" data-keep-date>
           <span class="card-icon" data-icon="world"></span>
-          <div class="eyebrow">World Today</div>
+          <div class="eyebrow">World Today<span id="wt-day"></span></div>
           <h2 id="wt-headline">Today's briefing</h2>
           <p id="wt-desc">Eight short sections on world events, each linked to its sources.</p>
           <span class="go">Read the briefing <span aria-hidden="true">→</span></span>
@@ -28,7 +30,7 @@
         <a class="home-card featured" href="daily-learn.html" data-keep-date>
           <span class="badge" id="dl-badge">New today</span>
           <span class="card-icon" data-icon="learn"></span>
-          <div class="eyebrow">Daily Learn</div>
+          <div class="eyebrow">Daily Learn<span id="dl-day"></span></div>
           <h2 id="dl-title">Today's lesson</h2>
           <p id="dl-desc">One topic, taught as a short journey of pages.</p>
           <span class="go" id="dl-go">Start learning <span aria-hidden="true">→</span></span>
@@ -40,21 +42,48 @@
   </main>
 
   <script type="module">
-    import { loadContent, formatDate, selectedDate, mountNav, ICONS } from "./common.js";
+    import { loadContent, formatShortDate, localISODate, selectedDate, mountNav, ICONS } from "./common.js";
     import { contentStatus } from "./sources.js";
 
     mountNav("home");
     document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon]));
     const date = selectedDate();
 
+    // Live date and clock from this computer's clock. Times follow the
+    // system's own format (12 or 24 hour). It ticks on each new minute, and
+    // catches up straight away after the computer wakes from sleep.
+    const dateEl = document.getElementById("today-date");
+    const clockEl = document.getElementById("clock");
+    function renderNow() {
+      const now = new Date();
+      dateEl.textContent = now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      dateEl.dateTime = localISODate(now);
+      clockEl.textContent = now.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+      clockEl.dateTime = now.toISOString();
+    }
+    let tick;
+    function scheduleTick() {
+      renderNow();
+      clearTimeout(tick);
+      tick = setTimeout(scheduleTick, 60000 - (Date.now() % 60000) + 50);
+    }
+    scheduleTick();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) scheduleTick(); });
+
+    // When a card shows an earlier day's content, say which day.
+    const markDay = (id, iso) => {
+      if (iso && iso !== localISODate()) document.getElementById(id).textContent = ` · ${formatShortDate(iso)}`;
+    };
+
     loadContent("world-today", date).then(({ doc }) => {
-      document.getElementById("today").textContent = formatDate(doc.date);
+      markDay("wt-day", doc.date);
       document.getElementById("wt-headline").textContent = doc.sections[0].headline;
       document.getElementById("wt-desc").textContent =
         `${doc.sections.length} sections · about ${doc.readingTimeMinutes ?? 5} minutes${doc.sample ? " · example content" : ""}`;
     }).catch(() => {});
 
     loadContent("daily-learn", date).then(({ doc }) => {
+      markDay("dl-day", doc.date);
       document.getElementById("dl-title").textContent = doc.topic.title;
       document.getElementById("dl-desc").textContent =
         `${doc.topic.subtitle ? doc.topic.subtitle + " · " : ""}${doc.pages.length} pages · ${doc.topic.estimatedMinutes} min`;

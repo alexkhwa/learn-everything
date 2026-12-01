@@ -1048,3 +1048,8 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink-3) 4
 .btn-secondary.danger:hover { background: var(--red-soft); padding-left: 12px; }
 .home-foot[data-origin="saved"]::before { content: "●"; color: var(--red); margin-right: 6px; }
 .home-foot[data-origin="network"]::before { content: "●"; color: var(--blue); margin-right: 6px; }
+
+/* Live date and clock on the home page. */
+.home-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.home-now-sep { opacity: 0.6; }
+.clock { font-variant-numeric: tabular-nums; }

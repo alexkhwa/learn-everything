@@ -26,6 +26,12 @@ export function formatDate(iso, opts = { weekday: "long", day: "numeric", month:
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(undefined, { ...opts, timeZone: "UTC" });
 }
 
+/** Today's date on this computer's clock, as YYYY-MM-DD (not UTC). */
+export function localISODate(d = new Date()) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 export function formatShortDate(iso) {
   return formatDate(iso, { day: "numeric", month: "short", year: "numeric" });
 }
@@ -145,9 +151,25 @@ const NAV = [
   { id: "daily-learn", href: "daily-learn.html", label: "Daily Learn", icon: "learn" },
 ];
 
+const SIDEBAR_DATE = { weekday: "short", day: "numeric", month: "short", year: "numeric" };
+
+/** Keep the sidebar's date current when the day changes (checked each minute). */
+function keepSidebarDateCurrent() {
+  const refresh = () => {
+    const el = document.querySelector(".sidebar-date");
+    const today = localISODate();
+    if (el && el.dateTime !== today) {
+      el.dateTime = today;
+      el.textContent = formatDate(today, SIDEBAR_DATE);
+    }
+  };
+  setInterval(refresh, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+}
+
 /** Render the desktop sidebar and phone tab bar. `active` is a NAV id. */
 export function mountNav(active) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localISODate();
   const link = (n, cls) =>
     `<a class="${cls}" href="${n.href}" data-keep-date${n.id === active ? ' aria-current="page"' : ""}>${ICONS[n.icon]}<span>${esc(n.label)}</span></a>`;
 
@@ -157,7 +179,7 @@ export function mountNav(active) {
     <a class="brand" href="index.html" data-keep-date><span class="brand-mark">L</span>Learn Everything</a>
     <nav aria-label="Main">${NAV.map((n) => link(n, "nav-item")).join("")}</nav>
     <button type="button" class="nav-item" data-open-settings aria-haspopup="dialog">${SETTINGS_ICONS.gear}<span>Settings</span></button>
-    <div class="sidebar-foot">${esc(formatDate(today, { weekday: "short", day: "numeric", month: "short", year: "numeric" }))}</div>`;
+    <div class="sidebar-foot"><time class="sidebar-date" datetime="${today}">${esc(formatDate(today, SIDEBAR_DATE))}</time></div>`;
   document.body.prepend(sidebar);
 
   const tabbar = document.createElement("footer");
@@ -166,6 +188,7 @@ export function mountNav(active) {
   document.body.append(tabbar);
 
   document.body.classList.add("app", "has-tabbar");
+  keepSidebarDateCurrent();
   carryDate();
 }
 
