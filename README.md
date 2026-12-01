@@ -44,6 +44,9 @@ Each day the app picks one topic and teaches it as a short sequence of pages.
 - Earlier pages can always be revisited
 - Progress bar at the top, split into one rounded rectangle per page, filling as pages are completed
 
+## Planning notes
+- [`docs/topic-areas.md`](docs/topic-areas.md): every Daily Learn topic area, what it covers and example topics (reference only; not used by the app)
+
 ## Settings
 A Settings window (sidebar, phone tab bar, or the gear in a lesson) offers:
 - **Theme:** Light, Dark, or match the system
