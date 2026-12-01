@@ -87,7 +87,7 @@ Each day's content is two JSON files, defined by JSON Schemas in `schemas/`:
 
 Both files share a `sources` list. Text cites sources by id, so the app can link every summary to its originals. Text is made of typed blocks (`paragraph`, `callout`, `keyTerm`, `list`, `quote`, `image`, `heading`), and apps skip block types they don't recognise. Text may only use `**bold**` and `*italic*`.
 
-Daily content is published in the content repository [`alexkhwa/learn-everything-content`](https://github.com/alexkhwa/learn-everything-content): a `manifest.json` (`schemas/manifest.schema.json`) lists every published day and points to its files, and the app reads it first. The app's download code is in `web/sources.js`; saved copies live in the app data folder's `cache` folder (browser storage in the preview). Check a checkout of the content repository with `node tools/validate.mjs ../learn-everything-content`.
+Daily content is published in the content repository [`alexkhwa/learn-everything-content-public`](https://github.com/alexkhwa/learn-everything-content-public): a `manifest.json` (`schemas/manifest.schema.json`) lists every published day and points to its files, and the app reads it first. The app's download code is in `web/sources.js`; saved copies live in the app data folder's `cache` folder (browser storage in the preview). Check a checkout of the content repository with `node tools/validate.mjs ../learn-everything-content-public`.
 
 The topic catalogue lists every Daily Learn topic: 1,095 of them, three years' worth, across the 33 areas in `docs/topic-areas.md`. One topic per line, each with an id, title, area, level (known, mid or niche), era, region, five tags, a few keywords, a one-line hook and a `used` flag.
 
@@ -105,7 +105,7 @@ The plan agreed on 1 December 2026. Tick items off as they land; add new ones ra
 
 ### Phase 1: Daily content pipeline (shared edition)
 Every day at 00:02 Paris time (all year, so CET in winter and CEST in summer), a Claude scheduled task writes that day's content and publishes it; the app downloads it.
-- [x] Content repository [`alexkhwa/learn-everything-content`](https://github.com/alexkhwa/learn-everything-content), holding only content files (no code): `manifest.json`, one folder per day, and the master `topics.json`. *Created private; the app can download from it once it is switched to public.*
+- [x] Content repository [`alexkhwa/learn-everything-content-public`](https://github.com/alexkhwa/learn-everything-content-public), holding only content files (no code): `manifest.json`, one folder per day, and the master `topics.json`.
 - [x] App: downloads the newest day listed in the manifest, keeps a copy on the device for offline reading (last 14 days), falls back to the saved copy or the built-in demo day, and shows on the home page where the content came from and when it was updated
 - [ ] `pipeline/` in this repo: the daily prompt, a list of news feeds, and helper scripts to pick a random unused topic, read the feeds, validate the output and publish it
 - [ ] World Today from free RSS feeds (starting list: BBC, The Guardian, Al Jazeera, Deutsche Welle, NPR, France 24), summarised in the app's own words with links to the originals
@@ -160,6 +160,7 @@ These rules keep later phases, new APIs and new content types from needing a rew
 | 2026-12-01 | A carousel with a refresh button instead of infinite scroll | More efficient; works from a growing pool rather than generating on demand |
 | 2026-12-01 | Games come after the carousel | Core reading loop first |
 | 2026-12-01 | Daily schedule at 00:02 Paris time all year | Follows local clock changes |
+| 2026-12-01 | Content is published in the public repository `learn-everything-content-public` (the first, private `learn-everything-content` couldn't be made public and is no longer used) | The app needs a public address to download from |
 | 2026-12-01 | The content repository holds the master topic catalogue; the app bundles a copy (`npm run sync-topics`) | The daily task updates `used` flags there; the bundled copy covers first launch and offline use |
 
 ## Open questions

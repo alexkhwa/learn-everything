@@ -13,7 +13,7 @@
 const SHARED_SOURCE = {
   id: "shared",
   name: "Shared daily edition",
-  url: "https://raw.githubusercontent.com/alexkhwa/learn-everything-content/main/",
+  url: "https://raw.githubusercontent.com/alexkhwa/learn-everything-content-public/main/",
 };
 
 const BUNDLED_DATE = "2026-11-30";
