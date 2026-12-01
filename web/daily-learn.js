@@ -239,9 +239,14 @@ backBtn.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (document.querySelector("dialog[open]")) return; // keys belong to the Settings window
   if (e.target.closest("a, button") && (e.key === "Enter" || e.key === " ")) return;
   if (e.key === "ArrowRight" || e.key === "Enter") continueBtn.click();
   if (e.key === "ArrowLeft") backBtn.click();
+});
+
+document.addEventListener("settingschange", () => {
+  if (!finished && doc) requestAnimationFrame(() => updateProgress(scrollFraction()));
 });
 
 let ticking = false;

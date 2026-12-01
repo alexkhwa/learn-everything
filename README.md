@@ -44,6 +44,14 @@ Each day the app picks one topic and teaches it as a short sequence of pages.
 - Earlier pages can always be revisited
 - Progress bar at the top, split into one rounded rectangle per page, filling as pages are completed
 
+## Settings
+A Settings window (sidebar, phone tab bar, or the gear in a lesson) offers:
+- **Theme:** Light, Dark, or match the system
+- **Text size:** five steps; scales reading text but not buttons and menus
+- **Reading font:** Caladea (default), Inter, or Atkinson Hyperlegible
+
+Changes apply immediately and are remembered on the device.
+
 ## Design
 **Feel:** minimal and tappable, similar to Duolingo or Brilliant. Moving through the pages should feel like a journey that encourages the reader to keep going.
 
@@ -81,7 +89,7 @@ Early prototype. Content schemas, one example day, the app pages and a Windows d
 ## Tech stack
 - **App pages:** plain HTML, CSS and JavaScript in `web/`, no framework or build step
 - **Desktop app:** [Tauri 2](https://tauri.app) in `src-tauri/`. It wraps the same pages in a native window using the system's web engine (Edge WebView2 on Windows, WebKit on macOS and Linux), so installers stay small. Tauri can also build iOS and Android apps from the same code later.
-- **Fonts:** Caladea (serif) and Inter (sans-serif) are bundled in `web/fonts/` under the SIL Open Font License, so the app looks the same on every system and offline.
+- **Fonts:** Caladea, Inter and Atkinson Hyperlegible are bundled in `web/fonts/` under the SIL Open Font License, so the app looks the same on every system and offline.
 - No accounts or services are needed to build or run the app.
 
 ## How to run

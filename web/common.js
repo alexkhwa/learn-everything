@@ -1,4 +1,6 @@
-// Shared helpers for the preview pages: loading content, rendering blocks.
+// Shared helpers for the app pages: loading content, rendering blocks.
+
+import { SETTINGS_ICONS } from "./settings.js";
 
 export const DEFAULT_DATE = "2026-11-30";
 
@@ -157,12 +159,13 @@ export function mountNav(active) {
   sidebar.innerHTML = `
     <a class="brand" href="index.html" data-keep-date><span class="brand-mark">L</span>Learn Everything</a>
     <nav aria-label="Main">${NAV.map((n) => link(n, "nav-item")).join("")}</nav>
+    <button type="button" class="nav-item" data-open-settings aria-haspopup="dialog">${SETTINGS_ICONS.gear}<span>Settings</span></button>
     <div class="sidebar-foot">${esc(formatDate(date, { weekday: "short", day: "numeric", month: "short", year: "numeric" }))}</div>`;
   document.body.prepend(sidebar);
 
   const tabbar = document.createElement("footer");
   tabbar.className = "tabbar";
-  tabbar.innerHTML = `<nav aria-label="Tabs">${NAV.map((n) => link(n, "")).join("")}</nav>`;
+  tabbar.innerHTML = `<nav aria-label="Tabs">${NAV.map((n) => link(n, "")).join("")}<button type="button" data-open-settings aria-haspopup="dialog">${SETTINGS_ICONS.gear}<span>Settings</span></button></nav>`;
   document.body.append(tabbar);
 
   document.body.classList.add("app", "has-tabbar");
