@@ -93,7 +93,9 @@ Each day's content is two JSON files, defined by JSON Schemas in `schemas/`:
 
 Both files share a `sources` list. Text cites sources by id, so the app can link every summary to its originals. Text is made of typed blocks (`paragraph`, `callout`, `keyTerm`, `list`, `quote`, `image`, `heading`), and apps skip block types they don't recognise. Text may only use `**bold**` and `*italic*`.
 
-`content/topics.json` lists every Daily Learn topic: 1,095 of them, three years' worth, across the 33 areas in `docs/topic-areas.md`. One topic per line, each with an id, title, area, level (known, mid or niche), era, region, five general tags, a one-line hook and a `used` flag. Topics are picked at random with equal chance from those not yet used, so nothing repeats until all have been used; level doesn't affect picking.
+`content/topics.json` lists every Daily Learn topic: 1,095 of them, three years' worth, across the 33 areas in `docs/topic-areas.md`. One topic per line, each with an id, title, area, level (known, mid or niche), era, region, five tags, a few keywords, a one-line hook and a `used` flag.
+
+Tags come from a fixed vocabulary of 194 general tags in 10 groups (`tagVocabulary` at the top of the file), such as `urban_planning`, `cold_war`, `paradoxes` or `unsung_heroes`. Every tag is shared by at least five topics, so a rating on one topic tells the interests profile something about others; the validator enforces both rules. Specific names and places (`brazil`, `buses`) go in `keywords`, which are kept for search but not used for profiling. Topics are picked at random with equal chance from those not yet used, so nothing repeats until all have been used; level doesn't affect picking.
 
 Example files are in `content/examples/2026-11-30/`. The World Today example is invented, with placeholder sources; the Daily Learn example is a real lesson with real sources.
 

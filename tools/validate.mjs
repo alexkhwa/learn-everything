@@ -61,11 +61,32 @@ function topicChecks(doc) {
   }
   for (const a of areas) if (!perArea[a]) warnings.push(`area "${a}" has no topics`);
 
+  // Tags must come from the vocabulary, and each must be shared by enough
+  // topics to be useful for the interests profile.
+  const MIN_TAG_USES = 5;
+  const vocab = new Map();
+  for (const [group, tags] of Object.entries(doc.tagVocabulary)) {
+    for (const tag of tags) {
+      if (vocab.has(tag)) errors.push(`tag "${tag}" is in both "${vocab.get(tag)}" and "${group}"`);
+      vocab.set(tag, group);
+    }
+  }
+  const tagUses = new Map([...vocab.keys()].map((t) => [t, 0]));
+  for (const t of doc.topics) {
+    for (const tag of t.tags) {
+      if (!vocab.has(tag)) errors.push(`topic "${t.id}": tag "${tag}" is not in tagVocabulary`);
+      else tagUses.set(tag, tagUses.get(tag) + 1);
+    }
+  }
+  for (const [tag, n] of tagUses) {
+    if (n < MIN_TAG_USES) errors.push(`tag "${tag}" is used by ${n} topic(s); needs at least ${MIN_TAG_USES}`);
+  }
+
   const used = doc.topics.filter((t) => t.used).length;
   const levels = Object.entries(
     doc.topics.reduce((m, t) => ((m[t.level] = (m[t.level] || 0) + 1), m), {}),
   ).map(([k, v]) => `${k} ${v}`).join(", ");
-  console.log(`    ${doc.topics.length} topics in ${areas.size} areas; ${used} used; levels: ${levels}`);
+  console.log(`    ${doc.topics.length} topics in ${areas.size} areas; ${vocab.size} tags; ${used} used; levels: ${levels}`);
   return { errors, warnings };
 }
 

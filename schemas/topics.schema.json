@@ -9,6 +9,7 @@
     "schemaVersion",
     "kind",
     "areas",
+    "tagVocabulary",
     "topics"
   ],
   "properties": {
@@ -39,6 +40,20 @@
       },
       "minProperties": 1
     },
+    "tagVocabulary": {
+      "description": "The fixed list of profiling tags, grouped for readability. Every topic's tags must come from this list, and tools/validate.mjs requires each tag to be used by at least 5 topics so that ratings on one topic tell the profile something about others.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "minProperties": 1
+    },
     "topics": {
       "type": "array",
       "items": {
@@ -59,6 +74,7 @@
         "era",
         "region",
         "tags",
+        "keywords",
         "hook",
         "used"
       ],
@@ -110,7 +126,7 @@
           ]
         },
         "tags": {
-          "description": "Exactly five general, reusable words in snake_case, e.g. civil_rights.",
+          "description": "Exactly five tags from tagVocabulary. These drive the interests profile built from ratings.",
           "type": "array",
           "items": {
             "type": "string",
@@ -118,6 +134,17 @@
             "maxLength": 32
           },
           "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true
+        },
+        "keywords": {
+          "description": "Specific names, places and subjects (e.g. brazil, buses). Useful for search; not used for the interests profile.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+            "maxLength": 40
+          },
           "maxItems": 5,
           "uniqueItems": true
         },
