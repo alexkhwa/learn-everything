@@ -153,7 +153,7 @@ const NAV = [
 
 const SIDEBAR_DATE = { weekday: "short", day: "numeric", month: "short", year: "numeric" };
 
-/** Keep the sidebar's date current when the day changes (checked each minute). */
+/** Keep the sidebar's date current when the day changes (checked each minute, or on resync). */
 function keepSidebarDateCurrent() {
   const refresh = () => {
     const el = document.querySelector(".sidebar-date");
@@ -164,9 +164,7 @@ function keepSidebarDateCurrent() {
     }
   };
   setInterval(refresh, 60000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
   document.addEventListener("clockresync", refresh);
-  window.addEventListener("focus", refresh);
 }
 
 /** Render the desktop sidebar and phone tab bar. `active` is a NAV id. */

@@ -133,7 +133,7 @@ function buildDialog() {
           </div>
           <div class="clock-sync">
             <button type="button" class="btn-secondary" id="clock-resync">Resync with computer clock</button>
-            <span class="clock-sync-note" id="clock-sync-note">The clock always follows your computer's time and time zone.</span>
+            <span class="clock-sync-note" id="clock-sync-note">The clock reads your computer's time at start-up and on each new minute. Resync to update straight away after changing your computer's time.</span>
           </div>
         </fieldset>
 

@@ -1,10 +1,10 @@
 // Live date and clock, read from the computer's own clock.
 //
-// It checks once a second whether the minute (or date) on screen still matches
-// the computer, so it follows any change to the computer's time straight away:
-// the clock ticking over, a manual change, a time-zone or daylight-saving
-// switch, or waking from sleep. The format comes from Settings (system,
-// 12-hour or 24-hour). "Resync" in Settings forces an immediate refresh.
+// It reads the computer's time when the page starts and again on each new
+// minute, with no checking in between. If the computer's time changes while
+// the app is open, it catches up at the next minute, or straight away with
+// "Resync with computer clock" in Settings. The format comes
+// from Settings (system, 12-hour or 24-hour).
 
 import { loadSettings, timeFormatOptions } from "./settings.js";
 import { localISODate } from "./common.js";
@@ -13,21 +13,21 @@ const DATE_FORMAT = { weekday: "long", day: "numeric", month: "long", year: "num
 
 /** Start a live clock in the given <time> elements. */
 export function startClock({ dateEl, clockEl }) {
-  let shown = "";
-  const render = (force = false) => {
+  let timer;
+  const render = () => {
     const now = new Date();
-    const clock = loadSettings().clock;
-    const key = `${localISODate(now)} ${now.getHours()}:${now.getMinutes()} ${clock}`;
-    if (!force && key === shown) return;
-    shown = key;
     dateEl.textContent = now.toLocaleDateString(undefined, DATE_FORMAT);
     dateEl.dateTime = localISODate(now);
-    clockEl.textContent = now.toLocaleTimeString(undefined, timeFormatOptions(clock));
+    clockEl.textContent = now.toLocaleTimeString(undefined, timeFormatOptions(loadSettings().clock));
     clockEl.dateTime = now.toISOString();
   };
-  render(true);
-  setInterval(render, 1000);
-  for (const ev of ["settingschange", "clockresync"]) document.addEventListener(ev, () => render(true));
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) render(true); });
-  window.addEventListener("focus", () => render(true));
+  // Sync with the computer's clock, then tick just after each new minute.
+  const sync = () => {
+    render();
+    clearTimeout(timer);
+    timer = setTimeout(sync, 60000 - (Date.now() % 60000) + 50);
+  };
+  sync();
+  document.addEventListener("clockresync", sync);
+  document.addEventListener("settingschange", render);
 }
