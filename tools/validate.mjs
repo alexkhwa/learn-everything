@@ -17,12 +17,13 @@ const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false, strictRequired: false, strictTuples: false });
 addFormats(ajv);
-for (const name of ["common", "world-today", "daily-learn"]) {
+for (const name of ["common", "world-today", "daily-learn", "topics"]) {
   ajv.addSchema(readJson(join(root, "schemas", `${name}.schema.json`)));
 }
 const validators = {
   "world-today": ajv.getSchema("https://learn-everything.local/schemas/world-today.schema.json"),
   "daily-learn": ajv.getSchema("https://learn-everything.local/schemas/daily-learn.schema.json"),
+  topics: ajv.getSchema("https://learn-everything.local/schemas/topics.schema.json"),
 };
 
 function findJson(dir) {
@@ -41,7 +42,34 @@ function duplicates(values) {
   return [...new Set(values.filter((v, i) => values.indexOf(v) !== i))];
 }
 
+// Checks for the topic catalogue (content/topics.json).
+function topicChecks(doc) {
+  const errors = [];
+  const warnings = [];
+  const ids = doc.topics.map((t) => t.id);
+  for (const d of duplicates(ids)) errors.push(`duplicate topic id "${d}"`);
+
+  const norm = (s) => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, "");
+  for (const d of duplicates(doc.topics.map((t) => norm(t.title)))) errors.push(`duplicate topic title "${d}"`);
+
+  const areas = new Set(Object.keys(doc.areas));
+  const perArea = {};
+  for (const t of doc.topics) {
+    if (!areas.has(t.area)) errors.push(`topic "${t.id}": unknown area "${t.area}"`);
+    perArea[t.area] = (perArea[t.area] || 0) + 1;
+  }
+  for (const a of areas) if (!perArea[a]) warnings.push(`area "${a}" has no topics`);
+
+  const used = doc.topics.filter((t) => t.used).length;
+  const levels = Object.entries(
+    doc.topics.reduce((m, t) => ((m[t.level] = (m[t.level] || 0) + 1), m), {}),
+  ).map(([k, v]) => `${k} ${v}`).join(", ");
+  console.log(`    ${doc.topics.length} topics in ${areas.size} areas; ${used} used; levels: ${levels}`);
+  return { errors, warnings };
+}
+
 function semanticChecks(doc, file) {
+  if (doc.kind === "topics") return topicChecks(doc);
   const errors = [];
   const warnings = [];
   const sourceIds = doc.sources.map((s) => s.id);

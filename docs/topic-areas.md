@@ -7,9 +7,9 @@ Reference list of the areas Daily Learn topics are drawn from, what each one cov
 - **Mid**: people have heard the name but couldn't explain it
 - **Niche**: most people haven't heard of it
 
-The topic list aims for roughly 20% Known, 45% Mid and 35% Niche: mostly middle-ground and niche topics that make good conversation starters.
+The topic list leans towards middle-ground and niche topics that make good conversation starters.
 
-**Still to decide:** how the 730 topics split across areas. Either weighted (about 50 each for the five original areas, about 17 each for the rest) or even (about 22 each).
+**Topic counts:** the full list is in `content/topics.json` (1,095 topics, three years of daily lessons). The five original areas have 60 each, Cities has 55, and the other areas have 27 or 28. Topics are picked at random with equal chance, whatever their level.
 
 ## Contents
 

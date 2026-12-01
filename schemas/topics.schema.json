@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learn-everything.local/schemas/topics.schema.json",
+  "title": "Learn Everything: topic catalogue",
+  "description": "Every Daily Learn topic. Topics are picked at random with equal chance from those not yet used, so nothing repeats until every topic has been used. 'level' is descriptive only and does not affect picking.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "areas",
+    "topics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "topics"
+    },
+    "areas": {
+      "description": "Topic areas, keyed by id. See docs/topic-areas.md for descriptions and examples.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minProperties": 1
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/topic"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "area",
+        "level",
+        "era",
+        "region",
+        "tags",
+        "hook",
+        "used"
+      ],
+      "properties": {
+        "id": {
+          "description": "Permanent; never change once used, because lessons and saved progress refer to it.",
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "area": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "level": {
+          "description": "known: most people have heard of it; mid: heard the name but couldn't explain it; niche: most haven't heard of it.",
+          "enum": [
+            "known",
+            "mid",
+            "niche"
+          ]
+        },
+        "era": {
+          "description": "ancient: before 500 CE; medieval: 500-1500; early-modern: 1500-1800; timeless: ideas not tied to a period.",
+          "enum": [
+            "ancient",
+            "medieval",
+            "early-modern",
+            "19th-century",
+            "20th-century",
+            "21st-century",
+            "timeless"
+          ]
+        },
+        "region": {
+          "enum": [
+            "global",
+            "europe",
+            "africa",
+            "asia",
+            "middle-east",
+            "north-america",
+            "latin-america",
+            "oceania",
+            "polar",
+            "space"
+          ]
+        },
+        "tags": {
+          "description": "Exactly five general, reusable words in snake_case, e.g. civil_rights.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$",
+            "maxLength": 32
+          },
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true
+        },
+        "hook": {
+          "description": "One-line conversation starter.",
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 200
+        },
+        "used": {
+          "description": "True once the topic has been used for a lesson or shown. Picking draws only from topics where this is false.",
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
