@@ -165,6 +165,8 @@ function keepSidebarDateCurrent() {
   };
   setInterval(refresh, 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+  document.addEventListener("clockresync", refresh);
+  window.addEventListener("focus", refresh);
 }
 
 /** Render the desktop sidebar and phone tab bar. `active` is a NAV id. */

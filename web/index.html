@@ -44,31 +44,14 @@
   <script type="module">
     import { loadContent, formatShortDate, localISODate, selectedDate, mountNav, ICONS } from "./common.js";
     import { contentStatus } from "./sources.js";
+    import { startClock } from "./clock.js";
 
     mountNav("home");
     document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon]));
     const date = selectedDate();
 
-    // Live date and clock from this computer's clock. Times follow the
-    // system's own format (12 or 24 hour). It ticks on each new minute, and
-    // catches up straight away after the computer wakes from sleep.
-    const dateEl = document.getElementById("today-date");
-    const clockEl = document.getElementById("clock");
-    function renderNow() {
-      const now = new Date();
-      dateEl.textContent = now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-      dateEl.dateTime = localISODate(now);
-      clockEl.textContent = now.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-      clockEl.dateTime = now.toISOString();
-    }
-    let tick;
-    function scheduleTick() {
-      renderNow();
-      clearTimeout(tick);
-      tick = setTimeout(scheduleTick, 60000 - (Date.now() % 60000) + 50);
-    }
-    scheduleTick();
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) scheduleTick(); });
+    // Live date and clock from this computer's clock (see clock.js).
+    startClock({ dateEl: document.getElementById("today-date"), clockEl: document.getElementById("clock") });
 
     // When a card shows an earlier day's content, say which day.
     const markDay = (id, iso) => {

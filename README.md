@@ -52,6 +52,7 @@ A Settings window (sidebar, phone tab bar, or the gear in a lesson) offers:
 - **Theme:** Light, Dark, or match the system
 - **Text size:** five steps; scales reading text but not buttons and menus
 - **Reading font:** Caladea (default), Inter, or Atkinson Hyperlegible
+- **Clock:** system format (default), 12-hour or 24-hour for the clock on the home page, plus "Resync with computer clock". The clock always reads the computer's own time and checks it every second, so it follows any change to the computer's time, time zone or daylight saving straight away
 
 Changes apply immediately and are remembered on the device.
 

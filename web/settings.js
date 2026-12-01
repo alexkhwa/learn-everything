@@ -17,7 +17,20 @@ const FONTS = [
   { id: "sans", name: "Inter", note: "Modern sans", family: "'Inter', system-ui, sans-serif" },
   { id: "hyperlegible", name: "Atkinson", note: "Extra readable", family: "'Atkinson Hyperlegible', sans-serif" },
 ];
-const DEFAULTS = { theme: "system", size: 1, font: "serif" };
+const DEFAULTS = { theme: "system", size: 1, font: "serif", clock: "system" };
+const CLOCKS = ["system", "12", "24"];
+
+/**
+ * Intl options for showing a time in the chosen clock format:
+ * "system" follows the computer's own setting, "12" or "24" force one.
+ */
+export function timeFormatOptions(clock = loadSettings().clock) {
+  if (clock === "12") return { hour: "numeric", minute: "2-digit", hour12: true };
+  if (clock === "24") return { hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
+  return { hour: "numeric", minute: "2-digit" };
+}
+
+export const formatTime = (date, clock) => date.toLocaleTimeString(undefined, timeFormatOptions(clock));
 
 const ICON = {
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
@@ -35,6 +48,7 @@ export function loadSettings() {
     theme: ["light", "dark", "system"].includes(s.theme) ? s.theme : DEFAULTS.theme,
     size: Number.isInteger(s.size) && TEXT_SIZES[s.size] ? s.size : DEFAULTS.size,
     font: FONTS.some((f) => f.id === s.font) ? s.font : DEFAULTS.font,
+    clock: CLOCKS.includes(s.clock) ? s.clock : DEFAULTS.clock,
   };
 }
 
@@ -110,6 +124,19 @@ function buildDialog() {
           <p class="b-paragraph">Right now, the continent you are sitting on is drifting, about as fast as your <strong>fingernails grow</strong>.</p>
         </div>
 
+        <fieldset>
+          <legend>Clock <span class="value" id="clock-now"></span></legend>
+          <div class="seg clock-seg">
+            ${radio("clock", "system", s.clock === "system", "System")}
+            ${radio("clock", "12", s.clock === "12", "12-hour")}
+            ${radio("clock", "24", s.clock === "24", "24-hour")}
+          </div>
+          <div class="clock-sync">
+            <button type="button" class="btn-secondary" id="clock-resync">Resync with computer clock</button>
+            <span class="clock-sync-note" id="clock-sync-note">The clock always follows your computer's time and time zone.</span>
+          </div>
+        </fieldset>
+
         <section class="interests" aria-labelledby="interests-title">
           <h3 class="interests-title" id="interests-title">Your interests</h3>
           <div id="interests-body"><p class="interests-empty">Loading…</p></div>
@@ -127,17 +154,33 @@ function buildDialog() {
     theme: form.elements.theme.value,
     size: Number(form.elements.size.value),
     font: form.elements.font.value,
+    clock: form.elements.clock.value,
+  });
+  // Live preview of the current time in the chosen format.
+  const showClockNow = () => {
+    dialog.querySelector("#clock-now").textContent = formatTime(new Date(), form.elements.clock.value);
+  };
+  showClockNow();
+  setInterval(() => { if (dialog.open) showClockNow(); }, 1000);
+  dialog.querySelector("#clock-resync").addEventListener("click", () => {
+    const now = new Date();
+    document.dispatchEvent(new CustomEvent("clockresync"));
+    showClockNow();
+    dialog.querySelector("#clock-sync-note").textContent =
+      `Synced with your computer's clock at ${now.toLocaleTimeString(undefined, { ...timeFormatOptions(form.elements.clock.value), second: "2-digit" })}.`;
   });
   form.addEventListener("change", () => {
     const next = read();
     dialog.querySelector("#size-value").textContent = TEXT_SIZES[next.size].label;
     saveSettings(next);
     applySettings(next);
+    showClockNow();
   });
   dialog.querySelector("#settings-reset").addEventListener("click", () => {
     form.elements.theme.value = DEFAULTS.theme;
     form.elements.size.value = String(DEFAULTS.size);
     form.elements.font.value = DEFAULTS.font;
+    form.elements.clock.value = DEFAULTS.clock;
     form.dispatchEvent(new Event("change"));
   });
   // Clicking the dimmed area outside the window closes it.

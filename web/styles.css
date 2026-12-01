@@ -1053,3 +1053,9 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink-3) 4
 .home-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
 .home-now-sep { opacity: 0.6; }
 .clock { font-variant-numeric: tabular-nums; }
+.clock-sync { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 10px; }
+.clock-sync .btn-secondary { padding-left: 0; }
+.clock-sync .btn-secondary:hover { padding-left: 12px; }
+.clock-sync-note { font-size: 13px; color: var(--ink-3); }
+#clock-now { font-variant-numeric: tabular-nums; }
+.settings-preview { margin-bottom: 22px; }
