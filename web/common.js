@@ -181,3 +181,19 @@ if (window.__TAURI__?.opener) {
     window.__TAURI__.opener.openUrl(a.href);
   });
 }
+
+if (window.__TAURI__) {
+  document.documentElement.classList.add("in-app");
+
+  // The web engine's own right-click menu (Back, Refresh, Print...) makes the
+  // app feel like a web page. Keep it only when text is selected, for Copy.
+  document.addEventListener("contextmenu", (e) => {
+    if (!String(window.getSelection())) e.preventDefault();
+  });
+
+  // Show the app version in the sidebar.
+  window.__TAURI__.app?.getVersion?.().then((v) => {
+    const foot = document.querySelector(".sidebar-foot");
+    if (foot) foot.insertAdjacentHTML("beforeend", `<div class="app-version">Version ${esc(v)}</div>`);
+  }).catch(() => {});
+}

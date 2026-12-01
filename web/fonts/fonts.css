@@ -1,0 +1,39 @@
+/* Fonts shipped with the app so it looks the same on every system and offline.
+   Caladea and Inter are both under the SIL Open Font License 1.1 (see LICENSE-*.txt).
+   Files are the Latin subsets from Fontsource. */
+
+@font-face {
+  font-family: "Caladea";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("caladea-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Caladea";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("caladea-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Caladea";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("caladea-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Caladea";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("caladea-latin-700-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("inter-latin-wght-normal.woff2") format("woff2-variations"), url("inter-latin-wght-normal.woff2") format("woff2");
+}

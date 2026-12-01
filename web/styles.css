@@ -1,3 +1,5 @@
+@import url("fonts/fonts.css");
+
 /* Learn Everything: shared styles.
    Desktop-first layout (sidebar + reading column) that collapses to a
    phone layout with a bottom tab bar below 900px. */
@@ -26,8 +28,8 @@
 
   --shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 16px rgba(17, 24, 39, 0.05);
 
-  --serif: "Iowan Old Style", "Charter", "Source Serif Pro", "Georgia", "Cambria", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Caladea", "Cambria", "Georgia", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --measure: 680px;
   --radius: 14px;
@@ -824,3 +826,16 @@ kbd {
 
 .load-error { padding: 40px 0; color: var(--red-text); }
 .load-error code { background: var(--subtle); padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+
+/* ---------- Desktop app polish ---------- */
+
+/* Slim scrollbars instead of the chunky Windows default. */
+html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink-3) 45%, transparent) transparent; }
+
+/* Navigation and buttons shouldn't highlight like text when clicked. */
+.sidebar, .tabbar, .dl-top, .dl-action, .btn-primary, .btn-secondary,
+.home-card .go, .wt-jump, .wt-index, .wt-sources summary, .progress-count {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.app-version { margin-top: 2px; font-size: 12px; opacity: 0.8; }

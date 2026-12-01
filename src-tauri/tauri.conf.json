@@ -15,11 +15,12 @@
       {
         "label": "main",
         "title": "Learn Everything",
-        "width": 1280,
-        "height": 840,
+        "width": 1200,
+        "height": 760,
         "minWidth": 400,
         "minHeight": 560,
-        "center": true
+        "center": true,
+        "zoomHotkeysEnabled": true
       }
     ],
     "security": {
@@ -41,6 +42,24 @@
     "macOS": {
       "signingIdentity": "-",
       "minimumSystemVersion": "11.0"
+    },
+    "publisher": "Learn Everything",
+    "copyright": "Copyright © 2026 Learn Everything",
+    "longDescription": "A short daily briefing on world events and a guided lesson on one new topic each day. This build includes example content and works offline.",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "displayLanguageSelector": false,
+        "languages": [
+          "English"
+        ],
+        "startMenuFolder": "Learn Everything"
+      }
     }
   }
 }
