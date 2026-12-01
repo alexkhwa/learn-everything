@@ -55,6 +55,15 @@ A Settings window (sidebar, phone tab bar, or the gear in a lesson) offers:
 
 Changes apply immediately and are remembered on the device.
 
+## Ratings and interests
+At the end of each lesson the reader can give it a thumbs up or down (tap again to undo). Ratings are saved to `ratings.json` in the app's data folder (Windows: `%APPDATA%\app.learneverything.desktop`; macOS: `~/Library/Application Support/app.learneverything.desktop`), separate from the app so they survive updates. The browser preview uses browser storage instead.
+
+The file holds:
+- `ratings`: one entry per rated topic (topic id, up or down, when), the permanent record
+- `profile`: likes and dislikes tallied per tag, area, era, region and level, each with a score from −1 (disliked) to +1 (liked), recalculated from `ratings` on every save using the topics' current tags
+
+The format is in `schemas/ratings.schema.json`; check a saved file with `node tools/validate.mjs path/to/ratings.json`. Settings shows the profile under "Your interests", where it can also be cleared. Ratings don't affect which topic is picked yet; the data is collected for later use.
+
 ## Design
 **Feel:** minimal and tappable, similar to Duolingo or Brilliant. Moving through the pages should feel like a journey that encourages the reader to keep going.
 

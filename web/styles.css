@@ -994,3 +994,55 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink-3) 4
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---------- Ratings ---------- */
+
+.rate {
+  margin: 8px auto 18px;
+  padding: 18px 20px 14px;
+  max-width: 440px;
+  border-radius: 18px;
+  background: var(--subtle);
+}
+.rate-q { margin: 0 0 12px; font-weight: 700; color: var(--ink); }
+.rate-buttons { display: flex; justify-content: center; gap: 14px; }
+.thumb {
+  width: 64px; height: 56px;
+  display: grid; place-items: center;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--line);
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.thumb svg { width: 26px; height: 26px; }
+.thumb-down svg { transform: rotate(180deg); }
+.thumb:hover { border-color: var(--blue); color: var(--ink); }
+.thumb:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.thumb-up[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on-accent); box-shadow: 0 3px 0 var(--blue-press); }
+.thumb-down[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--on-accent); box-shadow: 0 3px 0 var(--red-press); }
+.thumb[aria-pressed="true"] { animation: pop 0.3s ease; }
+.rate-note { margin: 10px 0 0; font-size: 13px; color: var(--ink-3); min-height: 18px; }
+
+.interests { margin: 22px 0 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+.interests-title {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.interests-empty, .interests-summary { margin: 0 0 12px; font-size: 14px; color: var(--ink-2); }
+.interests-group { margin-bottom: 12px; }
+.interests-label { font-size: 12px; font-weight: 700; color: var(--ink-3); margin-bottom: 6px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 650; }
+.chip-like { background: var(--blue-soft); color: var(--blue-text); }
+.chip-dislike { background: var(--red-soft); color: var(--red-text); }
+.chip-area { background: var(--subtle); color: var(--ink-2); border: 1px solid var(--line); }
+.interests-where { margin: 4px 0 6px; font-size: 12px; color: var(--ink-3); word-break: break-all; }
+.btn-secondary.danger { color: var(--red-text); padding-left: 0; }
+.btn-secondary.danger:hover { background: var(--red-soft); padding-left: 12px; }

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learn-everything.local/schemas/ratings.schema.json",
+  "title": "Learn Everything: lesson ratings",
+  "description": "One person's thumbs-up/down ratings and the interests profile built from them. Written by the app to ratings.json in its data folder (Windows: %APPDATA%\\app.learneverything.desktop). 'ratings' is the source of truth; 'profile' is recalculated from it on every save using the current tags in content/topics.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "ratings"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "kind": { "const": "ratings" },
+    "updatedAt": { "anyOf": [{ "$ref": "common.schema.json#/$defs/dateTime" }, { "type": "null" }] },
+    "ratings": {
+      "description": "At most one rating per topic; rating a topic again replaces the earlier rating.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/rating" }
+    },
+    "profile": {
+      "anyOf": [{ "$ref": "#/$defs/profile" }, { "type": "null" }]
+    }
+  },
+  "$defs": {
+    "rating": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topicId", "rating", "ratedAt"],
+      "properties": {
+        "topicId": { "$ref": "common.schema.json#/$defs/id" },
+        "rating": { "enum": ["up", "down"] },
+        "ratedAt": { "$ref": "common.schema.json#/$defs/dateTime" },
+        "area": { "type": ["string", "null"], "description": "Snapshot of the topic's labels when rated, used only if the topic leaves the catalogue." },
+        "level": { "type": ["string", "null"] },
+        "era": { "type": ["string", "null"] },
+        "region": { "type": ["string", "null"] },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "tally": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["up", "down", "score"],
+      "properties": {
+        "up": { "type": "integer", "minimum": 0 },
+        "down": { "type": "integer", "minimum": 0 },
+        "score": {
+          "description": "(up - down) / (up + down + 2), rounded to 2 places: -1 strongly disliked, +1 strongly liked. The +2 stops one rating counting as a strong opinion.",
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "tallies": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/tally" }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ratingCount", "up", "down", "tags", "areas", "eras", "regions", "levels"],
+      "properties": {
+        "ratingCount": { "type": "integer", "minimum": 0 },
+        "up": { "type": "integer", "minimum": 0 },
+        "down": { "type": "integer", "minimum": 0 },
+        "tags": { "$ref": "#/$defs/tallies" },
+        "areas": { "$ref": "#/$defs/tallies" },
+        "eras": { "$ref": "#/$defs/tallies" },
+        "regions": { "$ref": "#/$defs/tallies" },
+        "levels": { "$ref": "#/$defs/tallies" }
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { loadContent, esc, inline, renderBlocks, renderSourceItem, sampleBanner, showError, carryDate } from "./common.js";
+import { getRating, rateTopic } from "./ratings.js";
 
 carryDate();
 
@@ -108,8 +109,42 @@ function renderDone() {
         <div class="stat"><b>${doc.topic.estimatedMinutes} min</b><span>reading</span></div>
         <div class="stat"><b>${doc.sources.length}</b><span>sources</span></div>
       </div>
+      <div class="rate" role="group" aria-labelledby="rate-q">
+        <p class="rate-q" id="rate-q">Did you enjoy this topic?</p>
+        <div class="rate-buttons">
+          <button type="button" class="thumb thumb-up" data-rating="up" aria-pressed="false" aria-label="Thumbs up: I enjoyed it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 18.2 21H7"/></svg></button>
+          <button type="button" class="thumb thumb-down" data-rating="down" aria-pressed="false" aria-label="Thumbs down: not for me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 18.2 21H7"/></svg></button>
+        </div>
+        <p class="rate-note" id="rate-note">Your answer helps build your interests profile.</p>
+      </div>
       <button class="btn-secondary" id="review">Review the lesson</button>
     </div>`;
+}
+
+// ---------- Rating ----------
+
+async function wireRating() {
+  const box = stage.querySelector(".rate");
+  if (!box) return;
+  const note = box.querySelector("#rate-note");
+  const show = (rating) => {
+    box.querySelectorAll(".thumb").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rating === rating)));
+    note.textContent = rating === "up" ? "Thanks! More like this." : rating === "down" ? "Noted. We'll learn what you like." : "Your answer helps build your interests profile.";
+  };
+  try { show(await getRating(doc.topic.id)); } catch {}
+  box.addEventListener("click", async (e) => {
+    const b = e.target.closest(".thumb");
+    if (!b) return;
+    // Tapping the selected thumb again removes the rating.
+    const next = b.getAttribute("aria-pressed") === "true" ? null : b.dataset.rating;
+    show(next);
+    try {
+      await rateTopic(doc.topic.id, next);
+    } catch (err) {
+      note.textContent = "Couldn't save your rating.";
+      console.error(err);
+    }
+  });
 }
 
 // ---------- Progress bar ----------
@@ -192,6 +227,7 @@ function show(direction) {
   document.title = finished ? `Lesson complete · ${doc.topic.title}` : `${doc.pages[state.current].title} · ${doc.topic.title}`;
 
   if (finished) {
+    wireRating();
     stage.querySelector("#review").addEventListener("click", () => {
       finished = false;
       go(0);

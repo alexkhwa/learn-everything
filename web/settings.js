@@ -1,6 +1,8 @@
 // Settings window: theme, text size and reading font.
 // Opened by any element with a data-open-settings attribute.
 
+import { currentProfile, topEntries, prettyTag, clearRatings, ratingsLocation } from "./ratings.js";
+
 const KEY = "le:settings";
 export const TEXT_SIZES = [
   { scale: 0.9, label: "Smaller" },
@@ -107,6 +109,11 @@ function buildDialog() {
           <div class="eyebrow">Preview</div>
           <p class="b-paragraph">Right now, the continent you are sitting on is drifting, about as fast as your <strong>fingernails grow</strong>.</p>
         </div>
+
+        <section class="interests" aria-labelledby="interests-title">
+          <h3 class="interests-title" id="interests-title">Your interests</h3>
+          <div id="interests-body"><p class="interests-empty">Loading…</p></div>
+        </section>
       </div>
       <div class="settings-foot">
         <button type="button" class="btn-secondary" id="settings-reset">Reset to defaults</button>
@@ -139,9 +146,53 @@ function buildDialog() {
   });
 }
 
+const escHtml = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+function chips(entries, kind) {
+  return entries
+    .map(([key, e]) => `<li class="chip chip-${kind}" title="${e.up} up, ${e.down} down">${escHtml(prettyTag(key))}</li>`)
+    .join("");
+}
+
+/** Fill the "Your interests" section from the saved ratings. */
+async function renderInterests() {
+  const body = dialog.querySelector("#interests-body");
+  let profile, areas;
+  try { ({ profile, areas } = await currentProfile()); } catch { profile = { ratingCount: 0 }; }
+  if (!profile.ratingCount) {
+    body.innerHTML = `<p class="interests-empty">Rate lessons with a thumbs up or down at the end, and the subjects you enjoy will appear here.</p>`;
+    return;
+  }
+  const tags = topEntries(profile.tags);
+  const topAreas = topEntries(profile.areas, 3).liked.map(([a, e]) => [areas[a]?.name || a, e]);
+  const where = await ratingsLocation();
+  body.innerHTML = `
+    <p class="interests-summary">From <strong>${profile.ratingCount}</strong> rating${profile.ratingCount === 1 ? "" : "s"}: ${profile.up} up, ${profile.down} down.</p>
+    ${tags.liked.length ? `<div class="interests-group"><div class="interests-label">You like</div><ul class="chips">${chips(tags.liked, "like")}</ul></div>` : ""}
+    ${tags.disliked.length ? `<div class="interests-group"><div class="interests-label">Less for you</div><ul class="chips">${chips(tags.disliked, "dislike")}</ul></div>` : ""}
+    ${topAreas.length ? `<div class="interests-group"><div class="interests-label">Favourite areas</div><ul class="chips">${chips(topAreas, "area")}</ul></div>` : ""}
+    <p class="interests-where">Saved in ${escHtml(where)}</p>
+    <button type="button" class="btn-secondary danger" id="clear-ratings">Clear all ratings</button>`;
+  // Two taps to clear, so it can't happen by accident.
+  const btn = body.querySelector("#clear-ratings");
+  btn.addEventListener("click", async () => {
+    if (btn.dataset.armed) {
+      await clearRatings();
+      renderInterests();
+      return;
+    }
+    btn.dataset.armed = "1";
+    btn.textContent = "Tap again to clear every rating";
+    setTimeout(() => {
+      if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = "Clear all ratings"; }
+    }, 4000);
+  });
+}
+
 export function openSettings() {
   if (!dialog) buildDialog();
   dialog.showModal();
+  renderInterests();
 }
 
 // Any element with data-open-settings opens the window.

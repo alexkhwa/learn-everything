@@ -17,13 +17,14 @@ const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false, strictRequired: false, strictTuples: false });
 addFormats(ajv);
-for (const name of ["common", "world-today", "daily-learn", "topics"]) {
+for (const name of ["common", "world-today", "daily-learn", "topics", "ratings"]) {
   ajv.addSchema(readJson(join(root, "schemas", `${name}.schema.json`)));
 }
 const validators = {
   "world-today": ajv.getSchema("https://learn-everything.local/schemas/world-today.schema.json"),
   "daily-learn": ajv.getSchema("https://learn-everything.local/schemas/daily-learn.schema.json"),
   topics: ajv.getSchema("https://learn-everything.local/schemas/topics.schema.json"),
+  ratings: ajv.getSchema("https://learn-everything.local/schemas/ratings.schema.json"),
 };
 
 function findJson(dir) {
@@ -68,8 +69,22 @@ function topicChecks(doc) {
   return { errors, warnings };
 }
 
+let catalogueIds;
+function catalogue() {
+  if (!catalogueIds) {
+    try { catalogueIds = new Set(readJson(join(root, "content", "topics.json")).topics.map((t) => t.id)); }
+    catch { catalogueIds = new Set(); }
+  }
+  return catalogueIds;
+}
+
 function semanticChecks(doc, file) {
   if (doc.kind === "topics") return topicChecks(doc);
+  if (doc.kind === "ratings") {
+    const errors = duplicates(doc.ratings.map((r) => r.topicId)).map((d) => `topic "${d}" is rated more than once`);
+    const warnings = doc.ratings.filter((r) => !catalogue().has(r.topicId)).map((r) => `rated topic "${r.topicId}" is not in content/topics.json`);
+    return { errors, warnings };
+  }
   const errors = [];
   const warnings = [];
   const sourceIds = doc.sources.map((s) => s.id);
@@ -114,6 +129,7 @@ function semanticChecks(doc, file) {
   }
 
   if (doc.kind === "daily-learn") {
+    if (!catalogue().has(doc.topic.id)) errors.push(`topic id "${doc.topic.id}" is not in content/topics.json`);
     const pages = doc.pages;
     const types = pages.map((p) => p.type);
     for (const d of duplicates(pages.map((p) => p.id))) errors.push(`duplicate page id "${d}"`);
