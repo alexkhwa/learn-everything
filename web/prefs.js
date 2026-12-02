@@ -2,6 +2,7 @@
 // Small on purpose: every page loads this. The Settings window itself is in
 // settings.js and is only loaded when someone opens it.
 
+import { jsonGet, jsonSet, invoke } from "./store.js";
 
 const KEY = "le:settings";
 export const TEXT_SIZES = [
@@ -40,8 +41,7 @@ function systemUses24Hour() {
 export const formatTime = (date, clock) => date.toLocaleTimeString(undefined, timeFormatOptions(clock));
 
 export function loadSettings() {
-  let s = {};
-  try { s = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch {}
+  const s = jsonGet(KEY, {});
   return {
     theme: ["light", "dark", "system"].includes(s.theme) ? s.theme : DEFAULTS.theme,
     size: Number.isInteger(s.size) && TEXT_SIZES[s.size] ? s.size : DEFAULTS.size,
@@ -50,13 +50,11 @@ export function loadSettings() {
   };
 }
 
-export function saveSettings(s) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
-}
+export const saveSettings = (s) => jsonSet(KEY, s);
 
 /** Tell the desktop app which background the window should open with next time. */
 function rememberWindowColor(theme) {
-  const inv = window.__TAURI__?.core?.invoke;
+  const inv = invoke();
   if (!inv) return;
   const dark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   inv("remember_window_color", { dark }).catch(() => {});

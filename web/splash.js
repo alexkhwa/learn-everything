@@ -8,13 +8,11 @@ const MIN_MS = 1500;
 const MAX_MS = 5000;
 
 const el = document.getElementById("splash");
-let done;
-export const splashDone = new Promise((r) => (done = r));
 
 function finish() {
-  if (!el) return done();
+  if (!el) return;
   el.classList.add("leaving");
-  const remove = () => { el.remove(); document.documentElement.removeAttribute("data-splash"); done(); };
+  const remove = () => { el.remove(); document.documentElement.removeAttribute("data-splash"); };
   el.addEventListener("transitionend", remove, { once: true });
   setTimeout(remove, 600);
 }
@@ -34,7 +32,6 @@ if (el && document.documentElement.hasAttribute("data-splash")) {
   ready.then(() => setTimeout(finish, Math.max(0, MIN_MS - (performance.now() - start))));
 } else {
   el?.remove();
-  done();
 }
 
 /**

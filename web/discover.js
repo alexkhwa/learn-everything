@@ -10,6 +10,7 @@
 
 import { esc, inline } from "./common.js";
 import { loadLibrary } from "./sources.js";
+import { completedTopicIds } from "./progress.js";
 import { loadRatings, currentProfile, rateTopic, loadCatalogue } from "./ratings.js";
 
 const COUNT = 10;
@@ -17,19 +18,6 @@ const SURPRISE_SHARE = 0.2;
 const SIGNAL_WEIGHT = 5; // how strongly liked tags pull a bite towards the front
 
 const THUMB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 18.2 21H7"/></svg>';
-
-/** Topic ids of lessons that have been completed on this device. */
-export function readTopicIds() {
-  const ids = new Set();
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (!key?.startsWith("le:learn:")) continue;
-      if (JSON.parse(localStorage.getItem(key) || "{}").completed) ids.add(key.split(":").slice(3).join(":"));
-    }
-  } catch {}
-  return ids;
-}
 
 /** How much the profile likes a bite: -1 (tags disliked) to +1 (tags liked). */
 export function biteScore(bite, profile) {
@@ -119,7 +107,7 @@ export async function mountDiscover(root) {
   let bites = lib.entries;
   const areaNames = Object.fromEntries(Object.entries(lib.areas).map(([id, a]) => [id, a.name]));
   let touched = false; // has the reader rated a card yet in this view?
-  const read = readTopicIds();
+  const read = completedTopicIds();
   const hasSignal = ratings.ratings.length > 0 || read.size > 0;
 
   const draw = () => {

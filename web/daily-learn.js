@@ -3,6 +3,7 @@ import { getRating, rateTopic } from "./ratings.js";
 import { loadLibrary } from "./sources.js";
 import { saveQuizResult } from "./results.js";
 import { recordRead } from "./profile.js";
+import { progressKey, loadProgress, saveProgress } from "./progress.js";
 
 carryDate();
 
@@ -32,25 +33,23 @@ let finished = false; // showing the completion screen
 let observer;
 
 function save() {
-  try {
-    localStorage.setItem(storeKey, JSON.stringify({
-      current: state.current,
-      furthest: state.furthest,
-      done: [...state.done],
-      completed: state.completed,
-      answers: state.answers,
-    }));
-  } catch {}
+  saveProgress(storeKey, {
+    current: state.current,
+    furthest: state.furthest,
+    done: [...state.done],
+    completed: state.completed,
+    answers: state.answers,
+  });
 }
 
 function restore() {
+  const s = loadProgress(storeKey);
+  if (!s || typeof s !== "object") return;
   try {
-    const s = JSON.parse(localStorage.getItem(storeKey) || "null");
-    if (!s) return;
     const max = doc.pages.length - 1;
     state.furthest = Math.min(Math.max(0, s.furthest | 0), max);
     state.current = Math.min(Math.max(0, s.current | 0), state.furthest);
-    state.done = new Set((s.done || []).filter((i) => i >= 0 && i <= max));
+    state.done = new Set((Array.isArray(s.done) ? s.done : []).filter((i) => i >= 0 && i <= max));
     state.completed = !!s.completed;
     if (s.answers && typeof s.answers === "object") state.answers = s.answers;
   } catch {}
@@ -470,7 +469,7 @@ try {
   const library = await loadLibrary();
   areaNames = Object.fromEntries(Object.entries(library.areas).map(([id, a]) => [id, a.name]));
   published = new Set(library.entries.filter((e) => e.topicId !== doc.topic.id).map((e) => e.topicId));
-  storeKey = `le:learn:${doc.date}:${doc.topic.id}`;
+  storeKey = progressKey(doc.date, doc.topic.id);
   restore();
   buildProgress();
   show(0);

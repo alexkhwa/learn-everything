@@ -23,10 +23,10 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readJson } from "./util.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = resolve(process.argv[2] || join(root, "..", "learn-everything-content-public"));
-const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 const hash = (v) => createHash("sha256").update(JSON.stringify(v)).digest("hex").slice(0, 16);
 
 const manifestPath = join(repo, "manifest.json");

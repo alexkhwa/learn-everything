@@ -17,6 +17,8 @@
 // Nothing waits for the network except the very first launch, and then only
 // for a few seconds.
 
+import { readStore, writeStore, removeStore } from "./store.js";
+
 const SHARED_SOURCE = {
   id: "shared",
   name: "Shared daily edition",
@@ -25,11 +27,11 @@ const SHARED_SOURCE = {
 
 const KEEP_DAYS = 14;          // saved World Today days kept on the device
 const FRESH_MS = 10 * 60 * 1000; // a manifest checked this recently isn't re-checked
-const FIRST_WAIT_MS = 1500; // first launch: how long to wait for the network before showing the built-in content // first launch: how long to wait for the network
+const FIRST_WAIT_MS = 1500; // first launch: how long to wait for the network before showing the built-in content
 const BACKGROUND_TIMEOUT_MS = 4000;
 
 /** The source in use. For testing, localStorage "le:source-url" overrides it. */
-export function activeSource() {
+function activeSource() {
   try {
     const url = localStorage.getItem("le:source-url");
     if (url) return { id: "custom", name: "Custom source", url: new URL(url, location.href).href };
@@ -39,51 +41,17 @@ export function activeSource() {
 
 const dispatch = (name, detail) => window.dispatchEvent(new CustomEvent(name, { detail }));
 
-/** Run `fn` whenever new content has been saved or the sync status changes. */
-export function onContentChange(fn) {
-  window.addEventListener("le:contentupdated", fn);
-  window.addEventListener("le:contentstatus", fn);
-}
-
 // ---------- Device storage (app data folder in the desktop app) ----------
 
-const invoke = () => window.__TAURI__?.core?.invoke;
-
-export async function storeRead(key) {
-  const inv = invoke();
-  if (inv) {
-    try { return await inv("read_store", { key }); } catch { return null; }
-  }
-  try { return localStorage.getItem(`le:store:${key}`); } catch { return null; }
-}
-
-export async function storeWrite(key, text) {
-  const inv = invoke();
-  if (inv) {
-    try { await inv("write_store", { key, contents: text }); } catch {}
-    return;
-  }
-  try { localStorage.setItem(`le:store:${key}`, text); } catch {}
-}
-
-export async function storeRemove(key) {
-  const inv = invoke();
-  if (inv) {
-    try { await inv("remove_store", { key }); } catch {}
-    return;
-  }
-  try { localStorage.removeItem(`le:store:${key}`); } catch {}
-}
-
 const readJson = async (key) => {
-  try { return JSON.parse((await storeRead(key)) || "null"); } catch { return null; }
+  try { return JSON.parse((await readStore(key)) || "null"); } catch { return null; }
 };
 
 /** Remember which World Today days are saved, and drop the oldest beyond KEEP_DAYS. */
 async function rememberDay(date) {
   const days = [...new Set([...((await readJson("saved-days.json")) || []), date])].sort();
-  for (const old of days.slice(0, Math.max(0, days.length - KEEP_DAYS))) await storeRemove(`day-${old}-world-today.json`);
-  await storeWrite("saved-days.json", JSON.stringify(days.slice(-KEEP_DAYS)));
+  for (const old of days.slice(0, Math.max(0, days.length - KEEP_DAYS))) await removeStore(`day-${old}-world-today.json`);
+  await writeStore("saved-days.json", JSON.stringify(days.slice(-KEEP_DAYS)));
 }
 
 // ---------- Network ----------
@@ -133,7 +101,7 @@ const describe = (source, manifest, origin, fetchedAt) => ({ manifest, base: sou
 async function downloadManifest(source, timeoutMs) {
   const manifest = parseManifest(await fetchText(new URL("manifest.json", source.url).href, timeoutMs));
   const fetchedAt = new Date().toISOString();
-  await storeWrite("manifest.json", JSON.stringify({ sourceUrl: source.url, fetchedAt, manifest }));
+  await writeStore("manifest.json", JSON.stringify({ sourceUrl: source.url, fetchedAt, manifest }));
   return describe(source, manifest, "network", fetchedAt);
 }
 
@@ -144,7 +112,7 @@ let manifestPromise;
  * device), "network" (just downloaded) or "bundled" (built-in starter content).
  * Returns at once when a saved copy exists; any refresh happens in the background.
  */
-export function getManifest() {
+function getManifest() {
   manifestPromise ??= (async () => {
     const source = activeSource();
     const saved = await readJson("manifest.json");
@@ -225,8 +193,8 @@ async function syncOne(name, path, version, source) {
   try {
     const text = await fetchText(new URL(path, source.url).href, BACKGROUND_TIMEOUT_MS);
     JSON.parse(text);
-    await storeWrite(`${name}.json`, text);
-    await storeWrite(versionKey(name), JSON.stringify({ sourceUrl: source.url, version: version ?? 1 }));
+    await writeStore(`${name}.json`, text);
+    await writeStore(versionKey(name), JSON.stringify({ sourceUrl: source.url, version: version ?? 1 }));
     dispatch("le:contentupdated", { what: name });
   } catch (err) {
     console.warn(`Couldn't update the ${name}:`, err.message);
@@ -246,7 +214,7 @@ async function loadShared(name, bundledPath, bundledVersion, info) {
   const have = await savedVersion(name, source);
   const bVersion = bundledVersion ?? 0;
   if (have > 0 && have >= bVersion) {
-    const text = await storeRead(`${name}.json`);
+    const text = await readStore(`${name}.json`);
     if (text) return text;
   }
   return fetchText(new URL(bundledPath, BUNDLED_SOURCE.url).href, 10000);
@@ -270,11 +238,6 @@ export async function loadLibrary() {
   } catch {
     return { entries: [], areas: {} };
   }
-}
-
-/** The list of bites (one per published lesson). */
-export async function loadBites() {
-  return (await loadLibrary()).entries;
 }
 
 // ---------- Lessons and World Today ----------
@@ -321,7 +284,7 @@ const folderOf = (url) => new URL(".", url);
 async function loadLessonFile(ref, info) {
   const key = `lesson-${ref.topicId}.json`;
   let saved = null;
-  try { saved = JSON.parse((await storeRead(key)) || "null"); } catch {}
+  try { saved = JSON.parse((await readStore(key)) || "null"); } catch {}
   if (!isUsable("daily-learn", saved)) saved = null;
   const url = new URL(ref.path, info.base);
   const result = (doc, origin, u = url) => ({ doc, base: folderOf(u), date: doc.date, origin });
@@ -331,7 +294,7 @@ async function loadLessonFile(ref, info) {
     try {
       const doc = JSON.parse(await fetchText(url.href, BACKGROUND_TIMEOUT_MS));
       if (!isUsable("daily-learn", doc)) throw new Error("the file is incomplete");
-      await storeWrite(key, JSON.stringify(doc));
+      await writeStore(key, JSON.stringify(doc));
       return result(doc, "network");
     } catch (err) {
       console.warn(`Couldn't download the ${ref.topicId} lesson:`, err.message);
@@ -396,7 +359,7 @@ export async function loadDay(kind, date = null) {
     try {
       const doc = JSON.parse(await fetchText(url.href, BACKGROUND_TIMEOUT_MS));
       if (!isUsable(kind, doc)) throw new Error("the file is incomplete");
-      await storeWrite(key, JSON.stringify(doc));
+      await writeStore(key, JSON.stringify(doc));
       await rememberDay(entry.date);
       return result(doc, "network");
     } catch (err) {

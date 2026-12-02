@@ -11,9 +11,9 @@
 // if the topic is ever removed from the catalogue.
 
 import { loadTopicsText } from "./sources.js";
+import { invoke } from "./store.js";
 
 const STORAGE_KEY = "le:ratings";
-const invoke = () => window.__TAURI__?.core?.invoke;
 
 // ---------- Storage ----------
 

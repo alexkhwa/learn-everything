@@ -102,10 +102,14 @@ fn remove_store(app: tauri::AppHandle, key: String) -> Result<(), String> {
 const LIGHT_BG: tauri::window::Color = tauri::window::Color(255, 255, 255, 255);
 const DARK_BG: tauri::window::Color = tauri::window::Color(17, 19, 24, 255);
 
+fn background(dark: bool) -> tauri::window::Color {
+    if dark { DARK_BG } else { LIGHT_BG }
+}
+
 #[tauri::command]
 fn remember_window_color(app: tauri::AppHandle, window: tauri::WebviewWindow, dark: bool) -> Result<(), String> {
     window
-        .set_background_color(Some(if dark { DARK_BG } else { LIGHT_BG }))
+        .set_background_color(Some(background(dark)))
         .map_err(|e| e.to_string())?;
     let path = store_path(&app, "window-color")?;
     fs::write(path, if dark { "dark" } else { "light" }).map_err(|e| e.to_string())
@@ -118,7 +122,7 @@ fn apply_remembered_window_color(app: &tauri::App) {
         .map(|t| t.trim() == "dark")
         .unwrap_or(false);
     if let Some(window) = app.get_webview_window("main") {
-        let _ = window.set_background_color(Some(if dark { DARK_BG } else { LIGHT_BG }));
+        let _ = window.set_background_color(Some(background(dark)));
     }
 }
 

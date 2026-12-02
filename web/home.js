@@ -9,6 +9,8 @@ import { contentStatus } from "./sources.js";
 import { startClock } from "./clock.js";
 import { mountDiscover } from "./discover.js";
 import { loadProfile, liveStreak } from "./profile.js";
+import { jsonGet, jsonSet } from "./store.js";
+import { progressKey, loadProgress } from "./progress.js";
 
 mountNav("home");
 showAppVersion();
@@ -21,11 +23,8 @@ startClock({ dateEl: $("today-date"), clockEl: $("clock") });
 
 // ---------- Snapshot ----------
 const SNAP = "le:home-snapshot";
-const snap = (() => { try { return JSON.parse(localStorage.getItem(SNAP) || "{}") || {}; } catch { return {}; } })();
-const saveSnap = (patch) => {
-  Object.assign(snap, patch);
-  try { localStorage.setItem(SNAP, JSON.stringify(snap)); } catch {}
-};
+const snap = jsonGet(SNAP, {});
+const saveSnap = (patch) => jsonSet(SNAP, Object.assign(snap, patch));
 const text = (id, v) => { if (v != null) $(id).textContent = v; };
 if (snap.wt) { text("wt-headline", snap.wt.headline); text("wt-desc", snap.wt.desc); }
 if (snap.dl) { text("dl-title", snap.dl.title); text("dl-desc", snap.dl.desc); }
@@ -56,16 +55,14 @@ function drawDailyLearn() {
     saveSnap({ dl: { title, desc } });
     const go = $("dl-go");
     const badge = $("dl-badge");
-    try {
-      const saved = JSON.parse(localStorage.getItem(`le:learn:${doc.date}:${doc.topic.id}`) || "null");
-      if (saved?.completed) {
-        go.innerHTML = `Read it again <span aria-hidden="true">\u2192</span>`;
-        badge.textContent = "Completed \u2713";
-      } else if (saved?.furthest > 0) {
-        go.innerHTML = `Continue reading <span aria-hidden="true">\u2192</span>`;
-        badge.textContent = "In progress";
-      }
-    } catch {}
+    const saved = loadProgress(progressKey(doc.date, doc.topic.id));
+    if (saved?.completed) {
+      go.innerHTML = `Read it again <span aria-hidden="true">\u2192</span>`;
+      badge.textContent = "Completed \u2713";
+    } else if (saved?.furthest > 0) {
+      go.innerHTML = `Continue reading <span aria-hidden="true">\u2192</span>`;
+      badge.textContent = "In progress";
+    }
   }).catch(() => {});
 }
 
