@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>What's new</title>
+  <script src="settings-boot.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-main">
+    <header class="topbar mobile-only">
+      <div class="wrap">
+        <a class="icon-btn" href="index.html" data-keep-date aria-label="Back to home" style="margin-left:-10px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+        <span class="topbar-title">What's new</span>
+      </div>
+    </header>
+    <main class="wrap changelog-page" id="app">
+      <header class="wt-header">
+        <div class="eyebrow blue" data-app-version data-no-link></div>
+        <h1 class="display">What's new</h1>
+        <p class="lede">Every version of Learn Everything, newest first.</p>
+      </header>
+      <ol class="changelog" id="changelog" aria-label="Versions"></ol>
+      <p class="changelog-note" id="changelog-note"></p>
+    </main>
+  </div>
+  <script type="module" src="whats-new.js"></script>
+</body>
+</html>

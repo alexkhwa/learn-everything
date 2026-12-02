@@ -57,6 +57,9 @@ A Settings window (sidebar, phone tab bar, or the gear in a lesson) offers:
 
 Changes apply immediately and are remembered on the device.
 
+## What's new
+Clicking the version number (home page, sidebar or Settings) opens the What's new page: every version, newest first, with what changed. The record lives in `web/changelog.json` (`schemas/changelog.schema.json`). Each change adds an entry for the next build number (`0.1.<build number>`) in the same commit; the cloud build warns if the newest entry doesn't match the version it stamps.
+
 ## Ratings and interests
 At the end of each lesson the reader can give it a thumbs up or down (tap again to undo). Ratings are saved to `ratings.json` in the app's data folder (Windows: `%APPDATA%\app.learneverything.desktop`; macOS: `~/Library/Application Support/app.learneverything.desktop`), separate from the app so they survive updates. The browser preview uses browser storage instead.
 

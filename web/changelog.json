@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "kind": "changelog",
+  "note": "Builds before 0.1.13 showed \"Version 0.1.0\" in the app; they are listed here by their build number.",
+  "entries": [
+    {
+      "version": "0.1.16",
+      "date": "2026-12-02",
+      "title": "What's new",
+      "changes": [
+        "Click the version number (home page, sidebar or Settings) to open this page: every version, newest first, with what changed"
+      ]
+    },
+    {
+      "version": "0.1.15",
+      "date": "2026-12-02",
+      "title": "The first Mac app",
+      "changes": [
+        "A Mac app that runs natively on both Apple Silicon and Intel Macs, built alongside the Windows app every time"
+      ]
+    },
+    {
+      "version": "0.1.14",
+      "date": "2026-12-02",
+      "title": "Mac build attempted",
+      "changes": [
+        "No changes to the app. A first attempt at a Mac build couldn't get a build machine; the Windows build was published as usual"
+      ]
+    },
+    {
+      "version": "0.1.13",
+      "date": "2026-12-02",
+      "title": "Version numbers",
+      "changes": [
+        "The version and build date show at the bottom of the home page, in a new About section in Settings, and in the sidebar",
+        "Every build now gets its own number, so you can tell them apart"
+      ]
+    },
+    {
+      "version": "0.1.12",
+      "date": "2026-12-01",
+      "title": "Fixes from stress testing",
+      "changes": [
+        "A broken or incomplete day file from the server no longer breaks the page; the saved copy or built-in day is shown instead",
+        "On 24-hour computers the clock shows 09:05 rather than 9:05",
+        "If the ratings file is ever damaged, it's kept as a backup instead of being overwritten"
+      ]
+    },
+    {
+      "version": "0.1.11",
+      "date": "2026-12-01",
+      "title": "Live content",
+      "changes": [
+        "Daily content now downloads from the public content repository, so the app shows the shared daily edition"
+      ]
+    },
+    {
+      "version": "0.1.10",
+      "date": "2026-12-01",
+      "title": "Clock settings",
+      "changes": [
+        "Settings has a clock section: system format, 12-hour or 24-hour, with a live preview",
+        "A \"Resync with computer clock\" button",
+        "The clock reads the computer's time at start-up and on each new minute"
+      ]
+    },
+    {
+      "version": "0.1.8",
+      "date": "2026-12-01",
+      "title": "Live clock",
+      "changes": [
+        "A live clock next to today's date on the home page",
+        "Cards show the date of their content when it isn't today",
+        "The sidebar date uses local time and changes at midnight"
+      ]
+    },
+    {
+      "version": "0.1.7",
+      "date": "2026-12-01",
+      "title": "Daily content downloads",
+      "changes": [
+        "The app downloads the newest day's content and keeps copies of the last 14 days for offline reading",
+        "Falls back to the saved copy, or the built-in example day, when there's no connection",
+        "The home page shows where the content came from and when it was last updated"
+      ]
+    },
+    {
+      "version": "0.1.6",
+      "date": "2026-12-01",
+      "title": "Better interest profiles",
+      "changes": [
+        "Every topic now uses five tags from a shared list of 194, so \"Your interests\" shows meaningful themes like urban planning or cold war"
+      ]
+    },
+    {
+      "version": "0.1.5",
+      "date": "2026-12-01",
+      "title": "Ratings and interests",
+      "changes": [
+        "A thumbs up or down at the end of each lesson",
+        "Ratings are saved in their own file on your computer",
+        "\"Your interests\" in Settings shows the subjects you like and don't"
+      ]
+    },
+    {
+      "version": "0.1.4",
+      "date": "2026-12-01",
+      "title": "Topic catalogue",
+      "changes": [
+        "Behind the scenes: a catalogue of 1,095 Daily Learn topics across 33 areas, three years' worth"
+      ]
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-12-01",
+      "title": "Settings",
+      "changes": [
+        "A Settings window: light, dark or system theme, five text sizes, and a choice of reading font (Caladea, Inter or Atkinson Hyperlegible)"
+      ]
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-12-01",
+      "title": "A polished Windows app",
+      "changes": [
+        "Fonts built into the app, so it looks the same on every computer",
+        "Remembers the window's size and position",
+        "Installs without administrator rights, or runs as a portable program",
+        "Slimmer scrollbars, and no browser-style right-click menu"
+      ]
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-11-30",
+      "title": "The first desktop app",
+      "changes": [
+        "The first Windows build: home page, World Today and Daily Learn with the example day",
+        "Desktop layout with a sidebar, and the blue and red colour scheme"
+      ]
+    }
+  ]
+}

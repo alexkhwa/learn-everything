@@ -17,7 +17,7 @@ const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false, strictRequired: false, strictTuples: false });
 addFormats(ajv);
-for (const name of ["common", "world-today", "daily-learn", "topics", "ratings", "manifest"]) {
+for (const name of ["common", "world-today", "daily-learn", "topics", "ratings", "manifest", "changelog"]) {
   ajv.addSchema(readJson(join(root, "schemas", `${name}.schema.json`)));
 }
 const validators = {
@@ -26,6 +26,7 @@ const validators = {
   topics: ajv.getSchema("https://learn-everything.local/schemas/topics.schema.json"),
   ratings: ajv.getSchema("https://learn-everything.local/schemas/ratings.schema.json"),
   manifest: ajv.getSchema("https://learn-everything.local/schemas/manifest.schema.json"),
+  changelog: ajv.getSchema("https://learn-everything.local/schemas/changelog.schema.json"),
 };
 
 function findJson(dir) {
@@ -102,6 +103,17 @@ function catalogue() {
 
 function semanticChecks(doc, file) {
   if (doc.kind === "topics") return topicChecks(doc);
+  if (doc.kind === "changelog") {
+    const errors = [];
+    const key = (v) => v.split(".").map(Number).reduce((a, n) => a * 100000 + n, 0);
+    const versions = doc.entries.map((e) => e.version);
+    for (const d of duplicates(versions)) errors.push(`version ${d} is listed more than once`);
+    for (let i = 1; i < versions.length; i++) {
+      if (key(versions[i]) >= key(versions[i - 1])) errors.push(`versions must be newest first: ${versions[i - 1]} then ${versions[i]}`);
+      if (doc.entries[i].date > doc.entries[i - 1].date) errors.push(`dates must not go forward down the list: ${versions[i]}`);
+    }
+    return { errors, warnings: [] };
+  }
   if (doc.kind === "manifest") {
     const errors = [];
     const dates = doc.days.map((d) => d.date);
@@ -191,7 +203,7 @@ function semanticChecks(doc, file) {
 // checkout of the content repository.
 const files = process.argv.length > 2
   ? process.argv.slice(2).flatMap((p) => (statSync(resolve(p)).isDirectory() ? findJson(resolve(p)) : [resolve(p)]))
-  : findJson(join(root, "content"));
+  : [...findJson(join(root, "content")), join(root, "web", "changelog.json")];
 
 let failed = 0;
 for (const file of files) {

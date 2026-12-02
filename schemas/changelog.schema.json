@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learn-everything.local/schemas/changelog.schema.json",
+  "title": "Learn Everything: changelog",
+  "description": "The running record of versions shown on the What's new page (web/changelog.json). Newest first. Each version is 0.1.<build number> from the cloud build; add the entry for the next build in the same commit as the change.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "entries"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "kind": { "const": "changelog" },
+    "note": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["version", "date", "title", "changes"],
+        "properties": {
+          "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "date": { "$ref": "common.schema.json#/$defs/date" },
+          "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "changes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1, "maxLength": 300 }
+          }
+        }
+      }
+    }
+  }
+}

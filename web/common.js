@@ -220,11 +220,17 @@ export function formatAppVersion(info, { long = false, short = false } = {}) {
   return parts.join(" · ");
 }
 
-/** Fill every element marked data-app-version with the version line. */
+/**
+ * Fill every element marked data-app-version with the version line, as a
+ * link to the What's new page (unless it has data-no-link).
+ */
 export function showAppVersion(root = document) {
   getAppInfo().then((info) => {
     root.querySelectorAll("[data-app-version]").forEach((el) => {
-      el.textContent = formatAppVersion(info, { long: el.dataset.appVersion === "long", short: el.dataset.appVersion === "short" });
+      const text = formatAppVersion(info, { long: el.dataset.appVersion === "long", short: el.dataset.appVersion === "short" });
+      if ("noLink" in el.dataset) { el.textContent = text; return; }
+      const hash = info?.version ? `#v${encodeURIComponent(info.version)}` : "";
+      el.innerHTML = `<a class="version-link" href="whats-new.html${hash}" title="What's new">${esc(text)}</a>`;
     });
   });
 }
