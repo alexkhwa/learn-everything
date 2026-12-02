@@ -3,8 +3,8 @@
 A daily app with two parts: a short briefing on world events, and a guided lesson on one new topic each day.
 
 ## Platforms
-- Now: Windows desktop app, downloadable as an installer or a portable program
-- Next: macOS and Linux (already set up in the build, switched off for now)
+- Now: Windows desktop app (installer or portable program) and macOS app (Apple Silicon and Intel)
+- Next: Linux (already set up in the build, switched off for now)
 - Later: iPhone (iOS) and Samsung / Android, from the same codebase
 - Goal: one shared codebase across all platforms where possible
 
@@ -135,7 +135,7 @@ Every day at 00:02 Paris time (all year, so CET in winter and CEST in summer), a
 Only if people like the app:
 - Finding new content automatically, and news or knowledge APIs alongside RSS (for example The Guardian's free developer API)
 - A server of our own, with cloud accounts that sync across devices
-- macOS and Linux builds (already in the build file, switched off), then Android and iPhone
+- A Linux build (already in the build file, switched off), then Android and iPhone
 - Letting the interests profile shape which lesson topics are picked
 - A public download page
 

@@ -2,8 +2,8 @@
 # (Actions tab -> run -> Artifacts). For a tag such as v0.1.0 it also
 # creates a GitHub Release with the Windows files attached.
 #
-# Currently builds Windows only. To add macOS or Linux, uncomment their
-# entries in the matrix below; nothing else needs to change.
+# Builds Windows and macOS. To add Linux, uncomment its entry in the matrix
+# below; nothing else needs to change.
 #
 # Runs when:
 #   - started by hand (Actions tab -> "Desktop builds" -> Run workflow; the
@@ -42,10 +42,10 @@ jobs:
             os: windows-latest
             args: "--bundles nsis"
             rust-targets: ""
-          # - name: macOS (Apple Silicon + Intel)
-          #   os: macos-latest
-          #   args: "--target universal-apple-darwin"
-          #   rust-targets: "aarch64-apple-darwin,x86_64-apple-darwin"
+          - name: macOS (Apple Silicon + Intel)
+            os: macos-latest
+            args: "--target universal-apple-darwin"
+            rust-targets: "aarch64-apple-darwin,x86_64-apple-darwin"
           # - name: Linux
           #   os: ubuntu-22.04
           #   args: ""
