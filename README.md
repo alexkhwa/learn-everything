@@ -47,6 +47,7 @@ Each day the app picks one topic and teaches it as a short sequence of pages.
 ## Planning notes
 - [`docs/topic-areas.md`](docs/topic-areas.md): every Daily Learn topic area, what it covers and example topics (reference only; not used by the app)
 - [`docs/lesson-format.md`](docs/lesson-format.md): the structure of a Daily Learn lesson (pages, length, questions, images, bites), which the daily writing task follows
+- [`docs/bug-log.md`](docs/bug-log.md): a record of larger bugs, their causes, fixes and the tests that now guard against them (not used by the app)
 - [`docs/stress-test-2026-12-01.md`](docs/stress-test-2026-12-01.md): stress test results and the fixes they led to
 
 ## Settings
