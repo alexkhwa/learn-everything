@@ -7,6 +7,7 @@
 
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join, extname, resolve, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,6 +28,13 @@ const types = {
 createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   const pathname = decodeURIComponent(url.pathname);
+  // The browser preview isn't a build: report the configured version, marked as a preview.
+  if (pathname === "/version.json" && !existsSync(join(root, "web", "version.json"))) {
+    const version = JSON.parse(await readFile(join(root, "src-tauri", "tauri.conf.json"), "utf8")).version;
+    res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+    res.end(JSON.stringify({ version, preview: true }));
+    return;
+  }
   const base = pathname.startsWith("/content/") ? root : join(root, "web");
   let path = resolve(join(base, pathname));
   if (path !== base && !path.startsWith(base + sep)) {

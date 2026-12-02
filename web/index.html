@@ -38,15 +38,17 @@
       </div>
 
       <p class="home-foot" id="content-status" role="status"></p>
+      <p class="home-version" data-app-version></p>
     </div>
   </main>
 
   <script type="module">
-    import { loadContent, formatShortDate, localISODate, selectedDate, mountNav, ICONS } from "./common.js";
+    import { loadContent, formatShortDate, localISODate, selectedDate, mountNav, showAppVersion, ICONS } from "./common.js";
     import { contentStatus } from "./sources.js";
     import { startClock } from "./clock.js";
 
     mountNav("home");
+    showAppVersion();
     document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon]));
     const date = selectedDate();
 

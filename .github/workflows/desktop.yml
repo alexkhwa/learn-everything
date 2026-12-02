@@ -82,6 +82,17 @@ jobs:
       - name: Validate content
         run: npm run validate
 
+      # Every build gets its own version, 0.1.<build number>, so each one
+      # can be told apart (and later updated to). The app shows it on the home
+      # page, in Settings and in the sidebar, from web/version.json.
+      - name: Stamp version
+        shell: bash
+        run: |
+          version="0.1.${{ github.run_number }}"
+          node -e "const fs=require('fs');const p='src-tauri/tauri.conf.json';const c=JSON.parse(fs.readFileSync(p,'utf8'));c.version=process.argv[1];fs.writeFileSync(p,JSON.stringify(c,null,2)+'\n')" "$version"
+          printf '{"version":"%s","commit":"%s","builtAt":"%s"}\n' "$version" "${GITHUB_SHA::7}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > web/version.json
+          echo "Version $version"
+
       - name: Build app
         run: npx tauri build ${{ matrix.args }}
 

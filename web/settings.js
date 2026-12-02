@@ -2,6 +2,7 @@
 // Opened by any element with a data-open-settings attribute.
 
 import { currentProfile, topEntries, prettyTag, clearRatings, ratingsLocation } from "./ratings.js";
+import { showAppVersion } from "./common.js";
 
 const KEY = "le:settings";
 export const TEXT_SIZES = [
@@ -148,6 +149,12 @@ function buildDialog() {
           <h3 class="interests-title" id="interests-title">Your interests</h3>
           <div id="interests-body"><p class="interests-empty">Loading…</p></div>
         </section>
+
+        <section class="about" aria-labelledby="about-title">
+          <h3 class="interests-title" id="about-title">About</h3>
+          <p class="about-name">Learn Everything</p>
+          <p class="about-version" data-app-version="long">Version …</p>
+        </section>
       </div>
       <div class="settings-foot">
         <button type="button" class="btn-secondary" id="settings-reset">Reset to defaults</button>
@@ -155,6 +162,7 @@ function buildDialog() {
       </div>
     </form>`;
   document.body.append(dialog);
+  showAppVersion(dialog);
 
   const form = dialog.querySelector("form");
   const read = () => ({

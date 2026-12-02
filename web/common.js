@@ -179,7 +179,7 @@ export function mountNav(active) {
     <a class="brand" href="index.html" data-keep-date><span class="brand-mark">L</span>Learn Everything</a>
     <nav aria-label="Main">${NAV.map((n) => link(n, "nav-item")).join("")}</nav>
     <button type="button" class="nav-item" data-open-settings aria-haspopup="dialog">${SETTINGS_ICONS.gear}<span>Settings</span></button>
-    <div class="sidebar-foot"><time class="sidebar-date" datetime="${today}">${esc(formatDate(today, SIDEBAR_DATE))}</time></div>`;
+    <div class="sidebar-foot"><time class="sidebar-date" datetime="${today}">${esc(formatDate(today, SIDEBAR_DATE))}</time><div class="app-version" data-app-version="short"></div></div>`;
   document.body.prepend(sidebar);
 
   const tabbar = document.createElement("footer");
@@ -189,7 +189,44 @@ export function mountNav(active) {
 
   document.body.classList.add("app", "has-tabbar");
   keepSidebarDateCurrent();
+  showAppVersion(sidebar);
   carryDate();
+}
+
+// ---------- App version ----------
+
+let appInfoPromise;
+/**
+ * The app's version: { version, commit, builtAt, local, preview }.
+ * Comes from version.json (written by each build), falling back to the
+ * desktop app's own version number.
+ */
+export function getAppInfo() {
+  appInfoPromise ??= fetch(new URL("version.json", location.href), { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .catch(async () => ({ version: (await window.__TAURI__?.app?.getVersion?.().catch(() => null)) || null }));
+  return appInfoPromise;
+}
+
+/** "Version 0.1.58 · built 2 Dec 2026", or a note for previews and local builds. */
+export function formatAppVersion(info, { long = false, short = false } = {}) {
+  if (!info?.version) return "Version unknown";
+  const parts = [`Version ${info.version}`];
+  if (short) return parts[0];
+  if (info.preview) parts.push("browser preview");
+  else if (info.builtAt) parts.push(`built ${formatShortDate(info.builtAt.slice(0, 10))}`);
+  if (info.local) parts.push("local build");
+  if (long && info.commit) parts.push(`commit ${info.commit}`);
+  return parts.join(" · ");
+}
+
+/** Fill every element marked data-app-version with the version line. */
+export function showAppVersion(root = document) {
+  getAppInfo().then((info) => {
+    root.querySelectorAll("[data-app-version]").forEach((el) => {
+      el.textContent = formatAppVersion(info, { long: el.dataset.appVersion === "long", short: el.dataset.appVersion === "short" });
+    });
+  });
 }
 
 // ---------- Desktop app integration ----------
@@ -214,9 +251,5 @@ if (window.__TAURI__) {
     if (!String(window.getSelection())) e.preventDefault();
   });
 
-  // Show the app version in the sidebar.
-  window.__TAURI__.app?.getVersion?.().then((v) => {
-    const foot = document.querySelector(".sidebar-foot");
-    if (foot) foot.insertAdjacentHTML("beforeend", `<div class="app-version">Version ${esc(v)}</div>`);
-  }).catch(() => {});
+
 }
