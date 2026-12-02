@@ -42,8 +42,11 @@ jobs:
             os: windows-latest
             args: "--bundles nsis"
             rust-targets: ""
+          # Built on an Intel Mac runner: the Apple Silicon (arm64) runners kept
+          # timing out waiting for a free machine. The universal build still
+          # runs natively on both Apple Silicon and Intel Macs.
           - name: macOS (Apple Silicon + Intel)
-            os: macos-latest
+            os: macos-15-intel
             args: "--target universal-apple-darwin"
             rust-targets: "aarch64-apple-darwin,x86_64-apple-darwin"
           # - name: Linux
