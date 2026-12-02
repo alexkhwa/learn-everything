@@ -1309,3 +1309,28 @@ html[data-splash] .splash { display: flex; }
   .splash-spinner { animation: splash-hue 2.4s ease-in-out infinite; }
   .splash { transition: none; }
 }
+
+/* ---------- Streak chip and profile ---------- */
+.streak-chip {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 7px 14px;
+  border: 2px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink);
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.streak-chip:hover { border-color: var(--blue-text); }
+.streak-chip .flame { font-size: 16px; filter: grayscale(1); opacity: 0.55; }
+.streak-chip[data-live="true"] .flame { filter: none; opacity: 1; }
+.streak-chip .sep { opacity: 0.4; }
+.streak-chip .muted { font-weight: 500; color: var(--ink-3); }
+.profile-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 14px; text-align: center; }
+.profile-note { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+.profile-dots { display: flex; gap: 6px; list-style: none; margin: 0 0 22px; padding: 0; }
+.profile-dots li { flex: 1; aspect-ratio: 1; max-width: 26px; border-radius: 50%; background: var(--subtle); }
+.profile-dots li.on { background: var(--blue-text); }
+.profile-dots li.today { outline: 2px solid var(--ink-3); outline-offset: 2px; }
+.profile-name { display: block; font-size: 13px; font-weight: 700; color: var(--ink-3); }
+.profile-name input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 10px; }
+.done-streak { margin: 4px auto 22px; padding: 14px 16px; max-width: 440px; border: 2px solid var(--line); border-radius: 14px; }
+.done-streak b { font-size: 30px; color: var(--red-text); }
+.done-streak.bump { animation: streak-bump 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); border-color: var(--red-text); }
+@keyframes streak-bump { from { transform: scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .done-streak.bump { animation: none; } }

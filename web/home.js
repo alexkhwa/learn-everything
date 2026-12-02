@@ -8,6 +8,7 @@ import { loadContent, formatShortDate, localISODate, selectedDate, mountNav, sho
 import { contentStatus } from "./sources.js";
 import { startClock } from "./clock.js";
 import { mountDiscover } from "./discover.js";
+import { loadProfile, liveStreak } from "./profile.js";
 
 mountNav("home");
 showAppVersion();
@@ -58,15 +59,26 @@ function drawDailyLearn() {
     try {
       const saved = JSON.parse(localStorage.getItem(`le:learn:${doc.date}:${doc.topic.id}`) || "null");
       if (saved?.completed) {
-        go.innerHTML = `Review the lesson <span aria-hidden="true">\u2192</span>`;
+        go.innerHTML = `Read it again <span aria-hidden="true">\u2192</span>`;
         badge.textContent = "Completed \u2713";
       } else if (saved?.furthest > 0) {
-        go.innerHTML = `Continue lesson <span aria-hidden="true">\u2192</span>`;
+        go.innerHTML = `Continue reading <span aria-hidden="true">\u2192</span>`;
         badge.textContent = "In progress";
       }
     } catch {}
   }).catch(() => {});
 }
+
+// Streak and reads finished (from the profile on this device).
+function drawStreak() {
+  const p = loadProfile();
+  const n = liveStreak(p);
+  const chip = $("streak-chip");
+  chip.dataset.live = String(n > 0);
+  chip.innerHTML = `<span class="flame" aria-hidden="true">\u{1F525}</span><span>${n} day${n === 1 ? "" : "s"}</span><span class="sep" aria-hidden="true">\u00b7</span><span class="muted">${p.read.length} ${p.read.length === 1 ? "read" : "reads"}</span>`;
+}
+drawStreak();
+window.addEventListener("le:profilechange", drawStreak);
 
 drawWorldToday();
 drawDailyLearn();

@@ -174,7 +174,7 @@ export { ICONS };
 const NAV = [
   { id: "home", href: "index.html", label: "Today", icon: "home" },
   { id: "world-today", href: "world-today.html", label: "World Today", icon: "world" },
-  { id: "daily-learn", href: "daily-learn.html", label: "Daily Learn", icon: "learn" },
+  { id: "daily-learn", href: "daily-learn.html", label: "Daily Read", icon: "learn" },
 ];
 
 const SIDEBAR_DATE = { weekday: "short", day: "numeric", month: "short", year: "numeric" };

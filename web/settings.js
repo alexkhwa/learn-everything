@@ -148,7 +148,7 @@ async function renderInterests() {
   let profile, areas;
   try { ({ profile, areas } = await currentProfile()); } catch { profile = { ratingCount: 0 }; }
   if (!profile.ratingCount) {
-    body.innerHTML = `<p class="interests-empty">Rate lessons with a thumbs up or down at the end, and the subjects you enjoy will appear here.</p>`;
+    body.innerHTML = `<p class="interests-empty">Rate reads with a thumbs up or down at the end, and the subjects you enjoy will appear here.</p>`;
     return;
   }
   const tags = topEntries(profile.tags);

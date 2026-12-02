@@ -53,7 +53,7 @@ try {
         ${sections.join("")}
         <div class="wt-end">
           <p>That's today's briefing.</p>
-          <a class="btn-primary" href="daily-learn.html" data-keep-date>Start today's lesson →</a>
+          <a class="btn-primary" href="daily-learn.html" data-keep-date>Start today's read →</a>
         </div>
       </div>
     </div>`;

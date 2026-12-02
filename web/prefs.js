@@ -86,5 +86,12 @@ document.addEventListener("click", async (e) => {
   (await import("./settings.js")).openSettings();
 });
 
+// Any element with data-open-profile opens the profile window.
+document.addEventListener("click", async (e) => {
+  if (!e.target.closest("[data-open-profile]")) return;
+  e.preventDefault();
+  (await import("./profile-dialog.js")).openProfile();
+});
+
 // Apply on start so the page and the desktop title bar match the saved settings.
 applySettings(loadSettings());

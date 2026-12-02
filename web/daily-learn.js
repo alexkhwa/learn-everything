@@ -2,6 +2,7 @@ import { loadContent, esc, inline, renderBlocks, renderSourceItem, creditLine, s
 import { getRating, rateTopic } from "./ratings.js";
 import { loadLibrary } from "./sources.js";
 import { saveQuizResult } from "./results.js";
+import { recordRead } from "./profile.js";
 
 carryDate();
 
@@ -108,7 +109,7 @@ function renderPage(page, i) {
       break;
     default: // intro, lesson, and any future block-based page type
       body = `<div class="blocks">${renderBlocks(page.blocks ?? [], { citeFor, base })}</div>
-        ${page.type === "intro" ? sampleBanner(doc, "A sample lesson showing the Daily Learn format.") : ""}`;
+        ${page.type === "intro" ? sampleBanner(doc, "A sample showing the Daily Read format.") : ""}`;
   }
   return `
     <article class="wrap">
@@ -168,7 +169,7 @@ function renderInteractive(page) {
   if (v >= qs.length) {
     const { score, total } = quizScore(page);
     const ratio = score / total;
-    const message = ratio === 1 ? "Perfect score!" : ratio >= 0.75 ? "Well done." : ratio >= 0.5 ? "A good start." : "Worth another look at the lesson.";
+    const message = ratio === 1 ? "Perfect score!" : ratio >= 0.75 ? "Well done." : ratio >= 0.5 ? "A good start." : "Worth another look.";
     return `
       <div class="qz-result">
         <div class="qz-score"><b>${score}</b><span> out of ${total}</span></div>
@@ -233,13 +234,25 @@ function renderConnection(c) {
     <span class="conn-area">${esc(areaNames[c.area] ?? c.area.replace(/-/g, " "))}</span>
     <h3 class="conn-title">${esc(c.title)}</h3>
     <p class="conn-why">${inline(c.why)}</p>
-    ${open ? `<span class="conn-go">Read the lesson →</span>` : c.topicId ? `<span class="conn-soon">Lesson coming soon</span>` : ""}`;
+    ${open ? `<span class="conn-go">Read it →</span>` : c.topicId ? `<span class="conn-soon">Coming soon</span>` : ""}`;
   return open
     ? `<li><a class="conn conn-link" href="daily-learn.html?topic=${esc(c.topicId)}">${inner}</a></li>`
     : `<li class="conn">${inner}</li>`;
 }
 
+let readResult; // what finishing this read did to the streak (counted once per visit)
+
+function streakBlock(r) {
+  if (!r.isNew) return `<div class="done-streak"><p>You've read this one before, so it doesn't count again. Your streak is <b>${r.streak}</b> day${r.streak === 1 ? "" : "s"}.</p></div>`;
+  const n = r.streak;
+  const line = r.increased
+    ? (n === 1 ? "Streak started! Come back tomorrow to keep it going." : `Your streak is now ${n} days. Come back tomorrow to keep it going.`)
+    : `Already counted today. Your streak is safe.`;
+  return `<div class="done-streak${r.increased ? " bump" : ""}" role="status"><span aria-hidden="true">\u{1F525}</span> <b>${n}</b> day streak${r.increased ? " \u00b7 +1" : ""}<p>${line} ${r.total} read${r.total === 1 ? "" : "s"} finished in all.</p></div>`;
+}
+
 function renderDone() {
+  readResult ??= recordRead(doc.topic.id);
   const lessonPages = doc.pages.filter((p) => p.type === "lesson").length;
   const quiz = doc.pages.find((p) => p.type === "quiz");
   const q = quiz ? quizScore(quiz) : null;
@@ -249,13 +262,14 @@ function renderDone() {
       <div class="done-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
       </div>
-      <h1>Lesson complete</h1>
-      <p>You've learned the basics of <strong>${esc(doc.topic.title.toLowerCase())}</strong>. Come back tomorrow for a new topic.</p>
+      <h1>Finished</h1>
+      <p>You've read about <strong>${esc(doc.topic.title.toLowerCase())}</strong>. Come back tomorrow for a new topic.</p>
       <div class="done-stats">
-        <div class="stat"><b>${lessonPages}</b><span>lesson pages</span></div>
+        <div class="stat"><b>${lessonPages}</b><span>pages</span></div>
         <div class="stat"><b>${doc.topic.estimatedMinutes} min</b><span>reading</span></div>
         ${thirdStat}
       </div>
+      ${streakBlock(readResult)}
       <div class="rate" role="group" aria-labelledby="rate-q">
         <p class="rate-q" id="rate-q">Did you enjoy this topic?</p>
         <div class="rate-buttons">
@@ -264,7 +278,7 @@ function renderDone() {
         </div>
         <p class="rate-note" id="rate-note">Your answer helps build your interests profile.</p>
       </div>
-      <button class="btn-secondary" id="review">Review the lesson</button>
+      <button class="btn-secondary" id="review">Read it again</button>
     </div>`;
 }
 
@@ -345,7 +359,7 @@ function updateAction() {
   const wasDisabled = continueBtn.disabled;
   continueBtn.disabled = !unlocked;
   continueBtn.classList.toggle("red", last);
-  continueBtn.textContent = last ? "Finish lesson" : state.current === 0 ? "Let's begin" : "Continue";
+  continueBtn.textContent = last ? "Finish" : state.current === 0 ? "Let's begin" : "Continue";
   const page = doc.pages[state.current];
   hint.innerHTML = unlocked ? keys : page.type === "check" ? "Pick an answer to continue" : page.type === "quiz" ? "Finish the quiz to continue" : "Read to the end of the page to continue";
   if (wasDisabled && unlocked) {
@@ -373,7 +387,7 @@ function show(direction) {
   el.classList.add("dl-page");
   if (direction) el.classList.add(direction > 0 ? "enter-fwd" : "enter-back");
   window.scrollTo({ top: 0, behavior: "instant" });
-  document.title = finished ? `Lesson complete · ${doc.topic.title}` : `${doc.pages[state.current].title} · ${doc.topic.title}`;
+  document.title = finished ? `Finished · ${doc.topic.title}` : `${doc.pages[state.current].title} · ${doc.topic.title}`;
 
   if (finished) {
     wireRating();
@@ -405,12 +419,13 @@ function go(i) {
 continueBtn.addEventListener("click", () => {
   if (continueBtn.disabled) return;
   if (finished) {
-    location.href = document.querySelector('a[aria-label="Close lesson"]').href;
+    location.href = document.querySelector('a[aria-label="Close read"]').href;
     return;
   }
   if (state.current < doc.pages.length - 1) {
     go(state.current + 1);
   } else {
+    readResult ??= recordRead(doc.topic.id); // before "completed" is saved, so this read counts as new
     state.completed = true;
     finished = true;
     save();

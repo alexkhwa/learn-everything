@@ -74,8 +74,8 @@ export function pickBites({ bites, profile, excluded = new Set(), count = COUNT,
 function renderCard(b, areaNames) {
   const area = areaNames[b.area] ?? b.area;
   const link = !b.preview
-    ? `<a class="bite-go" href="daily-learn.html?topic=${encodeURIComponent(b.topicId)}">Read the lesson <span aria-hidden="true">→</span></a>`
-    : `<span class="bite-soon">Preview · lesson coming soon</span>`;
+    ? `<a class="bite-go" href="daily-learn.html?topic=${encodeURIComponent(b.topicId)}">Read it <span aria-hidden="true">→</span></a>`
+    : `<span class="bite-soon">Preview · coming soon</span>`;
   return `
     <article class="bite" data-topic="${esc(b.topicId)}">
       <span class="bite-area">${esc(area)}</span>
@@ -99,7 +99,7 @@ function renderEmpty(kind) {
          <span class="empty-icon">${EMPTY_ICON}</span>
          <h3>Nothing here yet</h3>
          <p>Get reading to explore more topics for you!</p>
-         <a class="btn-primary" href="daily-learn.html" data-keep-date>Start today's lesson</a>
+         <a class="btn-primary" href="daily-learn.html" data-keep-date>Start today's read</a>
        </div>`
     : `<div class="discover-empty">
          <span class="empty-icon">${EMPTY_ICON}</span>
