@@ -6,6 +6,7 @@
 //   node tools/validate.mjs                 # every *.json under content/
 //   node tools/validate.mjs path/to/file.json ...
 
+import { pathToFileURL } from "node:url";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +18,7 @@ const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false, strictRequired: false, strictTuples: false });
 addFormats(ajv);
-for (const name of ["common", "world-today", "daily-learn", "topics", "ratings", "manifest", "changelog", "bites"]) {
+for (const name of ["common", "world-today", "daily-learn", "topics", "ratings", "manifest", "changelog", "library"]) {
   ajv.addSchema(readJson(join(root, "schemas", `${name}.schema.json`)));
 }
 const validators = {
@@ -27,7 +28,7 @@ const validators = {
   ratings: ajv.getSchema("https://learn-everything.local/schemas/ratings.schema.json"),
   manifest: ajv.getSchema("https://learn-everything.local/schemas/manifest.schema.json"),
   changelog: ajv.getSchema("https://learn-everything.local/schemas/changelog.schema.json"),
-  bites: ajv.getSchema("https://learn-everything.local/schemas/bites.schema.json"),
+  library: ajv.getSchema("https://learn-everything.local/schemas/library.schema.json"),
 };
 
 function findJson(dir) {
@@ -93,6 +94,12 @@ function topicChecks(doc) {
   return { errors, warnings };
 }
 
+/** The folder holding manifest.json, found by walking up from a file. */
+function findManifestRoot(file) {
+  for (let dir = dirname(file), i = 0; i < 4; i++, dir = dirname(dir)) if (existsSync(join(dir, "manifest.json"))) return dir;
+  return null;
+}
+
 let catalogueTopics;
 let catalogueAreas = new Set();
 /** The topic catalogue as a Map of id -> topic (empty if it can't be read). */
@@ -109,20 +116,31 @@ function catalogue() {
 
 function semanticChecks(doc, file) {
   if (doc.kind === "topics") return topicChecks(doc);
-  if (doc.kind === "bites") {
+  if (doc.kind === "library") {
+    // The index must describe the lessons that are really there.
     const errors = [];
     const warnings = [];
-    for (const d of duplicates(doc.bites.map((b) => b.topicId))) errors.push(`topic "${d}" has more than one bite`);
-    for (const b of doc.bites) {
-      const t = catalogue().get(b.topicId);
-      if (!t) { if (catalogue().size) errors.push(`bite "${b.topicId}" is not in the topic catalogue`); continue; }
-      if (t.area !== b.area) errors.push(`bite "${b.topicId}": area "${b.area}" doesn't match the catalogue ("${t.area}")`);
-      if (t.tags.join() !== b.tags.join()) errors.push(`bite "${b.topicId}": tags don't match the catalogue`);
-      if (!b.preview && !b.lessonDate) errors.push(`bite "${b.topicId}" has no lessonDate; only previews may omit it`);
-      const words = b.text.trim().split(/\s+/).length;
-      if (!b.preview && (words < 45 || words > 100)) warnings.push(`bite "${b.topicId}" has ${words} words; about 70 is the target`);
+    const repoRoot = findManifestRoot(file);
+    for (const d of duplicates(doc.lessons.map((b) => b.topicId))) errors.push(`topic "${d}" is listed more than once`);
+    for (const e of doc.lessons) {
+      const t = catalogue().get(e.topicId);
+      if (t) {
+        if (t.area !== e.area) errors.push(`"${e.topicId}": area "${e.area}" doesn't match the catalogue ("${t.area}")`);
+        if (t.tags.join() !== e.tags.join()) errors.push(`"${e.topicId}": tags don't match the catalogue`);
+      } else if (catalogue().size) errors.push(`"${e.topicId}" is not in the topic catalogue`);
+      if (!(e.area in doc.areas)) errors.push(`"${e.topicId}": area "${e.area}" is not in the index's areas`);
+      if (repoRoot) {
+        const lf = join(repoRoot, e.lessonPath);
+        if (!existsSync(lf)) { errors.push(`"${e.topicId}": ${e.lessonPath} doesn't exist`); continue; }
+        const lesson = readJson(lf);
+        if (lesson.topic.id !== e.topicId) errors.push(`"${e.topicId}": ${e.lessonPath} is the lesson for "${lesson.topic.id}"`);
+        if ((lesson.revision ?? 1) !== e.revision) errors.push(`"${e.topicId}": index says revision ${e.revision}, the lesson says ${lesson.revision ?? 1}; run tools/update-library.mjs`);
+        if (lesson.bite.text !== e.text) errors.push(`"${e.topicId}": the index's bite differs from the lesson's; run tools/update-library.mjs`);
+      }
+      const words = e.text.trim().split(/\s+/).length;
+      if (words < 45 || words > 100) warnings.push(`"${e.topicId}": the bite has ${words} words; about 70 is the target`);
     }
-    console.log(`    ${doc.bites.length} bites (${doc.bites.filter((b) => !b.preview).length} from lessons, ${doc.bites.filter((b) => b.preview).length} previews)`);
+    console.log(`    ${doc.lessons.length} lesson${doc.lessons.length === 1 ? "" : "s"} in the library`);
     return { errors, warnings };
   }
   if (doc.kind === "changelog") {
@@ -143,8 +161,17 @@ function semanticChecks(doc, file) {
     if ([...dates].sort().join() !== dates.join()) errors.push("days must be listed oldest first");
     if (!dates.includes(doc.latest)) errors.push(`latest (${doc.latest}) is not in days`);
     else if (doc.latest !== dates.at(-1)) errors.push(`latest (${doc.latest}) is not the newest day`);
-    const paths = [doc.topics, ...doc.days.flatMap((d) => [d.worldToday, d.dailyLearn])].filter(Boolean);
+    const paths = [doc.topics, doc.library, ...doc.days.flatMap((d) => [d.worldToday, d.dailyLearn])].filter(Boolean);
     for (const p of paths) if (!existsSync(join(dirname(file), p))) errors.push(`file not found: ${p}`);
+    if (doc.topics && !doc.topicsVersion) errors.push("topics is set but topicsVersion is missing; run tools/update-library.mjs");
+    if (doc.library && !doc.libraryVersion) errors.push("library is set but libraryVersion is missing; run tools/update-library.mjs");
+    for (const d of doc.days) {
+      if (!d.dailyLearn) continue;
+      if (!d.topicId) { errors.push(`day ${d.date} has a lesson but no topicId`); continue; }
+      const lf = join(dirname(file), d.dailyLearn);
+      if (existsSync(lf) && readJson(lf).topic.id !== d.topicId) errors.push(`day ${d.date}: topicId "${d.topicId}" doesn't match its lesson`);
+      if (d.dailyLearn !== `lessons/${d.topicId}/lesson.json`) errors.push(`day ${d.date}: the lesson should be at lessons/${d.topicId}/lesson.json`);
+    }
     return { errors, warnings: [] };
   }
   if (doc.kind === "ratings") {
@@ -198,6 +225,8 @@ function semanticChecks(doc, file) {
   }
 
   if (doc.kind === "daily-learn") {
+    const folder = /(?:^|\/)lessons\/([^/]+)\/lesson\.json$/.exec(file.split("\\").join("/"))?.[1];
+    if (folder && folder !== doc.topic.id) errors.push(`this lesson is for "${doc.topic.id}" but sits in the folder "${folder}"`);
     const topic = catalogue().get(doc.topic.id);
     if (!topic) errors.push(`topic id "${doc.topic.id}" is not in content/topics.json`);
     else {
@@ -326,6 +355,20 @@ for (const file of files) {
   for (const e of errors) console.log(`    error: ${e}`);
   for (const w of extra.warnings) console.log(`    warning: ${w}`);
   if (errors.length) failed++;
+}
+
+// The loading-screen lines (only checked when validating the app's own files).
+if (process.argv.length <= 2) {
+  const { QUOTES, APP_LINES } = await import(pathToFileURL(join(root, "web", "loading-lines.js")).href);
+  const problems = [];
+  for (const q of QUOTES) {
+    if (!q.text || !q.by || !q.source) problems.push(`quote needs text, by and source: ${JSON.stringify(q).slice(0, 60)}`);
+    if (q.text && q.text.length > 160) problems.push(`quote too long for the loading screen (${q.text.length} characters): ${q.text.slice(0, 40)}…`);
+  }
+  for (const l of APP_LINES) if (typeof l !== "string" || !l || l.length > 100) problems.push(`app line empty or over 100 characters: ${String(l).slice(0, 40)}`);
+  console.log(`${problems.length ? "✗" : "✓"} web/loading-lines.js (${QUOTES.length} quotes, ${APP_LINES.length} app lines)`);
+  for (const p of problems) console.log(`    error: ${p}`);
+  if (problems.length) failed++;
 }
 
 console.log(`\n${files.length - failed}/${files.length} file(s) valid`);

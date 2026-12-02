@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://learn-everything.local/schemas/manifest.schema.json",
   "title": "Learn Everything: content source manifest",
-  "description": "The index a content source publishes at its root. The app reads it first, then downloads the files it points to. Paths are relative to the manifest, so a source can be hosted anywhere.",
+  "description": "The index a content source publishes at its root. The app reads it first. It lists which lesson and World Today belong to each day, and points to the shared topic catalogue and lesson library, each with a version the app compares to decide whether to download again. Paths are relative to the manifest, so a source can be hosted anywhere.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -33,7 +33,7 @@
       "$ref": "common.schema.json#/$defs/date"
     },
     "topics": {
-      "description": "Path to this source's topic catalogue (topics.json), if it publishes one.",
+      "description": "Path to the topic catalogue (topics.json).",
       "$ref": "#/$defs/path"
     },
     "days": {
@@ -44,9 +44,25 @@
         "$ref": "#/$defs/day"
       }
     },
-    "bites": {
-      "description": "Path to this source's pool of bites (bites.json), if it publishes one.",
+    "topicsVersion": {
+      "description": "Raised by tools/update-library.mjs when the catalogue changes (not for 'used' flags). The app downloads it again only when this rises.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "topicsHash": {
+      "type": "string"
+    },
+    "library": {
+      "description": "Path to the lesson library index (lessons/index.json).",
       "$ref": "#/$defs/path"
+    },
+    "libraryVersion": {
+      "description": "Raised when the library index changes. The app downloads it again only when this rises.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "libraryHash": {
+      "type": "string"
     }
   },
   "$defs": {
@@ -71,7 +87,8 @@
           "$ref": "#/$defs/path"
         },
         "dailyLearn": {
-          "$ref": "#/$defs/path"
+          "$ref": "#/$defs/path",
+          "description": "Path to the lesson for this day: lessons/<topic>/lesson.json."
         },
         "topicId": {
           "$ref": "common.schema.json#/$defs/id"

@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-02",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-02T19:23:14Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "sikh-langar",
+    "title": "The Sikh langar",
+    "subtitle": "The free kitchen where everyone sits on the floor as equals",
+    "area": "religion",
+    "tags": [
+      "religion",
+      "food",
+      "community",
+      "traditions",
+      "inequality"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "Every day, in thousands of Sikh temples around the world, volunteers cook a free vegetarian meal and serve it to anyone who walks in, whatever their faith, wealth or background. At the Golden Temple in Amritsar the kitchen feeds an estimated 100,000 people a day. The meal is simple. The idea behind it, which dates back over 500 years, is not: everyone eats side by side, on the floor, as equals. How did a kitchen become a statement about equality?"
+  },
+  "related": [
+    "jainism-ahimsa",
+    "salt-march",
+    "salt-history",
+    "pruitt-igoe"
+  ],
+  "reviewNotes": [
+    "Facts and figures were checked against the cited sources, which were opened while writing. Most are Wikipedia articles, because other reference sites could not be read automatically; a person should still check the key claims against stronger sources before this counts as reviewed.",
+    "The Golden Temple figure (over 100,000 vegetarian meals a day) is the figure given in the Wikipedia article; estimates elsewhere vary, so the lesson says 'around'. The story of the emperor Akbar eating in the langar is Sikh legend and is labelled as such.",
+    "Religion: the lesson describes Sikh belief and practice as Sikhs describe it, and should be read by someone familiar with the tradition before it counts as reviewed.",
+    "Images are from Wikimedia Commons, stored with the lesson with credits."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-langar",
+      "title": "Langar (Sikhism)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Langar_(Sikhism)"
+    },
+    {
+      "id": "wikipedia-golden-temple",
+      "title": "Golden Temple",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Golden_Temple"
+    },
+    {
+      "id": "wikipedia-guru-nanak",
+      "title": "Guru Nanak",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Guru_Nanak"
+    },
+    {
+      "id": "wikipedia-guru-amar-das",
+      "title": "Guru Amar Das",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Guru_Amar_Das"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "A meal with no bill",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Imagine a kitchen that never closes, run entirely by volunteers, where anyone can walk in and be fed for free. No questions are asked about who you are, what you believe or whether you can pay. This is not a charity scheme or a restaurant. It is a **langar**, and it is part of how Sikhs worship.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The Sikh community has been serving langar for over five hundred years, and today it is served in gurdwaras, the Sikh places of worship, all over the world.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know where the langar comes from, what makes it different from an ordinary free meal, how the world's busiest one works, and why people take its lessons well beyond religion."
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "A faith that began by challenging rank",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The idea of feeding strangers was far older than Sikhism. Hindu temples of the Gupta era had attached kitchens for travellers and the poor, the Chinese pilgrim I Ching wrote in the 7th century of monasteries with volunteer-run kitchens, and in Punjab in the 12th and 13th centuries Sufi saints such as Shaikh Farid ran community kitchens meant to promote inclusion and discourage untouchability.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sikhism began in the Punjab region of South Asia, in the late 1400s, with **Guru Nanak**. He taught that there is one God, that all people are equal before God, and that one should work honestly, share with others and remember God.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "At the time, society in the region was divided by caste, a hierarchy that decided who could eat, work or marry with whom. People of different castes often could not share a meal. Guru Nanak and the nine gurus who followed him rejected those divisions.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "People sitting in rows on the floor eating a langar meal",
+          "caption": "A langar meal: everyone sits in rows on the floor and eats the same food.",
+          "width": 800,
+          "height": 533,
+          "credit": {
+            "title": "The famous 'langar'- free meals for one and all (38938496121).jpg",
+            "author": "shankar s.",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_famous_'langar'-_free_meals_for_one_and_all_(38938496121).jpg",
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "type": "keyTerm",
+          "term": "Gurdwara",
+          "definition": "A Sikh place of worship. Every gurdwara has a langar, and it is open to everyone.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "From a gift of food to a practice",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Free communal kitchens were not new in South Asia: Hindu temples, Buddhist monasteries and Sufi saints had long fed travellers and the poor. What Guru Nanak did, around 1500, was make the langar a universal, welcoming practice at the heart of a new faith, open to people of any religion, caste, gender or class. The word **langar** is used both for the meal and the kitchen where it is cooked.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The second Guru, Guru Angad, is remembered for systematising it in Sikh places of worship, and the third, **Guru Amar Das**, made it a prominent institution: he required people to dine together, whatever their caste or class, and made all who visited him eat in the langar before they could speak to him. Sikh legend says even the Mughal emperor Akbar was asked to sit on the floor and eat with everyone first.",
+          "sourceIds": [
+            "wikipedia-langar",
+            "wikipedia-guru-amar-das"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "100,000+",
+          "label": "vegetarian meals a day at the Golden Temple in Amritsar, according to Wikipedia's article.",
+          "sourceIds": [
+            "wikipedia-golden-temple"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The meal is always lacto-vegetarian, and the kind of food and the way it is cooked helped make it acceptable to people of every faith and caste. Everyone sits on the floor in rows, called a **pangat**. No one sits higher than anyone else.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "golden",
+      "type": "lesson",
+      "title": "A temple with four doors",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The pool at the heart of the Golden Temple was completed by the fourth Guru, Guru Ram Das, in 1577. His successor Guru Arjan finished the building, and in 1604 placed the first copy of the Adi Granth, the Sikh scripture, inside it. The city of Amritsar grew up around it, paid for by donations and built by voluntary work.",
+          "sourceIds": [
+            "wikipedia-golden-temple"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The shrine was designed with four entrances, one on each side. They stand for the Sikh belief that people of every group, caste and ethnicity are welcome at the holy place. It has been rebuilt many times after being destroyed, and it remains, in the words of the article, an open house of worship for all people from all walks of life and faiths.",
+          "sourceIds": [
+            "wikipedia-golden-temple"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guru Nanak himself, in later life, settled in Kartarpur at about the age of 55 and lived as a householder until his death in 1539, farming and welcoming followers. The langar grew out of that way of life: work, share, and welcome all.",
+          "sourceIds": [
+            "wikipedia-guru-nanak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "The kitchen that feeds a city",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The best-known langar is at the **Golden Temple**, or Harmandir Sahib, in Amritsar, the holiest shrine of Sikhism. Its kitchen, named after Guru Ram Das, is open to all visitors. Over 100,000 vegetarian meals are served there every day.",
+          "sourceIds": [
+            "wikipedia-golden-temple",
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Guru Angad, the second Guru, is remembered for setting rules for the volunteers who run the kitchen: it should be a place of rest and refuge, and they should always be polite and hospitable to every visitor.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It runs on volunteers. People of every age chop vegetables, roll dough, stir enormous pots, wash dishes and serve. The idea is called **sewa**, selfless service: the act of helping is part of the worship. The food is paid for by donations from visitors and communities, in money and in supplies.",
+          "sourceIds": [
+            "wikipedia-langar",
+            "wikipedia-golden-temple"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "c. 1500",
+              "text": "Guru Nanak makes the langar part of Sikhism"
+            },
+            {
+              "when": "Mid-1500s",
+              "text": "Guru Amar Das requires everyone to eat together first"
+            },
+            {
+              "when": "1604",
+              "text": "The Adi Granth, the Sikh scripture, is installed at the Golden Temple"
+            },
+            {
+              "when": "Today",
+              "text": "Gurdwaras around the world serve langar"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-langar",
+            "wikipedia-golden-temple"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A meal at the Golden Temple is simple: usually flatbread, lentils, a vegetable dish and sweet rice pudding. The point is not the food. It is that everyone eats the same thing, in the same place, together.",
+          "sourceIds": [
+            "wikipedia-langar",
+            "wikipedia-golden-temple"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "Why do people eat the langar sitting in rows on the floor?",
+        "options": [
+          "So that no one sits above anyone else: it shows equality",
+          "Because there are no tables",
+          "To save space in the hall",
+          "It is a rule for children only"
+        ],
+        "answerIndex": 0,
+        "explanation": "Sitting together on the floor in rows is a deliberate way to show that everyone is equal, whatever their caste, wealth or background.",
+        "sourceIds": [
+          "wikipedia-langar"
+        ]
+      }
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "What people get wrong",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "The langar is only for Sikhs, or only for the poor.",
+          "fact": "It is open to everyone, of any faith or none, and no one is asked who they are. People of all backgrounds, rich and poor, eat there, which is part of the point.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It also isn't free in every sense. The food is not paid for by those who eat it, but it is supported by gifts of money, time and food from the community, and by the labour of volunteers. It is a gift economy: people give what they can and take what they need.",
+          "sourceIds": [
+            "wikipedia-langar",
+            "wikipedia-golden-temple"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It is also not a charity in the usual sense. Wikipedia's article quotes the point that a langar is not akin to a soup kitchen: it is religiously driven, the hungry are always welcome, and the meal is a demonstration of equality.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it matters beyond the temple",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The langar has become a model of practical kindness. Gurdwaras all over the world run them, and many attract homeless people. In Canada, for example, langars help students who are short of money at the end of a semester. When the COVID-19 pandemic stopped gatherings, gurdwaras looked for new ways to give: at least 80 in the United States helped their local communities, and one in Queens, New York, served more than 145,000 free meals in two months.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It is also a quiet answer to an old question: how do you make a community that treats everyone as equals? The langar does it by practice rather than slogan. People who might never otherwise share a table sit down together, and eating becomes a daily lesson that no one is above anyone else.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The idea of sitting side by side with strangers as equals is a simple one, and it is why the langar is so often held up as an example in discussions of hunger, inequality and community life.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "The langar turns a belief about equality into a daily habit: free, shared food, open to all, served by volunteers.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "A meal can connect to economics, history and even city planning. Here are three links.",
+      "items": [
+        {
+          "area": "movements",
+          "title": "The Salt March",
+          "why": "Gandhi's march also used a simple, shared act, making salt, to challenge unfair rules, in the same region and era of thought about dignity.",
+          "topicId": "salt-march"
+        },
+        {
+          "area": "food",
+          "title": "The history of salt",
+          "why": "Food has long been a tool of power. Who gets fed, and who controls the supply, shapes politics.",
+          "topicId": "salt-history"
+        },
+        {
+          "area": "cities",
+          "title": "Pruitt-Igoe",
+          "why": "Shared space and shared meals shape communities, and failing to plan for them can break them.",
+          "topicId": "pruitt-igoe"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "What does the word langar mean?",
+          "options": [
+            "The communal kitchen, and the free meal served there",
+            "A type of bread",
+            "A Sikh prayer"
+          ],
+          "answerIndex": 0,
+          "explanation": "It is used for both the meal and the kitchen.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "prompt": "Who is the langar open to?",
+          "options": [
+            "Everyone, whatever their faith or background",
+            "Only Sikhs",
+            "Only the poor"
+          ],
+          "answerIndex": 0,
+          "explanation": "Anyone is welcome, whatever their religion, caste, gender or wealth.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "prompt": "True or false: the langar meal is vegetarian.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 0,
+          "explanation": "So that people of any faith or diet can eat together.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        },
+        {
+          "prompt": "What is 'sewa'?",
+          "options": [
+            "Selfless service, such as volunteering in the langar",
+            "A kind of lentil dish",
+            "A temple building"
+          ],
+          "answerIndex": 0,
+          "explanation": "Sewa means selfless service.",
+          "sourceIds": [
+            "wikipedia-langar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "A **langar** is a free communal meal and kitchen found in every Sikh gurdwara.",
+        "**Guru Nanak** made it part of Sikhism around 1500, and **Guru Amar Das** made it a prominent institution: everyone eats together.",
+        "Everyone sits in rows on the floor and eats the same vegetarian food, as a statement of **equality**.",
+        "The **Golden Temple** in Amritsar serves over 100,000 meals a day, run by volunteers through **sewa**.",
+        "It is open to everyone, paid for by donations, and an example of practical community care."
+      ],
+      "keyTerms": [
+        {
+          "term": "Langar",
+          "definition": "The free communal kitchen and meal in a Sikh gurdwara."
+        },
+        {
+          "term": "Sewa",
+          "definition": "Selfless service."
+        },
+        {
+          "term": "Pangat",
+          "definition": "The row in which everyone sits to eat."
+        },
+        {
+          "term": "Gurdwara",
+          "definition": "A Sikh place of worship."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This lesson was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

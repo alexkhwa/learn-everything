@@ -1,8 +1,10 @@
 // Shared helpers for the app pages: loading content, rendering blocks.
 
-import { SETTINGS_ICONS } from "./settings.js";
+import { SETTINGS_ICONS } from "./icons.js";
+import "./prefs.js"; // applies saved settings and wires the Settings button
+import { pageReady } from "./splash.js"; // the loading screen
 
-import { loadDay } from "./sources.js";
+import { loadDay, loadLessonByTopic } from "./sources.js";
 
 /** The ?date=YYYY-MM-DD in the URL, or null for the newest day. */
 export function selectedDate() {
@@ -10,15 +12,25 @@ export function selectedDate() {
   return d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null;
 }
 
+/** The ?topic=<id> in the URL (open that lesson), or null. */
+export function selectedTopic() {
+  const t = new URLSearchParams(location.search).get("topic");
+  return t && /^[a-z0-9][a-z0-9-]*$/.test(t) ? t : null;
+}
+
 /**
  * Load one of the day's files ("world-today" or "daily-learn") from the
  * content source (see sources.js). Returns { doc, base, date, origin };
  * base is the folder that image paths in the file are relative to.
  */
-export async function loadContent(kind, date = selectedDate()) {
-  const result = await loadDay(kind, date);
-  if (result.doc?.kind !== kind) throw new Error(`The ${kind} file for ${result.date} isn't valid`);
-  return result;
+export async function loadContent(kind, date = selectedDate(), topic = selectedTopic()) {
+  try {
+    const result = kind === "daily-learn" && topic ? await loadLessonByTopic(topic) : await loadDay(kind, date);
+    if (result.doc?.kind !== kind) throw new Error(`The ${kind} file for ${result.date} isn't valid`);
+    return result;
+  } finally {
+    pageReady(); // the first screen's content is in (or has failed): the loading screen can go
+  }
 }
 
 export function formatDate(iso, opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" }) {

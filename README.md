@@ -62,7 +62,14 @@ Changes apply immediately and are remembered on the device.
 A lesson takes about 9 minutes: about 6-7 reading and 2-3 on a *Check yourself* question, a short end quiz and the summary. It follows a fixed arc (intro, setting the scene, the story, the twist, the wider picture, connections to other areas); see [`docs/lesson-format.md`](docs/lesson-format.md).
 - **Quiz scores** are kept on the device only: the latest score per lesson in a small file, `quiz-results.json`, next to the saved content copies (at most 500 lessons).
 - **Images** come from Wikimedia Commons with their credit shown under each picture and listed on the sources page. They are stored with the lesson, not loaded live.
-- **Bites** are ~70-word trailers, one per lesson, collected in `bites.json` in the content repository. The home page *Explore more for you* carousel shows ten at a time, chosen from the interests profile with about one pick in five a surprise, leaving out anything you've read or rated. *Refresh* draws a new selection. Until you've read or rated something it says "Nothing here yet". Cards marked *Preview* are placeholders for topics whose lesson hasn't been written yet. `node tools/update-bites.mjs` rebuilds the pool from the published lessons.
+- **Bites** are ~70-word trailers, one per lesson, stored inside the lesson file (`bite`) and collected into the lesson library index, `lessons/index.json`. The home page *Explore more for you* carousel shows ten at a time, chosen from the interests profile with about one pick in five a surprise, leaving out anything you've read or rated. *Refresh* draws a new selection. Until you've read or rated something it says "Nothing here yet". Cards marked *Preview* are topics without a lesson yet; they are built on the device from the catalogue's title and hook. `npm run update-library` rebuilds the index from the lesson folders.
+
+## Lesson library and loading
+- **One lesson per topic, the same for everyone.** Lessons live in the content repository at `lessons/<topic-id>/lesson.json` (images beside it). The manifest's `days` list is only a schedule (date to topic). The app opens a lesson by topic: the saved copy if its `revision` matches the library, otherwise a download, otherwise "coming soon". Corrected lessons get a higher `revision`. Lesson text is kept forever once opened; World Today days older than 14 days are dropped.
+- **Local first.** The app draws from what is saved on the device and checks for new content quietly in the background (at most every 10 minutes). The topic catalogue and library index are saved too, and downloaded again only when the manifest's `topicsVersion` or `libraryVersion` goes up. On the very first launch it waits up to 1.5 s for the network (hidden behind the loading screen), then uses the built-in content.
+- **Loading screen.** Shown once per launch (about 1.5 s), in the app's own colours so there's no white flash; a blue-and-red spinner with a quote or a line about the app (`web/loading-lines.js`). The desktop window itself opens in the remembered theme colour (`remember_window_color` in `src-tauri/src/lib.rs`).
+- **Fast pages.** Page scripts are bundled and minified with esbuild (`tools/build-web.mjs`; `--plain` skips it), the Settings window and the loading-line list load only when needed, and the home page draws a snapshot of the last headlines straight away. Settings > About shows how long the last start took.
+- **Publishing.** The app has no write key. Lessons are published with `npm run publish` (your own GitHub login; sends to the `review` branch, then merge on GitHub; `--main` publishes directly, `--dry-run` only checks). It rebuilds the library, validates every file and stops if anything looks like a password, key or email address. The app only reads `main`.
 
 ## What's new
 Clicking the version number (home page, sidebar or Settings) opens the What's new page: every version, newest first, with what changed. The record lives in `web/changelog.json` (`schemas/changelog.schema.json`). Each change adds an entry for the next build number (`0.1.<build number>`) in the same commit; the cloud build warns if the newest entry doesn't match the version it stamps.
@@ -94,19 +101,19 @@ If `ratings.json` is ever damaged, the app keeps it as `ratings.damaged-<time>.j
 Each day's content is two JSON files, defined by JSON Schemas in `schemas/`:
 
 - `world-today.json`: the eight sections, in order, each with a headline, content blocks and the ids of the articles it draws on
-- `daily-learn.json`: the topic plus its pages (`intro`, one or more `lesson`, `summary`, `sources`)
+- `lessons/<topic-id>/lesson.json` (schema `daily-learn.schema.json`): the topic plus its pages (`intro`, one or more `lesson`, `summary`, `sources`), a `bite` and a `revision`
 
 Both files share a `sources` list. Text cites sources by id, so the app can link every summary to its originals. Text is made of typed blocks (`paragraph`, `callout`, `keyTerm`, `list`, `quote`, `image`, `heading`), and apps skip block types they don't recognise. Text may only use `**bold**` and `*italic*`.
 
-Daily content is published in the content repository [`alexkhwa/learn-everything-content-public`](https://github.com/alexkhwa/learn-everything-content-public): a `manifest.json` (`schemas/manifest.schema.json`) lists every published day and points to its files, and the app reads it first. The app's download code is in `web/sources.js`; saved copies live in the app data folder's `cache` folder (browser storage in the preview). Check a checkout of the content repository with `node tools/validate.mjs ../learn-everything-content-public`.
+Content is published in the content repository [`alexkhwa/learn-everything-content-public`](https://github.com/alexkhwa/learn-everything-content-public): a `manifest.json` (`schemas/manifest.schema.json`) holds the date-to-topic schedule, the catalogue and library versions and file hashes, and the app reads it first. The app's download code is in `web/sources.js`; saved copies live in the app data folder's `cache` folder (browser storage in the preview). Check a checkout of the content repository with `node tools/validate.mjs ../learn-everything-content-public`.
 
 The topic catalogue lists every Daily Learn topic: 1,095 of them, three years' worth, across the 33 areas in `docs/topic-areas.md`. One topic per line, each with an id, title, area, level (known, mid or niche), era, region, five tags, a few keywords, a one-line hook and a `used` flag.
 
 Tags come from a fixed vocabulary of 194 general tags in 10 groups (`tagVocabulary` at the top of the file), such as `urban_planning`, `cold_war`, `paradoxes` or `unsung_heroes`. Every tag is shared by at least five topics, so a rating on one topic tells the interests profile something about others; the validator enforces both rules. Specific names and places (`brazil`, `buses`) go in `keywords`, which are kept for search but not used for profiling. Topics are picked at random with equal chance from those not yet used, so nothing repeats until all have been used; level doesn't affect picking.
 
-The master catalogue is `topics.json` in the content repository, where the daily task marks topics as used. `content/topics.json` here is the copy built into the app for first launch and offline use; refresh it with `npm run sync-topics` (expects the content repository cloned next to this one).
+The master catalogue is `topics.json` in the content repository, where the daily task marks topics as used. `content/topics.json` here is the copy built into the app for first launch and offline use; refresh it with `npm run sync-content` (expects the content repository cloned next to this one).
 
-Example files are in `content/examples/2026-11-30/`; they are also the built-in fallback day. The World Today example is invented, with placeholder sources; the Daily Learn example is a real lesson with real sources.
+`content/` in this repository is a copy of the content repository's current files (made by `npm run sync-content`), built into the app as the first-launch and offline fallback. The World Today example is invented, with placeholder sources; the Daily Learn example is a real lesson with real sources.
 
 ## Status
 Proof of concept. Built so far: the app pages (home, World Today, Daily Learn, Settings), thumbs-up/down ratings with an interests profile, the 1,095-topic catalogue with its tag vocabulary, file formats and a validator, and a Windows desktop build. All content is still the bundled demo day: nothing generates or downloads daily content yet.
@@ -129,7 +136,7 @@ Every day at 00:02 Paris time (all year, so CET in winter and CEST in summer), a
 - [ ] "Use my own Claude": a setup guide so another person can run the same scheduled task in their own Claude account, publishing to their own content repository; the app connects to it by its address. Their Claude writes their content and nothing runs on anyone else's account.
 
 ### Phase 3: Discover carousel
-- [ ] The daily task adds to a growing pool: each day's lesson bite (done in the format and `tools/update-bites.mjs`), and later tagged news articles from the feeds
+- [ ] The daily task adds to a growing pool: each day's lesson bite (done in the format and `npm run update-library`), and later tagged news articles from the feeds
 - [x] A carousel of about 10 picks on the home page, below the World Today and Daily Learn cards, ordered by the reader's interests profile with roughly one surprise in five so the profile keeps learning (empty until the reader has read or rated something)
 - [x] A refresh button for a new selection
 - [x] Thumbs up/down on carousel cards, feeding the same profile
@@ -176,7 +183,11 @@ These rules keep later phases, new APIs and new content types from needing a rew
 | 2026-12-02 | The carousel is empty until the reader has read or rated something | Nothing to personalise from before then |
 | 2026-12-01 | Daily schedule at 00:02 Paris time all year | Follows local clock changes |
 | 2026-12-01 | Content is published in the public repository `learn-everything-content-public` (the first, private `learn-everything-content` couldn't be made public and is no longer used) | The app needs a public address to download from |
-| 2026-12-01 | The content repository holds the master topic catalogue; the app bundles a copy (`npm run sync-topics`) | The daily task updates `used` flags there; the bundled copy covers first launch and offline use |
+| 2026-12-02 | Lessons stored per topic (`lessons/<topic>/lesson.json`) with a revision number; the manifest is only a schedule | Everyone gets identical lesson text; corrections can be pushed |
+| 2026-12-02 | Local-first loading; catalogue and library re-downloaded only when their version rises | Fast starts, works offline, little data |
+| 2026-12-02 | Loading screen about 1.5 s on app launch only, in the app's background colour | No white flash; reinforces the idea |
+| 2026-12-02 | No admin key in the app. Publishing is `npm run publish` (own GitHub login), through a `review` branch at first | A key in a public app would be public; review catches mistakes |
+| 2026-12-01 | The content repository holds the master topic catalogue; the app bundles a copy (`npm run sync-content`) | The daily task updates `used` flags there; the bundled copy covers first launch and offline use |
 
 ## Open questions
 - Final news feed list (starting list in phase 1)
@@ -198,6 +209,7 @@ Requires Node.js 18 or later.
 npm install
 npm run validate   # check every file under content/ against the schemas
 npm run serve      # preview at http://localhost:8000/
+npm run publish    # publish content to the review branch (see "Lesson library and loading")
 ```
 
 The validator also checks what a schema can't express: every cited source exists, sections cite at least two publishers, and Daily Learn pages are in the right order.

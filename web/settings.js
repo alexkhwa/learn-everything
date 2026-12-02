@@ -1,87 +1,12 @@
-// Settings window: theme, text size and reading font.
-// Opened by any element with a data-open-settings attribute.
+// The Settings window (loaded the first time it is opened).
 
 import { currentProfile, topEntries, prettyTag, clearRatings, ratingsLocation } from "./ratings.js";
 import { showAppVersion } from "./common.js";
-
-const KEY = "le:settings";
-export const TEXT_SIZES = [
-  { scale: 0.9, label: "Smaller" },
-  { scale: 1, label: "Default" },
-  { scale: 1.12, label: "Large" },
-  { scale: 1.25, label: "Larger" },
-  { scale: 1.4, label: "Largest" },
-];
-const FONTS = [
-  // Single quotes inside: these go into a style="..." attribute.
-  { id: "serif", name: "Caladea", note: "Classic serif", family: "'Caladea', Georgia, serif" },
-  { id: "sans", name: "Inter", note: "Modern sans", family: "'Inter', system-ui, sans-serif" },
-  { id: "hyperlegible", name: "Atkinson", note: "Extra readable", family: "'Atkinson Hyperlegible', sans-serif" },
-];
-const DEFAULTS = { theme: "system", size: 1, font: "serif", clock: "system" };
-const CLOCKS = ["system", "12", "24"];
-
-/**
- * Intl options for showing a time in the chosen clock format:
- * "system" follows the computer's own setting, "12" or "24" force one.
- */
-export function timeFormatOptions(clock = loadSettings().clock) {
-  if (clock === "12") return { hour: "numeric", minute: "2-digit", hour12: true };
-  if (clock === "24") return { hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
-  // System: follow the computer's own 12/24-hour choice. 24-hour clocks get
-  // two-digit hours (09:05, not 9:05); 12-hour clocks don't (9:05 AM).
-  return systemUses24Hour() ? { hour: "2-digit", minute: "2-digit" } : { hour: "numeric", minute: "2-digit" };
-}
-
-function systemUses24Hour() {
-  const cycle = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hourCycle;
-  return cycle === "h23" || cycle === "h24";
-}
-
-export const formatTime = (date, clock) => date.toLocaleTimeString(undefined, timeFormatOptions(clock));
-
-const ICON = {
-  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M1.5 12h2M20.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>',
-  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
-  monitor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
-  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-};
-export { ICON as SETTINGS_ICONS };
-
-export function loadSettings() {
-  let s = {};
-  try { s = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch {}
-  return {
-    theme: ["light", "dark", "system"].includes(s.theme) ? s.theme : DEFAULTS.theme,
-    size: Number.isInteger(s.size) && TEXT_SIZES[s.size] ? s.size : DEFAULTS.size,
-    font: FONTS.some((f) => f.id === s.font) ? s.font : DEFAULTS.font,
-    clock: CLOCKS.includes(s.clock) ? s.clock : DEFAULTS.clock,
-  };
-}
-
-function saveSettings(s) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
-}
-
-/** Apply settings to the page (and the desktop window's title bar). */
-export function applySettings(s) {
-  const root = document.documentElement;
-  if (s.theme === "system") root.removeAttribute("data-theme");
-  else root.setAttribute("data-theme", s.theme);
-  if (s.font === "serif") root.removeAttribute("data-font");
-  else root.setAttribute("data-font", s.font);
-  root.style.setProperty("--text-scale", String(TEXT_SIZES[s.size].scale));
-
-  // In the desktop app, match the window's title bar to the chosen theme.
-  try {
-    window.__TAURI__?.window?.getCurrentWindow?.().setTheme(s.theme === "system" ? null : s.theme).catch(() => {});
-  } catch {}
-  document.dispatchEvent(new CustomEvent("settingschange", { detail: s }));
-}
+import { loadLibrary } from "./sources.js";
+import { loadSettings, saveSettings, applySettings, TEXT_SIZES, FONTS, DEFAULTS, timeFormatOptions, formatTime } from "./prefs.js";
+import { SETTINGS_ICONS as ICON } from "./icons.js";
 
 let dialog;
-
 function radio(name, value, checked, inner, extraClass = "") {
   return `<label class="${extraClass}"><input type="radio" name="${name}" value="${value}"${checked ? " checked" : ""}>${inner}</label>`;
 }
@@ -154,6 +79,7 @@ function buildDialog() {
           <h3 class="interests-title" id="about-title">About</h3>
           <p class="about-name">Learn Everything</p>
           <p class="about-version" data-app-version="long">Version …</p>
+          <p class="about-version" id="about-startup"></p>
         </section>
       </div>
       <div class="settings-foot">
@@ -163,6 +89,10 @@ function buildDialog() {
     </form>`;
   document.body.append(dialog);
   showAppVersion(dialog);
+  try {
+    const st = JSON.parse(sessionStorage.getItem("le:startup") || "null");
+    if (st) dialog.querySelector("#about-startup").textContent = `This launch: first screen ready after ${st.contentMs} ms (loading screen held for at least 1.5 s).`;
+  } catch {}
 
   const form = dialog.querySelector("form");
   const read = () => ({
@@ -222,6 +152,7 @@ async function renderInterests() {
     return;
   }
   const tags = topEntries(profile.tags);
+  if (!areas) areas = (await loadLibrary().catch(() => ({ areas: {} }))).areas || {};
   const topAreas = topEntries(profile.areas, 3).liked.map(([a, e]) => [areas[a]?.name || a, e]);
   const where = await ratingsLocation();
   body.innerHTML = `
@@ -252,14 +183,3 @@ export function openSettings() {
   dialog.showModal();
   renderInterests();
 }
-
-// Any element with data-open-settings opens the window.
-document.addEventListener("click", (e) => {
-  if (e.target.closest("[data-open-settings]")) {
-    e.preventDefault();
-    openSettings();
-  }
-});
-
-// Re-apply on start so the desktop title bar matches the saved theme.
-applySettings(loadSettings());

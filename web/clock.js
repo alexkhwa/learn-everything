@@ -6,7 +6,7 @@
 // "Resync with computer clock" in Settings. The format comes
 // from Settings (system, 12-hour or 24-hour).
 
-import { loadSettings, timeFormatOptions } from "./settings.js";
+import { loadSettings, timeFormatOptions } from "./prefs.js";
 import { localISODate } from "./common.js";
 
 const DATE_FORMAT = { weekday: "long", day: "numeric", month: "long", year: "numeric" };

@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-03",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-02T19:23:14Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "oil-crisis-1973",
+    "title": "The 1973 oil crisis",
+    "subtitle": "How a pause in the oil taps shook the world economy",
+    "area": "economics",
+    "tags": [
+      "energy",
+      "international_relations",
+      "financial_crises",
+      "trade",
+      "transport"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "In October 1973 a war in the Middle East turned into an economic shock felt in every petrol station on Earth. Arab oil producers cut supplies and banned sales to the United States, and the price of oil roughly quadrupled within months. Drivers queued for hours, speed limits were cut, and some European governments banned Sunday driving. The crisis ended the era of cheap energy, and many of the rules we still live by began there. How did a few barrels change the world?"
+  },
+  "related": [
+    "stagflation-1970s",
+    "suez-crisis",
+    "weimar-hyperinflation",
+    "financial-crisis-2008"
+  ],
+  "reviewNotes": [
+    "Facts and figures were checked against the cited sources, which were opened while writing. Most are Wikipedia articles, because other reference sites could not be read automatically; a person should still check the key claims against stronger sources before this counts as reviewed.",
+    "Prices: the Gulf producers raised the posted price from about $3 to $5.12 on 16 October 1973, and by early 1974 oil cost nearly $12 a barrel, roughly four times the earlier price. The embargo was lifted in March 1974 (18 March in one account).",
+    "The image is a public-domain photograph by David Falconer from the US National Archives' DOCUMERICA project (file \"No gas 1974\" on the Commons). It was chosen because it shows the shortage and the news of rationing in one frame."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-1973-oil-crisis",
+      "title": "1973 oil crisis",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1973_oil_crisis"
+    },
+    {
+      "id": "history-office-oil-embargo",
+      "title": "Oil Embargo, 1973–1974",
+      "publisher": "Office of the Historian, U.S. Department of State",
+      "url": "https://history.state.gov/milestones/1969-1976/oil-embargo"
+    },
+    {
+      "id": "wikipedia-opec",
+      "title": "OPEC",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/OPEC"
+    },
+    {
+      "id": "wikipedia-iea",
+      "title": "International Energy Agency",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/International_Energy_Agency"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "When the pumps ran dry",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In the winter of 1973 and 1974, drivers in the United States lined up for hours at petrol stations, some pumps closed with hand-written signs, and in several European countries the motorways stood empty on Sundays. The cause was a decision made thousands of miles away, over oil.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The **1973 oil crisis** was an economic shock created by politics. Within a few months the price of a barrel of oil roughly quadrupled, and the world discovered how much of its life ran on oil that it did not control.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis",
+            "history-office-oil-embargo"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know how a war in the Middle East turned into queues at the pump, why the embargo was less powerful than it looked, and how it changed energy policy, economies and cars for a generation."
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "A world running on cheap oil",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After the Second World War, rich countries built their lives around cheap oil: cars, motorways, plastics, heating, power stations. By 1973 the United States imported a growing share of its oil, and Europe and Japan relied on imports almost entirely.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Much of that oil came from members of **OPEC**, the Organization of the Petroleum Exporting Countries, formed in 1960 in Baghdad by Iran, Iraq, Kuwait, Saudi Arabia and Venezuela. Until then a handful of mostly Anglo-American oil companies, the \"Seven Sisters\", had dominated the business. OPEC's founders wanted more say over their own resources.",
+          "sourceIds": [
+            "wikipedia-opec",
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "By 1973 OPEC was demanding that foreign oil companies raise prices and give its members a bigger share of the revenue. In April the Nixon administration announced a new energy strategy to boost American production and reduce its exposure to imports, and to ease fuel shortages that were already being felt across the country.",
+          "sourceIds": [
+            "history-office-oil-embargo"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "A man reads a newspaper headline about gas rationing beside a sign saying Sorry, no gasoline",
+          "caption": "A man reads about petrol rationing next to a \"Sorry, no gasoline\" sign, United States, 1974.",
+          "width": 520,
+          "height": 768,
+          "credit": {
+            "title": "No gas 1974.jpg",
+            "author": "David Falconer, Photographer",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ANo_gas_1974.jpg",
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "type": "keyTerm",
+          "term": "OPEC",
+          "definition": "An organisation of oil-exporting countries, set up in 1960, whose members coordinate how much oil they produce and sell.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "War, and an embargo",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On 6 October 1973, Egypt and Syria attacked Israel on Yom Kippur, the holiest day in the Jewish calendar. As the war went on, the United States sent arms to Israel. On 16 October, Gulf members of OPEC raised the price of a barrel from $3.01 to $5.12.",
+          "sourceIds": [
+            "history-office-oil-embargo",
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The next day, Arab producers announced a 5% production cut and threatened an embargo against Israel's wartime allies. The United States sent a very large arms shipment, which angered King Faisal of Saudi Arabia. The Arab producers banned oil sales to the United States, the Netherlands, Portugal, South Africa and Rhodesia.",
+          "sourceIds": [
+            "history-office-oil-embargo",
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "About 4×",
+          "label": "how much the price of a barrel of oil rose between October 1973 and early 1974, from about $3 to nearly $12.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "King Faisal of Saudi Arabia was angry that Israel had asked for $850 million of American weapons and received an unrequested $2.2 billion, which he took as a sign of where American policy stood. OPEC forced the oil companies to raise their payments drastically, and importing countries scrambled for oil, each trying to make deals of its own.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis",
+            "history-office-oil-embargo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "Queues, speed limits and daylight",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Governments reacted fast. The United States set a national maximum speed limit of 55 miles an hour in 1974, tried year-round daylight saving time from January 1974, and asked people to turn down their thermostats. In many places drivers could buy petrol only on odd or even days, depending on the last digit of their number plate.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis",
+            "history-office-oil-embargo"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In Europe, several countries banned driving on Sundays, and the empty motorways became a famous image. Governments cut speed limits, and Sweden rationed petrol and heating oil.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "6 Oct 1973",
+              "text": "War breaks out between Israel, Egypt and Syria"
+            },
+            {
+              "when": "16 Oct",
+              "text": "Gulf producers raise the oil price from $3.01 to $5.12"
+            },
+            {
+              "when": "17 Oct",
+              "text": "Arab producers cut output and threaten an embargo"
+            },
+            {
+              "when": "Jan 1974",
+              "text": "Prices are about four times higher than in early 1973"
+            },
+            {
+              "when": "Mar 1974",
+              "text": "The embargo is lifted"
+            }
+          ],
+          "sourceIds": [
+            "history-office-oil-embargo",
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The embargo ended in March 1974, after negotiations at the Washington Oil Summit, but prices stayed high and the effects lingered through the 1970s. The dollar price of energy rose again in 1975.",
+          "sourceIds": [
+            "history-office-oil-embargo",
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Saudi Arabia, which then held about a quarter of the world's oil, had been the most important voice in the decision. It was a reminder that a few producers could move prices for everyone.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "Why did the 1973 embargo push prices up everywhere, even in countries not targeted?",
+        "options": [
+          "Oil is traded on a world market, so less supply anywhere raised prices everywhere",
+          "Every country was under the embargo",
+          "The oil companies refused to sell",
+          "Oil could only be shipped by sea"
+        ],
+        "answerIndex": 0,
+        "explanation": "Oil is a global commodity. Cutting supply to some buyers sent them looking elsewhere, which pushed prices up for everyone.",
+        "sourceIds": [
+          "wikipedia-1973-oil-crisis"
+        ]
+      }
+    },
+    {
+      "id": "around",
+      "type": "lesson",
+      "title": "Christmas lights and a 55-day stockpile",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In the United States the average price of a gallon of petrol rose by about 43%, from 38.5 cents in May 1973 to 55.1 cents in June 1974. State governments asked citizens not to put up Christmas lights, and Oregon banned Christmas and commercial lighting altogether. Politicians called for a national petrol rationing programme.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Japan was hit especially hard. It imported about 90% of its oil from the Middle East, and had a stockpile good for 55 days with another 20 days' supply at sea. Facing what was seen as its most serious crisis since 1945, the government ordered a 10% cut in industrial use of oil and electricity.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Britain was entirely dependent on imported oil in 1973. The North Sea fields, discovered in 1969, did not start producing until 1975, and the quadrupling of oil prices badly damaged the British economy. Sweden rationed petrol and heating oil, and several European countries banned flying, driving and boating on Sundays.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "What people get wrong",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "The Arab embargo alone caused the oil price rise and the economic damage of the 1970s.",
+          "fact": "Several years of negotiations between oil producers and oil companies had already unsettled the old pricing system, and the United States had been struggling with fuel shortages and rising dependence on imports. The embargo landed on a system already under strain.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The embargo also hit more than its targets. Oil is traded worldwide, so cutting supply to some buyers pushed prices up for everyone, and importing countries scrambled for what was left.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "There were winners as well as losers. The oil-exporting states gained wealth and bargaining power, and the crisis marked a shift in the global balance of economic power towards them.",
+          "sourceIds": [
+            "history-office-oil-embargo",
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The result was **stagflation**: prices rising while economies stalled and unemployment grew, something economists had thought could not happen together.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it still matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The crisis changed how governments think about energy. The **International Energy Agency** was founded in November 1974 to help ensure reliable energy supplies, the United States began building a Strategic Petroleum Reserve in 1975, and Washington created a Department of Energy in 1977.",
+          "sourceIds": [
+            "wikipedia-iea",
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It changed what people bought. Imports of smaller, more efficient cars rose in North America, which pushed Detroit's carmakers to build smaller, more fuel-efficient models. Britain, which depended entirely on imported oil in 1973, turned to the North Sea fields, which began producing in 1975.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It also changed politics. The crisis created a rift within NATO, as some European countries and Japan distanced themselves from US policy in the Middle East to avoid being targeted. It also marked a shift in the balance of economic power towards oil-producing states. Today's arguments about energy security and fuel prices echo what people first felt in the queues of 1973.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis",
+            "wikipedia-iea"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "The crisis showed that a single commodity can ripple through prices, politics and everyday life, and it started the long push for energy security and efficiency.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "Energy touches everything. Here are three connections from other areas.",
+      "items": [
+        {
+          "area": "history",
+          "title": "The Suez Crisis",
+          "why": "In 1956 a dispute over a canal gave an earlier lesson in how control of key routes for oil can reshape politics.",
+          "topicId": "suez-crisis"
+        },
+        {
+          "area": "business",
+          "title": "Toyota's production system",
+          "why": "Japan imported about 90% of its oil from the Middle East, and its efficient, small-car industry found a ready market when petrol prices soared.",
+          "topicId": "toyota-production-system"
+        },
+        {
+          "area": "cities",
+          "title": "Curitiba's bus system",
+          "why": "Cities that planned around public transport were less exposed to fuel shocks.",
+          "topicId": "curitiba-brt"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "What event began the 1973 crisis?",
+          "options": [
+            "A war between Israel and Egypt and Syria",
+            "A drop in global demand",
+            "A major tanker accident"
+          ],
+          "answerIndex": 0,
+          "explanation": "The Yom Kippur War began on 6 October 1973.",
+          "sourceIds": [
+            "history-office-oil-embargo"
+          ]
+        },
+        {
+          "prompt": "Roughly how much did the oil price rise?",
+          "options": [
+            "About four times",
+            "By about 10%",
+            "It fell by half"
+          ],
+          "answerIndex": 0,
+          "explanation": "From roughly $3 to roughly $12 a barrel.",
+          "sourceIds": [
+            "wikipedia-1973-oil-crisis"
+          ]
+        },
+        {
+          "prompt": "True or false: the embargo ended in 1974 and prices returned to their old level.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "The embargo ended in March 1974, but prices stayed high.",
+          "sourceIds": [
+            "history-office-oil-embargo"
+          ]
+        },
+        {
+          "prompt": "Which body was founded in November 1974 to help ensure reliable energy supplies?",
+          "options": [
+            "The International Energy Agency",
+            "OPEC",
+            "The World Bank"
+          ],
+          "answerIndex": 0,
+          "explanation": "The IEA was founded on 18 November 1974, after the oil crisis.",
+          "sourceIds": [
+            "wikipedia-iea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "By 1973 rich economies ran on cheap imported oil, much of it from **OPEC** members.",
+        "The **Yom Kippur War** in October 1973 led Arab producers to cut production and ban sales to the United States and others.",
+        "Prices rose about **fourfold**, with queues, speed limits and rationing in many countries.",
+        "The shock landed on an economy already strained, and produced **stagflation**: rising prices with falling growth.",
+        "It led to the **IEA**, the US strategic reserve and a long push for efficiency and new energy sources."
+      ],
+      "keyTerms": [
+        {
+          "term": "Embargo",
+          "definition": "An official ban on trade with a country."
+        },
+        {
+          "term": "OPEC",
+          "definition": "The Organization of the Petroleum Exporting Countries, set up in 1960."
+        },
+        {
+          "term": "Stagflation",
+          "definition": "Rising prices combined with slow growth and high unemployment."
+        },
+        {
+          "term": "Strategic reserve",
+          "definition": "A store of oil kept by a government for emergencies."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This lesson was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

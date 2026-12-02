@@ -1,6 +1,6 @@
 import { loadContent, esc, inline, renderBlocks, renderSourceItem, creditLine, sampleBanner, showError, carryDate } from "./common.js";
-import { getRating, rateTopic, loadCatalogue } from "./ratings.js";
-import { loadBites } from "./sources.js";
+import { getRating, rateTopic } from "./ratings.js";
+import { loadLibrary } from "./sources.js";
 import { saveQuizResult } from "./results.js";
 
 carryDate();
@@ -26,7 +26,7 @@ const state = {
 };
 const qView = {};  // quiz pageId -> the question on screen (not saved)
 let areaNames = {};          // area id -> display name, from the topic catalogue
-let lessonDates = new Map(); // topic id -> date of its lesson, from the bite pool
+let published = new Set();   // topic ids that have a published lesson, from the library
 let finished = false; // showing the completion screen
 let observer;
 
@@ -228,14 +228,14 @@ stage.addEventListener("click", onStageClick);
 // ---------- Connections ----------
 
 function renderConnection(c) {
-  const date = c.topicId ? lessonDates.get(c.topicId) : null;
+  const open = !!c.topicId && published.has(c.topicId);
   const inner = `
     <span class="conn-area">${esc(areaNames[c.area] ?? c.area.replace(/-/g, " "))}</span>
     <h3 class="conn-title">${esc(c.title)}</h3>
     <p class="conn-why">${inline(c.why)}</p>
-    ${date ? `<span class="conn-go">Read the lesson →</span>` : c.topicId ? `<span class="conn-soon">Lesson coming soon</span>` : ""}`;
-  return date
-    ? `<li><a class="conn conn-link" href="daily-learn.html?date=${esc(date)}">${inner}</a></li>`
+    ${open ? `<span class="conn-go">Read the lesson →</span>` : c.topicId ? `<span class="conn-soon">Lesson coming soon</span>` : ""}`;
+  return open
+    ? `<li><a class="conn conn-link" href="daily-learn.html?topic=${esc(c.topicId)}">${inner}</a></li>`
     : `<li class="conn">${inner}</li>`;
 }
 
@@ -452,9 +452,9 @@ window.addEventListener("scroll", () => {
 
 try {
   ({ doc, base } = await loadContent("daily-learn"));
-  const [catalogue, bites] = await Promise.all([loadCatalogue(), loadBites()]);
-  areaNames = Object.fromEntries(Object.entries(catalogue.areas).map(([id, a]) => [id, a.name]));
-  lessonDates = new Map(bites.filter((b) => b.lessonDate && b.topicId !== doc.topic.id).map((b) => [b.topicId, b.lessonDate]));
+  const library = await loadLibrary();
+  areaNames = Object.fromEntries(Object.entries(library.areas).map(([id, a]) => [id, a.name]));
+  published = new Set(library.entries.filter((e) => e.topicId !== doc.topic.id).map((e) => e.topicId));
   storeKey = `le:learn:${doc.date}:${doc.topic.id}`;
   restore();
   buildProgress();

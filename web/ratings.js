@@ -126,9 +126,16 @@ async function save(doc, cat) {
   return doc;
 }
 
-/** The current profile, recalculated against the latest topic catalogue. */
+/**
+ * The current interests profile. It is saved with the ratings, so this is
+ * quick and doesn't touch the topic catalogue; it is only rebuilt (from the
+ * catalogue) if the saved one is missing.
+ */
 export async function currentProfile() {
-  const [doc, cat] = await Promise.all([loadRatings(), loadCatalogue()]);
+  const doc = await loadRatings();
+  if (doc.profile) return { profile: doc.profile, areas: null };
+  if (!doc.ratings.length) return { profile: buildProfile([], new Map()), areas: null };
+  const cat = await loadCatalogue();
   return { profile: buildProfile(doc.ratings, cat.topics), areas: cat.areas };
 }
 

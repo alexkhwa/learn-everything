@@ -9,8 +9,8 @@
 // is nothing to go on, so the carousel says so instead of guessing.
 
 import { esc, inline } from "./common.js";
-import { loadBites } from "./sources.js";
-import { loadRatings, currentProfile, rateTopic } from "./ratings.js";
+import { loadLibrary } from "./sources.js";
+import { loadRatings, currentProfile, rateTopic, loadCatalogue } from "./ratings.js";
 
 const COUNT = 10;
 const SURPRISE_SHARE = 0.2;
@@ -73,8 +73,8 @@ export function pickBites({ bites, profile, excluded = new Set(), count = COUNT,
 
 function renderCard(b, areaNames) {
   const area = areaNames[b.area] ?? b.area;
-  const link = b.lessonDate
-    ? `<a class="bite-go" href="daily-learn.html?date=${esc(b.lessonDate)}">Read the lesson <span aria-hidden="true">→</span></a>`
+  const link = !b.preview
+    ? `<a class="bite-go" href="daily-learn.html?topic=${encodeURIComponent(b.topicId)}">Read the lesson <span aria-hidden="true">→</span></a>`
     : `<span class="bite-soon">Preview · lesson coming soon</span>`;
   return `
     <article class="bite" data-topic="${esc(b.topicId)}">
@@ -109,13 +109,16 @@ function renderEmpty(kind) {
 }
 
 /** Fill the carousel section. `root` holds #discover-body and #discover-refresh. */
-export async function mountDiscover(root, { areaNames = {} } = {}) {
+export async function mountDiscover(root) {
   const body = root.querySelector("#discover-body");
   const refresh = root.querySelector("#discover-refresh");
   const prev = root.querySelector("#discover-prev");
   const next = root.querySelector("#discover-next");
 
-  const [bites, ratings, { profile }] = await Promise.all([loadBites(), loadRatings(), currentProfile()]);
+  const [lib, ratings, { profile }] = await Promise.all([loadLibrary(), loadRatings(), currentProfile()]);
+  let bites = lib.entries;
+  const areaNames = Object.fromEntries(Object.entries(lib.areas).map(([id, a]) => [id, a.name]));
+  let touched = false; // has the reader rated a card yet in this view?
   const read = readTopicIds();
   const hasSignal = ratings.ratings.length > 0 || read.size > 0;
 
@@ -166,6 +169,7 @@ export async function mountDiscover(root, { areaNames = {} } = {}) {
   body.addEventListener("click", async (e) => {
     const btn = e.target.closest(".bite .thumb");
     if (!btn) return;
+    touched = true;
     const card = btn.closest(".bite");
     const pressed = btn.getAttribute("aria-pressed") === "true";
     const rating = pressed ? null : btn.dataset.rating;
@@ -174,4 +178,16 @@ export async function mountDiscover(root, { areaNames = {} } = {}) {
   });
 
   draw();
+
+  // Topics without a lesson yet appear as previews built from the catalogue
+  // (title + hook). The catalogue is big, so it is read after the first draw.
+  loadCatalogue().then((cat) => {
+    const have = new Set(bites.map((b) => b.topicId));
+    const previews = [...cat.topics.values()]
+      .filter((t) => !have.has(t.id) && t.hook)
+      .map((t) => ({ topicId: t.id, title: t.title, area: t.area, tags: t.tags || [], text: t.hook, preview: true }));
+    for (const [id, a] of Object.entries(cat.areas)) areaNames[id] ??= a.name;
+    bites = [...bites, ...previews];
+    if (!touched && hasSignal) draw();
+  }).catch(() => {});
 }

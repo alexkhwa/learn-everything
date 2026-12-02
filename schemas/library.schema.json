@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learn-everything.local/schemas/library.schema.json",
+  "title": "Learn Everything: lesson library",
+  "description": "The index of published lessons (lessons/index.json), built by tools/update-library.mjs from the lessons themselves. Each entry carries what the home page carousel needs: the lesson's bite, tags and where to find the lesson. Previews for topics without a lesson are built on the device from the topic catalogue, so they aren't listed here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "areas",
+    "lessons"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "library"
+    },
+    "areas": {
+      "description": "Area ids and names, copied from the topic catalogue.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topicId",
+          "title",
+          "area",
+          "tags",
+          "text",
+          "lessonPath",
+          "revision",
+          "lessonDate"
+        ],
+        "properties": {
+          "topicId": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "area": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "tags": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+            }
+          },
+          "text": {
+            "description": "The lesson's bite.",
+            "type": "string",
+            "minLength": 120,
+            "maxLength": 600
+          },
+          "lessonPath": {
+            "type": "string",
+            "pattern": "^lessons/[a-z0-9-]+/lesson\\.json$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "lessonDate": {
+            "description": "The day the lesson was scheduled for.",
+            "$ref": "common.schema.json#/$defs/date"
+          }
+        }
+      }
+    }
+  }
+}

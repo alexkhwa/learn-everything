@@ -8,6 +8,13 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="splash" id="splash" role="status" aria-label="Loading Learn Everything">
+    <div class="splash-inner">
+      <div class="splash-spinner" aria-hidden="true"></div>
+      <p class="splash-line"></p>
+      <p class="splash-src"></p>
+    </div>
+  </div>
   <main class="app-main home">
     <div class="wrap">
       <header class="home-hero">
@@ -64,61 +71,6 @@
     </div>
   </main>
 
-  <script type="module">
-    import { loadContent, formatShortDate, localISODate, selectedDate, mountNav, showAppVersion, ICONS } from "./common.js";
-    import { contentStatus } from "./sources.js";
-    import { startClock } from "./clock.js";
-    import { mountDiscover } from "./discover.js";
-    import { loadCatalogue } from "./ratings.js";
-
-    mountNav("home");
-    showAppVersion();
-    document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon]));
-    const date = selectedDate();
-
-    // Live date and clock from this computer's clock (see clock.js).
-    startClock({ dateEl: document.getElementById("today-date"), clockEl: document.getElementById("clock") });
-
-    // When a card shows an earlier day's content, say which day.
-    const markDay = (id, iso) => {
-      if (iso && iso !== localISODate()) document.getElementById(id).textContent = ` · ${formatShortDate(iso)}`;
-    };
-
-    loadContent("world-today", date).then(({ doc }) => {
-      markDay("wt-day", doc.date);
-      document.getElementById("wt-headline").textContent = doc.sections[0].headline;
-      document.getElementById("wt-desc").textContent =
-        `${doc.sections.length} sections · about ${doc.readingTimeMinutes ?? 5} minutes${doc.sample ? " · example content" : ""}`;
-    }).catch(() => {});
-
-    loadContent("daily-learn", date).then(({ doc }) => {
-      markDay("dl-day", doc.date);
-      document.getElementById("dl-title").textContent = doc.topic.title;
-      document.getElementById("dl-desc").textContent =
-        `${doc.topic.subtitle ? doc.topic.subtitle + " · " : ""}${doc.pages.length} pages · ${doc.topic.estimatedMinutes} min`;
-      const go = document.getElementById("dl-go");
-      const badge = document.getElementById("dl-badge");
-      try {
-        const saved = JSON.parse(localStorage.getItem(`le:learn:${doc.date}:${doc.topic.id}`) || "null");
-        if (saved?.completed) {
-          go.innerHTML = `Review the lesson <span aria-hidden="true">→</span>`;
-          badge.textContent = "Completed ✓";
-        } else if (saved?.furthest > 0) {
-          go.innerHTML = `Continue lesson <span aria-hidden="true">→</span>`;
-          badge.textContent = "In progress";
-        }
-      } catch {}
-    }).catch(() => {});
-
-    loadCatalogue().then((cat) =>
-      mountDiscover(document.getElementById("discover"), { areaNames: Object.fromEntries(Object.entries(cat.areas).map(([id, a]) => [id, a.name])) }),
-    ).catch((err) => console.error(err));
-
-    contentStatus().then((s) => {
-      const el = document.getElementById("content-status");
-      el.textContent = s.text;
-      el.dataset.origin = s.origin;
-    }).catch(() => {});
-  </script>
+  <script type="module" src="home.js"></script>
 </body>
 </html>

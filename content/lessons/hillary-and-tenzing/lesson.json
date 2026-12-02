@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-04",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-02T19:23:14Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "hillary-and-tenzing",
+    "title": "Hillary and Tenzing on Everest",
+    "subtitle": "The first confirmed climb of the world's highest mountain, and the team behind it",
+    "area": "exploration",
+    "tags": [
+      "mountains",
+      "exploration",
+      "firsts",
+      "adventure",
+      "records"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "At half past eleven on the morning of 29 May 1953, a New Zealand beekeeper and a Sherpa mountaineer stood on the top of the world. Edmund Hillary and Tenzing Norgay had made the first confirmed climb of Everest, after eight earlier expeditions had failed. They stayed only long enough for photographs, and to bury some sweets and a small cross in the snow. But the climb was a team effort of over 400 people. Who was on that team, and who stepped up first?"
+  },
+  "related": [
+    "mallory-and-irvine",
+    "everest-height",
+    "shackleton-endurance",
+    "race-to-the-south-pole"
+  ],
+  "reviewNotes": [
+    "Facts and figures were checked against the cited sources, which were opened while writing. Most are Wikipedia articles, because other reference sites could not be read automatically; a person should still check the key claims against stronger sources before this counts as reviewed.",
+    "The expedition totalled over 400 people, including 362 porters, 20 Sherpa guides and 10,000 pounds (about 4,500 kg) of baggage. The height is given as 'about 8,850 m' because published figures differ by survey (8,848 m is the long-standing figure).",
+    "Who stepped onto the summit first: both men said it was a shared achievement, and Tenzing later wrote that Hillary stepped on top first. The text says so rather than picking a story. The two images are CC BY-SA 3.0 and CC BY 4.0 files from the Commons; their credits are listed on the sources page."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-1953-expedition",
+      "title": "1953 British Mount Everest expedition",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1953_British_Mount_Everest_expedition"
+    },
+    {
+      "id": "wikipedia-edmund-hillary",
+      "title": "Edmund Hillary",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Edmund_Hillary"
+    },
+    {
+      "id": "wikipedia-tenzing-norgay",
+      "title": "Tenzing Norgay",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tenzing_Norgay"
+    },
+    {
+      "id": "wikipedia-mount-everest",
+      "title": "Mount Everest",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mount_Everest"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "A short stay at the top of the world",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On 29 May 1953, at about half past eleven in the morning, two men stood on the highest point on Earth. One was Edmund Hillary, a beekeeper from New Zealand. The other was Tenzing Norgay, a Sherpa mountaineer who had been trying to reach this spot for years.",
+          "sourceIds": [
+            "wikipedia-mount-everest",
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "They stayed only long enough to take photographs and to bury some sweets and a small cross in the snow. Then they turned and began the long climb down.",
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-edmund-hillary"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know why Everest resisted so many attempts, how the 1953 expedition was organised, who the team really was, and why the story of the summit is still told in two ways."
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "A mountain that kept winning",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Everest stands on the border of Nepal and Tibet, and at about 8,850 metres above sea level it is the highest mountain on Earth. At the top the air holds roughly a third of the oxygen found at sea level. Cold, wind and thin air make it dangerous even for the fittest climbers.",
+          "sourceIds": [
+            "wikipedia-mount-everest",
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/everest.jpg",
+          "alt": "Mount Everest rising above the surrounding Himalayan peaks",
+          "caption": "Mount Everest, the highest mountain on Earth.",
+          "width": 900,
+          "height": 600,
+          "credit": {
+            "title": "Everest, Himalayas.jpg",
+            "author": "Vyacheslav Argenberg",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AEverest%2C_Himalayas.jpg",
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "British expeditions had tried from the 1920s. In 1924 George Mallory disappeared high on the mountain, and his body was not found for 75 years. Most early attempts went up from the north, in Tibet, but that route was closed to foreigners after the Chinese Communist Revolution, so climbers turned to the Nepalese side. The 1953 expedition was the ninth to attempt the first ascent.",
+          "sourceIds": [
+            "wikipedia-mount-everest",
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The expedition's leader was Colonel **John Hunt**, a British Army officer. Eric Shipton, who had led the earlier reconnaissance from Nepal, had been widely expected to lead, but the committee decided that Hunt's experience of military leadership, together with his credentials as a climber, gave the best chance of success. The pressure was real: the French had permission for 1954 and the Swiss for 1955, so the British would not get another chance until 1956 or later.",
+          "sourceIds": [
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "type": "keyTerm",
+          "term": "Sherpa",
+          "definition": "A people of the high Himalaya in Nepal, many of whom work as guides and climbing support. Many of the mountain's most skilled climbers are Sherpa.",
+          "sourceIds": [
+            "wikipedia-mount-everest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "An expedition, not a dash",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 1953 British expedition was planned like a military operation. It totalled over 400 people, including 362 porters, 20 Sherpa guides and 10,000 pounds (about 4,500 kg) of baggage. Food, tents, ropes and bottled oxygen had to be carried up the mountain.",
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-mount-everest"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The plan was to build a chain of camps up the mountain, each stocked from below, so that pairs of climbers could make assaults on the summit. The first pair, Tom Bourdillon and Charles Evans, climbed the South Summit on 26 May, within about 100 metres of the top, but had to turn back after problems with their oxygen sets and running out of time.",
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-edmund-hillary"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "400+",
+          "label": "people in the expedition, including 362 porters and 20 Sherpa guides, that put two men on the summit.",
+          "sourceIds": [
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The second pair were Hillary and Tenzing. Tenzing, the Sherpa leader, was attempting Everest for the sixth time, and had reached a record height with the Swiss expedition of 1952, which got to about 8,595 metres.",
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-tenzing-norgay"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camps",
+      "type": "lesson",
+      "title": "A road in the sky",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Training took place in the cold of the Welsh winter, in Snowdonia, with the Pen-y-Gwryd hotel as a base and the oxygen equipment tested at a climbing club hut. The party sailed for India in February, and the first team and 150 porters left Kathmandu for Everest on 10 March, with a second team and 200 porters a day later.",
+          "sourceIds": [
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The team reached Base Camp, at about 5,455 metres, on 12 April. Over the next weeks they opened a route through the Khumbu Icefall, a shifting maze of ice, and built a chain of camps, each stocked from below by teams of Sherpas who carried tonnes of supplies. By 21 May two climbers had reached the South Col, just under 8,000 metres, where the final camp could be set.",
+          "sourceIds": [
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hunt planned three assaults of two climbers each, with the strongest pair, Hillary and Tenzing, held for the second. The first pair used experimental closed-circuit oxygen sets that only Bourdillon could cope with; the second used open-circuit sets.",
+          "sourceIds": [
+            "wikipedia-1953-expedition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "The last 300 metres",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Snow and wind held Hillary and Tenzing at the South Col for two days. On 28 May, with the support of three other climbers, they pitched a tent at about 8,500 metres. The next morning Hillary found his boots frozen solid and spent two hours warming them over a stove.",
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-edmund-hillary"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Near the top they met a steep rock step, now called the **Hillary Step**. Hillary later wrote that he noticed a crack between the rock and the snow, crawled inside, and wriggled and jammed his way to the top; Tenzing slowly joined him. They chopped on over bump after bump of snow, and at 11:30 they were on the summit.",
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-edmund-hillary"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "Tenzing Norgay and Edmund Hillary after the climb, 29 May 1953",
+          "caption": "Tenzing Norgay (left) and Edmund Hillary after the first ascent, 29 May 1953.",
+          "width": 828,
+          "height": 494,
+          "credit": {
+            "title": "Edmund Hillary and Tenzing Norgay.jpg",
+            "author": "Jamling Tenzing Norgay",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AEdmund_Hillary_and_Tenzing_Norgay.jpg",
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "26 May 1953",
+              "text": "Bourdillon and Evans climb the South Summit"
+            },
+            {
+              "when": "28 May",
+              "text": "Hillary and Tenzing set up their top camp"
+            },
+            {
+              "when": "29 May, 11:30",
+              "text": "Hillary and Tenzing reach the summit"
+            },
+            {
+              "when": "2 June",
+              "text": "News reaches London on the day of the Queen's coronation"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-edmund-hillary"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "They climbed with bottled oxygen. After ten minutes taking photographs with his set off, Hillary said he was becoming clumsy-fingered and slow-moving. The news was sent by runner and radio and reached London, by coincidence, on the morning of Queen Elizabeth II's coronation.",
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-mount-everest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "Why is the 1953 climb described as a team achievement?",
+        "options": [
+          "The expedition had over 400 people supporting the final two climbers",
+          "The two men climbed alone",
+          "Only one man reached the top",
+          "They were the only ones allowed on the mountain"
+        ],
+        "answerIndex": 0,
+        "explanation": "A large team carried supplies and built camps. The final climbers stood on the summit thanks to everyone below.",
+        "sourceIds": [
+          "wikipedia-1953-expedition"
+        ]
+      }
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "Who was first, and what people get wrong",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "Hillary conquered Everest by himself.",
+          "fact": "The expedition was a team effort of over 400 people. Tenzing was a more experienced Everest climber than Hillary, and both men said the achievement belonged to the whole expedition.",
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-edmund-hillary"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For years people asked which of the two stepped onto the top first. In Kathmandu a banner showed Tenzing pulling a half-conscious Hillary to the summit. In the end Tenzing settled it, writing in his autobiography that 'Hillary stepped on top first. And I stepped up after him.'",
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-edmund-hillary"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "There were tensions behind the triumph. When the Sherpas arrived in Kathmandu, Tenzing was offered a bed at the British embassy, but the other Sherpas were expected to sleep on the floor of the embassy garage, and they protested at the lack of respect they had been shown.",
+          "sourceIds": [
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Their honours differed. Hillary was made a Knight Commander of the Order of the British Empire; Tenzing was awarded the George Medal, a lesser honour that some commentators have seen as reflecting the petty bigotry men like him faced at the time.",
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-mount-everest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The climb made Everest a symbol of what people can do together. At first it stayed very hard: only about 200 people had reached the summit by 1987. Since then guided commercial expeditions have made it far more common, and thousands have now stood there.",
+          "sourceIds": [
+            "wikipedia-mount-everest",
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It also raises a question about whose story gets told. The Sherpa guides who set ropes and carry loads face the greatest risk: in 2014, an ice avalanche killed 16 people, the deadliest single event on the mountain until then.",
+          "sourceIds": [
+            "wikipedia-edmund-hillary",
+            "wikipedia-mount-everest"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The 1953 team was honoured in many ways. The National Geographic Society gave its Hubbard Medal to a team for the first time, and each of the 37 team members received a Coronation Medal. Hillary went on to reach the South Pole overland on 4 January 1958, leading the New Zealand section of the Commonwealth Trans-Antarctic Expedition.",
+          "sourceIds": [
+            "wikipedia-1953-expedition",
+            "wikipedia-edmund-hillary"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Everest is still growing: it marks part of the border between China and Nepal, and which route to climb, who guides, and how to look after the mountain are debates that began with the success of 1953.",
+          "sourceIds": [
+            "wikipedia-mount-everest",
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "The first ascent showed what careful teamwork can do, and it started debates about who benefits and who bears the risk when a place becomes a destination.",
+          "sourceIds": [
+            "wikipedia-mount-everest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "A mountain is more than rock. Here are three links to other areas.",
+      "items": [
+        {
+          "area": "geography",
+          "title": "How tall is Everest?",
+          "why": "Even the mountain's height has been argued over and re-measured several times, by India, China, and Nepal.",
+          "topicId": "everest-height"
+        },
+        {
+          "area": "science",
+          "title": "Plate tectonics",
+          "why": "The Himalayas, and Everest with them, exist because India is still pushing into Asia.",
+          "topicId": "plate-tectonics"
+        },
+        {
+          "area": "sport",
+          "title": "The 1904 Olympic marathon",
+          "why": "Another story of people pushing their bodies to extremes, and what we choose to count as a record.",
+          "topicId": "olympic-marathon-1904"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "When did Hillary and Tenzing reach the summit?",
+          "options": [
+            "29 May 1953",
+            "1 January 1950",
+            "5 June 1960"
+          ],
+          "answerIndex": 0,
+          "explanation": "At about 11:30 on 29 May 1953.",
+          "sourceIds": [
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "prompt": "Who led the 1953 expedition?",
+          "options": [
+            "John Hunt",
+            "George Mallory",
+            "Edmund Hillary"
+          ],
+          "answerIndex": 0,
+          "explanation": "Colonel John Hunt led it.",
+          "sourceIds": [
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "prompt": "True or false: Hillary and Tenzing climbed with no extra oxygen.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "They used bottled oxygen.",
+          "sourceIds": [
+            "wikipedia-1953-expedition"
+          ]
+        },
+        {
+          "prompt": "Roughly how big was the expedition?",
+          "options": [
+            "Over 400 people",
+            "Just the two climbers",
+            "About 12 people"
+          ],
+          "answerIndex": 0,
+          "explanation": "It included 362 porters and 20 Sherpa guides.",
+          "sourceIds": [
+            "wikipedia-1953-expedition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "Everest is about **8,850 m** high, and eight expeditions failed before 1953.",
+        "The 1953 British expedition, led by **John Hunt**, had over 400 people.",
+        "**Edmund Hillary** and **Tenzing Norgay** reached the summit at about 11:30 on **29 May 1953**.",
+        "They called it a shared success, and Tenzing later wrote that Hillary stepped on top first.",
+        "The climb became a symbol of teamwork, and raised questions about who carries the risk on the mountain."
+      ],
+      "keyTerms": [
+        {
+          "term": "Sherpa",
+          "definition": "A people of the Himalaya, many of whom are guides and climbing experts."
+        },
+        {
+          "term": "Summit",
+          "definition": "The highest point of a mountain."
+        },
+        {
+          "term": "Hillary Step",
+          "definition": "A steep rock face near the top of Everest, named after Edmund Hillary."
+        },
+        {
+          "term": "Bottled oxygen",
+          "definition": "Extra oxygen carried by climbers to cope with thin air."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This lesson was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

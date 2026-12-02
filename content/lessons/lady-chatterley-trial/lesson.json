@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-05",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-02T19:23:14Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "lady-chatterley-trial",
+    "title": "The Lady Chatterley trial",
+    "subtitle": "The 1960 court case that put a novel, and Britain's attitudes, on trial",
+    "area": "literature",
+    "tags": [
+      "literature",
+      "censorship",
+      "law",
+      "social_class",
+      "turning_points"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "In 1960 a British publisher was put on trial for printing a novel. Penguin had decided to publish all of D. H. Lawrence's Lady Chatterley's Lover, banned for over thirty years, and a new law let it call experts to defend it. The prosecutor's most famous question was whether the jury would want their wives or servants to read it. They laughed, and acquitted. The poet Philip Larkin later said the 1960s began around then. What did the trial really decide?"
+  },
+  "related": [
+    "ulysses-obscenity-trial",
+    "hays-code",
+    "streisand-effect",
+    "brown-v-board"
+  ],
+  "reviewNotes": [
+    "Facts and figures were checked against the cited sources, which were opened while writing. Most are Wikipedia articles, because other reference sites could not be read automatically; a person should still check the key claims against stronger sources before this counts as reviewed.",
+    "The trial took place over six days between 20 October and 2 November 1960; the jury deliberated for about three hours and was unanimous. The defence called 35 witnesses and the prosecution two. Sales figures were not found in the sources, so none are given.",
+    "The image is a public-domain passport photograph of D. H. Lawrence from the Commons. It was chosen because the novel is the subject and the trial produced no usable free photographs."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-chatterley-trial",
+      "title": "R v Penguin Books Ltd",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/R_v_Penguin_Books_Ltd"
+    },
+    {
+      "id": "wikipedia-obscene-publications-act",
+      "title": "Obscene Publications Act 1959",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Obscene_Publications_Act_1959"
+    },
+    {
+      "id": "wikipedia-lady-chatterleys-lover",
+      "title": "Lady Chatterley's Lover",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lady_Chatterley%27s_Lover"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "A novel on trial",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In October 1960, in a London courtroom, a publisher stood accused of a crime: printing a novel. The book was *Lady Chatterley's Lover*, by D. H. Lawrence, and the question facing twelve ordinary jurors was whether it was too obscene for the public to read.",
+          "sourceIds": [
+            "wikipedia-lady-chatterleys-lover",
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The prosecution made a mistake that is still quoted today. In asking the jury to find against the book, the lawyer asked whether it was the sort of book they would wish their wives or *servants* to read. The laughter in the room says a lot about how much Britain was changing.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know why a new law made this trial possible, who spoke up for the book, how the verdict changed publishing, and why the case is really about class and power as much as sex."
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "A book nobody could buy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "D. H. Lawrence, the son of a Nottinghamshire coal miner, finished the novel in 1928. It told the story of Constance, a married woman, and her affair with Mellors, the gamekeeper on her husband's estate. Its sex scenes were frank, and it used words that were not normally printed.",
+          "sourceIds": [
+            "wikipedia-lady-chatterleys-lover",
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "Passport photograph of the writer D. H. Lawrence",
+          "caption": "D. H. Lawrence, the author of the novel, in a passport photograph.",
+          "width": 600,
+          "height": 764,
+          "credit": {
+            "title": "D H Lawrence passport photograph.jpg",
+            "author": "Unknown authorUnknown author (passport office)",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AD_H_Lawrence_passport_photograph.jpg",
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "The publisher Martin Secker refused it in that form, so Lawrence published the full text himself in Florence in 1928, without copyright protection. Copies were seized by US customs and by Scotland Yard, and for more than thirty years the unexpurgated novel could not be published in Britain.",
+          "sourceIds": [
+            "wikipedia-lady-chatterleys-lover",
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "But the world had changed. In 1959 Parliament passed the **Obscene Publications Act**. For the first time a book could be defended on the ground that publishing it served the public good, because of its literary merit, and experts could be called to say so.",
+          "sourceIds": [
+            "wikipedia-obscene-publications-act",
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Across the Atlantic, a US court had ruled in July 1959 that the first authorised unexpurgated American edition, published by Grove Press, was not obscene. Britain was lagging behind.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "keyTerm",
+          "term": "Obscene Publications Act 1959",
+          "definition": "A British law that let a defendant argue that a work was in the public good, for example because of its literary or artistic merit, and allowed expert witnesses to say so.",
+          "sourceIds": [
+            "wikipedia-obscene-publications-act"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "type": "lesson",
+      "title": "A new law, and a test case",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Obscene Publications Bill was first put before Parliament in 1955, sponsored by Roy Jenkins, after a series of prosecutions showed how uncertain the old law was. That law, based on a case called *R v Hicklin*, in effect imposed a strict literary censorship: a book could be condemned by a few passages.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial",
+            "wikipedia-obscene-publications-act"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The 1959 Act changed that. It required courts to judge a work as a whole. It said a work was obscene if it tended to \"deprave and corrupt\" those likely to read it, but it created a defence of **public good**: a work could be justified as \"in the interests of science, literature, art or learning, or of other objects of general concern\". Publishers could also no longer have their stock destroyed without a hearing.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial",
+            "wikipedia-obscene-publications-act"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The Director of Public Prosecutions had said that his office would take into account the existing reputation of the author, publisher and printer before deciding to prosecute. That is part of why Penguin, a respectable publisher, chose a book by a well-known author for its test.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "Penguin takes the risk",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On 16 August 1960 Penguin Books, famous for its cheap paperbacks, published the first full, unexpurgated English edition of the novel, as a test of the new law. It handed fifteen copies to the police, who began legal proceedings.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The case went to the Old Bailey, Britain's best-known criminal court, as *R v Penguin Books Ltd*, with Gerald Gardiner defending and Mervyn Griffith-Jones prosecuting. The trial ran for six days, between 20 October and 2 November 1960.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "35",
+          "label": "witnesses called by the defence to speak for the book's literary and moral value. The prosecution called two.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Opening for the defence, Gerald Gardiner said Lawrence believed society was sick with the machine age and the worship of money and success, and that the cure was honest personal relationships, above all between a man and a woman in love. The sex scenes, he argued, were necessary to that message.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Griffith-Jones asked the jury whether they would approve of their young sons and daughters reading it, and whether it was a book they would have lying around their own house. It was a question from another age. It assumed that the readers were men of means, and that servants and wives needed protection.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "The defence calls the experts",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The defence did what the new law now allowed. It called 35 witnesses who spoke for the book's literary worth. They included E. M. Forster, the university teachers Richard Hoggart, Helen Gardner and Raymond Williams, and the Bishop of Woolwich, who said Lawrence's aim was to portray sex as something essentially sacred.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "Is it a book that you would even wish your wife or your servants to read?",
+          "attribution": "Mervyn Griffith-Jones, prosecuting counsel",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The evidence that is remembered best came from Richard Hoggart, a lecturer in English. Asked about the four-letter words, he said they gave him some shock at first, but that they lost it as one read on: they were being \"progressively purified as they were used\". Pressed on his own description of the book as \"highly virtuous if not puritanical\", he said the proper meaning of puritanical was not against pleasure but having an intense sense of responsibility for one's conscience, and in that sense the book was puritanical. His testimony was later seen as having a deciding influence.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "After three hours the jury returned a unanimous verdict of **not guilty** on 2 November 1960. Penguin could now sell the book.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "1928",
+              "text": "The novel is first printed, privately in Florence"
+            },
+            {
+              "when": "1959",
+              "text": "Parliament passes the Obscene Publications Act"
+            },
+            {
+              "when": "16 Aug 1960",
+              "text": "Penguin publishes the full novel and is prosecuted"
+            },
+            {
+              "when": "20 Oct 1960",
+              "text": "The trial opens at the Old Bailey"
+            },
+            {
+              "when": "2 Nov 1960",
+              "text": "The jury finds Penguin not guilty"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-chatterley-trial",
+            "wikipedia-obscene-publications-act"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "What made it possible to defend the novel using experts in 1960?",
+        "options": [
+          "The Obscene Publications Act 1959",
+          "A Supreme Court ruling",
+          "A decision by the publisher's board",
+          "The author's death"
+        ],
+        "answerIndex": 0,
+        "explanation": "The 1959 Act created a defence of public good and let defendants call expert witnesses, which earlier law did not.",
+        "sourceIds": [
+          "wikipedia-obscene-publications-act"
+        ]
+      }
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "What the trial did and did not do",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "The trial ended censorship in Britain.",
+          "fact": "It established that a serious work could be defended on literary merit. But the Obscene Publications Act stayed in force, and later cases, such as the 1971 *Oz* trial, showed that the question was far from settled.",
+          "sourceIds": [
+            "wikipedia-obscene-publications-act",
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The case was also about class. The prosecutor's line about servants showed how comfortably the establishment assumed that some people needed protecting from books while others did not. The book itself, with a gamekeeper and a lady, was in part about class barriers.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial",
+            "wikipedia-lady-chatterleys-lover"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The trial was also about class. The line about servants said, without meaning to, that some people needed protecting from books while others did not. The book itself, with a lady and a gamekeeper, was partly about the barriers of class.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial",
+            "wikipedia-lady-chatterleys-lover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The result ushered in a liberalisation of publishing. It established that a prosecution would not normally be brought against a written work of literary merit, which opened the way for frank writing to enter ordinary bookshops.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The poet Philip Larkin referred to the trial in his 1974 poem *Annus Mirabilis*, joking that sexual intercourse began in 1963, between the end of the Chatterley ban and the Beatles' first record. Hoggart later called the idea that the trial created the Permissive Society 'excessive and over-simple, but with some truth'.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The case also set a pattern that has returned many times: a work is attacked as dangerous, the attack makes more people want to read it, and a court or public opinion eventually sides with the freedom to read. Debates about what to remove from libraries, or what to ban online, still ask who decides what adults can read.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial",
+            "wikipedia-obscene-publications-act"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The consequences came quickly. On 14 December 1960 a peer, Lord Teviot, moved in the House of Lords to ban such publications. Peers exchanged more than 18,000 words, and voted the motion down. Later, in 1976, the acquittal of the publishers of *Inside Linda Lovelace* widened the principle to written works regardless of literary merit.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "The trial moved the law's question from \"Could this corrupt someone?\" to \"Does this have merit?\", and it showed how fast public attitudes can leave old rules behind.",
+          "sourceIds": [
+            "wikipedia-obscene-publications-act"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "A book, a law and a court case connect to many other fields. Here are three of them.",
+      "items": [
+        {
+          "area": "law",
+          "title": "Miranda rights",
+          "why": "Another case where a court redrew the rules about what the state may demand of citizens, and changed everyday practice.",
+          "topicId": "miranda-rights"
+        },
+        {
+          "area": "internet",
+          "title": "The Streisand effect",
+          "why": "Trying to suppress something often makes it famous. Penguin's sales and later online examples show the same pattern.",
+          "topicId": "streisand-effect"
+        },
+        {
+          "area": "film",
+          "title": "The Hays Code",
+          "why": "Hollywood chose its own censorship rules for decades. The Chatterley trial shows the rival path: let the courts and the public decide.",
+          "topicId": "hays-code"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "Who wrote Lady Chatterley's Lover?",
+          "options": [
+            "D. H. Lawrence",
+            "James Joyce",
+            "Virginia Woolf"
+          ],
+          "answerIndex": 0,
+          "explanation": "D. H. Lawrence finished it in 1928.",
+          "sourceIds": [
+            "wikipedia-lady-chatterleys-lover"
+          ]
+        },
+        {
+          "prompt": "Which publisher was put on trial in 1960?",
+          "options": [
+            "Penguin Books",
+            "Faber and Faber",
+            "Oxford University Press"
+          ],
+          "answerIndex": 0,
+          "explanation": "Penguin published the full text as a test case and was prosecuted.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "prompt": "True or false: the jury found Penguin guilty.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "On 2 November 1960 the jury returned a verdict of not guilty.",
+          "sourceIds": [
+            "wikipedia-chatterley-trial"
+          ]
+        },
+        {
+          "prompt": "What did the Obscene Publications Act 1959 allow?",
+          "options": [
+            "A defence of public good, with expert witnesses",
+            "The police to ban any book without trial",
+            "Publishers to ignore the law"
+          ],
+          "answerIndex": 0,
+          "explanation": "It let defendants argue that a work had merit and call experts.",
+          "sourceIds": [
+            "wikipedia-obscene-publications-act"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "D. H. Lawrence's novel **Lady Chatterley's Lover** (1928) was kept off Britain's bookshelves in full for over thirty years.",
+        "The **Obscene Publications Act 1959** let a work be defended on the grounds of public good, with expert witnesses.",
+        "Penguin Books published the full text in 1960 as a test and was tried at the **Old Bailey**.",
+        "The prosecutor's question about wives and servants showed how out of touch the case seemed, and on **2 November 1960** the jury found Penguin **not guilty**.",
+        "The trial widened what could be published, but the argument over who decides what adults may read is not over."
+      ],
+      "keyTerms": [
+        {
+          "term": "Obscenity",
+          "definition": "In law, material judged likely to corrupt or deprave its audience."
+        },
+        {
+          "term": "Public good defence",
+          "definition": "Arguing that a work should be allowed because of its literary, artistic or scientific merit."
+        },
+        {
+          "term": "Expert witness",
+          "definition": "Someone with specialist knowledge who gives evidence in court."
+        },
+        {
+          "term": "Censorship",
+          "definition": "Limiting what may be published or said."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This lesson was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

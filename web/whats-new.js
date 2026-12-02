@@ -1,5 +1,6 @@
 // "What's new": the running record of versions, from changelog.json.
 import { mountNav, esc, formatDate, getAppInfo, showAppVersion, showError } from "./common.js";
+import { pageReady } from "./splash.js";
 
 mountNav(null);
 showAppVersion();
@@ -29,3 +30,5 @@ try {
 } catch (err) {
   showError(document.getElementById("app"), err);
 }
+
+pageReady();

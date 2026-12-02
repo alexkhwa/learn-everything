@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-01",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-02T19:23:14Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "montgomery-bus-boycott",
+    "title": "The Montgomery bus boycott",
+    "subtitle": "How 381 days of walking changed the law and launched a movement",
+    "area": "movements",
+    "tags": [
+      "civil_rights",
+      "racism",
+      "activism",
+      "transport",
+      "turning_points"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "On 1 December 1955 Rosa Parks was arrested for keeping her seat on a Montgomery bus. Four days later, the city's Black residents stopped riding. They walked, shared cars and held out for 381 days, through arrests and bombings, until the Supreme Court said segregated buses were illegal. It made a 26-year-old minister called Martin Luther King Jr. famous, and showed that a boycott can be as powerful as a vote. Who actually organised it, and why was Rosa Parks not the first to be arrested?"
+  },
+  "related": [
+    "greensboro-sit-ins",
+    "brown-v-board",
+    "salt-march",
+    "march-on-washington"
+  ],
+  "reviewNotes": [
+    "Facts and figures were checked against the cited sources, which were opened while writing. Most are Wikipedia articles, because other reference sites could not be read automatically; a person should still check the key claims against stronger sources before this counts as reviewed.",
+    "The boycott is usually given as 381 days (5 December 1955 to 20 December 1956); one source counts 382. Parks later said her refusal was not planned in advance, and the lesson says she had been prepared by years of activism, not that the arrest was staged.",
+    "The image is a public-domain Associated Press photograph of Rosa Parks being fingerprinted on 22 February 1956, after about 90 people were indicted over the boycott. It was chosen because it is dated and well documented."
+  ],
+  "sources": [
+    {
+      "id": "king-institute-montgomery",
+      "title": "Montgomery Bus Boycott",
+      "publisher": "The Martin Luther King, Jr. Research and Education Institute, Stanford University",
+      "url": "https://kinginstitute.stanford.edu/montgomery-bus-boycott"
+    },
+    {
+      "id": "wikipedia-montgomery",
+      "title": "Montgomery bus boycott",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Montgomery_bus_boycott"
+    },
+    {
+      "id": "wikipedia-browder",
+      "title": "Browder v. Gayle",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Browder_v._Gayle"
+    },
+    {
+      "id": "wikipedia-rosa-parks",
+      "title": "Rosa Parks",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rosa_Parks"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "The seat that started 381 days",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On a cold evening in December 1955, a 42-year-old seamstress named Rosa Parks was told to give up her seat on a bus in Montgomery, Alabama, so that a white passenger could sit down. She said no. Within hours she was under arrest.",
+          "sourceIds": [
+            "wikipedia-montgomery",
+            "king-institute-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "What happened next is one of the longest and most organised protests in American history. Tens of thousands of people stopped using the city's buses and kept it up for **381 days**, until the buses were desegregated by order of the highest court in the country.",
+          "sourceIds": [
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know who really organised the boycott, how people got to work without buses, why the lawsuit that won it did not feature Rosa Parks, and what the protest taught the world about peaceful pressure."
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "A city with a line down the bus",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In the 1950s, much of the American South was ruled by segregation: separate schools, separate waiting rooms, separate drinking fountains. In Montgomery, city law ruled the buses too. White passengers sat at the front. Black passengers sat at the back, and were meant to give up seats if the white section filled.",
+          "sourceIds": [
+            "wikipedia-montgomery",
+            "king-institute-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Black passengers made up about three-quarters of the riders, yet they often had to pay at the front, get off, and re-board at the back. Some drivers drove away before they could get on again, and no Black drivers were hired. For years Black residents had complained. Nothing changed.",
+          "sourceIds": [
+            "king-institute-montgomery",
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The rules were detailed. The ten front seats were reserved for white passengers and the ten at the back for Black passengers. The sixteen in the middle were first come, first served, on a segregated basis: white passengers filled them from the front and Black passengers from the back. If a white passenger boarded and the bus was full, a whole row of Black passengers had to stand, because it was illegal for Black and white people to sit next to each other.",
+          "sourceIds": [
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "Rosa Parks being fingerprinted by a deputy sheriff in Montgomery, February 1956",
+          "caption": "Rosa Parks being fingerprinted on 22 February 1956, after being indicted for her part in the boycott.",
+          "width": 900,
+          "height": 713,
+          "credit": {
+            "title": "Rosa Parks being fingerprinted by Deputy Sheriff D.H. Lackey after being arrested on February 22, 1956, during the Montgomery bus boycott.jpg",
+            "author": "Gene Herrick for the Associated Press; restored by Adam Cuerden",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARosa_Parks_being_fingerprinted_by_Deputy_Sheriff_D.H._Lackey_after_being_arrested_on_February_22%2C_1956%2C_during_the_Montgomery_bus_boycott.jpg",
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Behind the scenes, local groups were ready. The **Women's Political Council**, led by the English professor Jo Ann Robinson, had been planning a bus boycott for years, waiting for the right case. The local branch of the NAACP, where Rosa Parks was a secretary, was ready too.",
+          "sourceIds": [
+            "king-institute-montgomery",
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "type": "keyTerm",
+          "term": "Segregation",
+          "definition": "The enforced separation of people by race in public places. In the American South it was written into local and state law.",
+          "sourceIds": [
+            "wikipedia-montgomery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "Four days to organise a city",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rosa Parks was arrested on Thursday 1 December 1955. That night, Jo Ann Robinson and the Women's Political Council printed a flyer asking people to stay off the buses on Monday, the day of Parks's trial. The flyers were handed out across the Black community the next day.",
+          "sourceIds": [
+            "king-institute-montgomery",
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "On Monday morning almost no Black passengers rode. Parks was found guilty and fined $10, plus $4 in court costs. That afternoon local leaders formed the **Montgomery Improvement Association** and chose a new young minister in town to lead it: the 26-year-old Martin Luther King Jr.",
+          "sourceIds": [
+            "wikipedia-montgomery",
+            "king-institute-montgomery"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "381 days",
+          "label": "how long the boycott lasted, from 5 December 1955 to 20 December 1956.",
+          "sourceIds": [
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The man who had been waiting for this moment was E. D. Nixon, president of the local NAACP chapter. He had wanted a test case that could be taken to court, and a person who was \"above reproach\". He arranged for a meeting of ministers and for the new association to choose King, who was new to Montgomery and whom the city's leaders had not yet had time to intimidate.",
+          "sourceIds": [
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Parks had her own history with that route. Twelve years earlier the driver James F. Blake had ordered her to board at the rear door, then driven off without her, and she had vowed never to ride a bus he drove. On 1 December 1955, when the driver ordered her row to move back, she realised it was Blake again.",
+          "sourceIds": [
+            "wikipedia-rosa-parks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "walking",
+      "type": "lesson",
+      "title": "Walking, sharing and holding on",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A mass meeting on the evening of 5 December filled the Holt Street Baptist Church. King, given twenty minutes' notice, spoke, and the crowd voted to carry on. The demands were modest: courteous treatment from drivers, first-come first-served seating with Black passengers still filling the back and white passengers the front, and Black drivers on mainly Black routes. Leaders judged that the city was likelier to accept that than full integration.",
+          "sourceIds": [
+            "wikipedia-montgomery",
+            "king-institute-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Instead of buses, people used carpools, with car owners volunteering their cars or driving people themselves. When the city pressured insurers to stop covering the carpool cars, the leaders arranged policies at Lloyd's of London. Black taxi drivers charged ten cents, the price of a bus ticket, until the city ordered that no driver could charge less than 45 cents. Some people cycled, hitchhiked or even rode mules. Some white housewives drove their Black domestic workers to work.",
+          "sourceIds": [
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Black churches across the country raised money and collected new and used shoes for the walkers of Montgomery. The buses ran almost empty, and the city transit system suffered serious economic distress.",
+          "sourceIds": [
+            "wikipedia-montgomery",
+            "king-institute-montgomery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "Pressure, and the court that decided",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The city fought back. It tried to fine taxi drivers who charged boycotters cheap fares, and the White Citizens' Council doubled its membership. On 30 January 1956 his house was bombed, with his wife and baby daughter inside. Nobody was hurt, and King urged the angry crowd outside to go home peacefully.",
+          "sourceIds": [
+            "wikipedia-montgomery",
+            "king-institute-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In February 1956, King and 88 other boycott leaders and drivers were indicted under a 1921 law against conspiring to interfere with a business. Rather than wait to be arrested, they turned themselves in as an act of defiance, and the trials brought the protest national attention.",
+          "sourceIds": [
+            "king-institute-montgomery",
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "Mar 1955",
+              "text": "Teenager Claudette Colvin is arrested for refusing to move"
+            },
+            {
+              "when": "1 Dec 1955",
+              "text": "Rosa Parks is arrested"
+            },
+            {
+              "when": "5 Dec 1955",
+              "text": "The boycott begins"
+            },
+            {
+              "when": "Jun 1956",
+              "text": "A federal court rules bus segregation unconstitutional"
+            },
+            {
+              "when": "13 Nov 1956",
+              "text": "The Supreme Court upholds that ruling"
+            },
+            {
+              "when": "20 Dec 1956",
+              "text": "The boycott ends and buses are desegregated"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-montgomery",
+            "wikipedia-browder"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The legal victory came from a separate lawsuit, **Browder v. Gayle**, brought by four Black women, including Claudette Colvin, who had been arrested months before Rosa Parks. The Supreme Court upheld its ruling in November 1956. The order reached Montgomery on 20 December, the boycott was called off that day, and the buses were desegregated the next morning.",
+          "sourceIds": [
+            "wikipedia-browder",
+            "wikipedia-montgomery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "Why was the lawsuit that ended bus segregation not brought in Rosa Parks's name?",
+        "options": [
+          "It was filed by four other women, including Claudette Colvin, as a separate case",
+          "Rosa Parks had asked not to be involved",
+          "The court refused to hear her case",
+          "She had left Montgomery by then"
+        ],
+        "answerIndex": 0,
+        "explanation": "Browder v. Gayle was filed by four women who had been mistreated on the buses. Parks's own case was handled in the state courts, so the federal case ran separately and reached the Supreme Court.",
+        "sourceIds": [
+          "wikipedia-browder"
+        ]
+      }
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "What the story usually leaves out",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "Rosa Parks was just a tired seamstress, and the whole boycott happened by accident.",
+          "fact": "Her refusal on the bus was not planned in advance, and she said it had nothing to do with being physically tired: \"the only tired I was, was tired of giving in.\" But she was an NAACP secretary who had taken a course at the Highlander Folk School in 1955, where nonviolent civil disobedience was discussed. The boycott itself was organised by the Women's Political Council, local NAACP leaders and ministers who had been waiting for a test case.",
+          "sourceIds": [
+            "wikipedia-rosa-parks",
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Parks was also not the first to be arrested for refusing to give up a seat. Claudette Colvin, aged 15, was arrested in March 1955. The local NAACP leader E. D. Nixon had been waiting for the right test case, and judged that a teenager would be too risky as the face of a campaign. Parks, he thought, was above reproach.",
+          "sourceIds": [
+            "wikipedia-montgomery",
+            "king-institute-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Victory did not end the story. Two days after seating was desegregated, someone fired a shotgun through the front door of King's home, and snipers fired on two buses. On 10 January 1957 bombs destroyed five Black churches. The city suspended bus service for weeks. As the legal historian Randall Kennedy put it, in practically every other setting Montgomery stayed overwhelmingly segregated.",
+          "sourceIds": [
+            "wikipedia-montgomery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it still matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The immediate result was simple: Montgomery's buses were desegregated. But the larger effect was on the people involved. The boycott made King a national figure and proved that a mass movement could stay disciplined and peaceful for more than a year under pressure.",
+          "sourceIds": [
+            "wikipedia-montgomery",
+            "king-institute-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It also showed a new kind of power. Black residents were the majority of the bus company's riders, so withholding their money hurt. Over the next decade, sit-ins at lunch counters, the Freedom Rides and the 1963 March on Washington used the same ideas: peaceful action, economic pressure, and the courts. The Civil Rights Act of 1964 and the Voting Rights Act of 1965 followed.",
+          "sourceIds": [
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The ripple went beyond the United States. Campaigners in many countries have studied Montgomery: how to organise carpools and meetings, how to stay peaceful when provoked, how to pair street action with legal action. Consumer boycotts today still copy its logic.",
+          "sourceIds": [
+            "wikipedia-montgomery",
+            "king-institute-montgomery"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "A group with little formal power won by combining three tools: ordinary people refusing to take part, a lawsuit that went all the way to the top, and patience.",
+          "sourceIds": [
+            "wikipedia-montgomery"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "The boycott's tools and its questions show up in other areas, too. Here are three places it connects.",
+      "items": [
+        {
+          "area": "law",
+          "title": "Brown v. Board of Education",
+          "why": "The 1954 school ruling had said separate was not equal. Browder v. Gayle took the same reasoning to buses.",
+          "topicId": "brown-v-board"
+        },
+        {
+          "area": "politics",
+          "title": "Gerrymandering",
+          "why": "After the courts opened the door, the fight moved to the ballot box, and to who draws the lines that decide whose votes count.",
+          "topicId": "gerrymandering"
+        },
+        {
+          "area": "cities",
+          "title": "Pruitt-Igoe",
+          "why": "Segregation shaped not just buses but where people lived. Housing policy carried the same divisions into the shape of American cities.",
+          "topicId": "pruitt-igoe"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "How long did the Montgomery bus boycott last?",
+          "options": [
+            "381 days",
+            "About three weeks",
+            "Just over five years"
+          ],
+          "answerIndex": 0,
+          "explanation": "From 5 December 1955 to 20 December 1956: 381 days.",
+          "sourceIds": [
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "prompt": "Who led the Montgomery Improvement Association, formed on the day of Rosa Parks's trial?",
+          "options": [
+            "Martin Luther King Jr.",
+            "Malcolm X",
+            "Thurgood Marshall"
+          ],
+          "answerIndex": 0,
+          "explanation": "The association chose the 26-year-old King as its president.",
+          "sourceIds": [
+            "king-institute-montgomery"
+          ]
+        },
+        {
+          "prompt": "True or false: Rosa Parks was the first person arrested in Montgomery for refusing to give up a bus seat.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "Claudette Colvin was arrested in March 1955, months earlier.",
+          "sourceIds": [
+            "wikipedia-montgomery"
+          ]
+        },
+        {
+          "prompt": "What ended segregation on the buses legally?",
+          "options": [
+            "A Supreme Court ruling in a case called Browder v. Gayle",
+            "A new law passed by Alabama",
+            "A vote by the bus company's board"
+          ],
+          "answerIndex": 0,
+          "explanation": "A federal court and then the Supreme Court ruled it unconstitutional.",
+          "sourceIds": [
+            "wikipedia-browder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "In 1955 Montgomery's buses were segregated, and Black riders, about three-quarters of passengers, were treated as second class.",
+        "Rosa Parks's arrest on **1 December 1955** set off a boycott that **began four days later** and lasted **381 days**.",
+        "The **Women's Political Council** and the **Montgomery Improvement Association**, led by Martin Luther King Jr., organised carpools, meetings and fundraising.",
+        "The legal win came through **Browder v. Gayle**, brought by four women including Claudette Colvin.",
+        "The protest showed that peaceful, well-organised pressure, backed by the courts, could change the law, and it shaped the civil rights movement that followed."
+      ],
+      "keyTerms": [
+        {
+          "term": "Boycott",
+          "definition": "Refusing to buy from, use or take part in something as a protest."
+        },
+        {
+          "term": "Segregation",
+          "definition": "Separating people by race in public life."
+        },
+        {
+          "term": "Browder v. Gayle",
+          "definition": "The 1956 court case that ruled bus segregation unconstitutional."
+        },
+        {
+          "term": "Nonviolent protest",
+          "definition": "Seeking change through peaceful action rather than force."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This lesson was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

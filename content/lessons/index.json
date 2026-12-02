@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "areas": {
+    "history": {
+      "name": "History: events and stories"
+    },
+    "politics": {
+      "name": "Politics: events, concepts and theory"
+    },
+    "culture": {
+      "name": "Culture"
+    },
+    "economics": {
+      "name": "Economics stories"
+    },
+    "philosophy": {
+      "name": "Philosophy"
+    },
+    "science": {
+      "name": "Science and discovery"
+    },
+    "psychology": {
+      "name": "Psychology and human behaviour"
+    },
+    "language": {
+      "name": "Language and linguistics"
+    },
+    "law": {
+      "name": "Law, crime and justice"
+    },
+    "geography": {
+      "name": "Geography and strange places"
+    },
+    "mathematics": {
+      "name": "Mathematics"
+    },
+    "art": {
+      "name": "Art and architecture"
+    },
+    "religion": {
+      "name": "Myth and religion"
+    },
+    "medicine": {
+      "name": "History of medicine"
+    },
+    "food": {
+      "name": "Food and drink history"
+    },
+    "inventions": {
+      "name": "Inventions and engineering"
+    },
+    "music": {
+      "name": "Music"
+    },
+    "film": {
+      "name": "Film, TV and broadcasting"
+    },
+    "literature": {
+      "name": "Literature and books"
+    },
+    "space": {
+      "name": "Space and astronomy"
+    },
+    "nature": {
+      "name": "Animals and the natural world"
+    },
+    "exploration": {
+      "name": "Exploration and expeditions"
+    },
+    "war": {
+      "name": "War, strategy and espionage"
+    },
+    "disasters": {
+      "name": "Disasters and engineering failures"
+    },
+    "mysteries": {
+      "name": "Hoaxes, mysteries and conspiracies"
+    },
+    "internet": {
+      "name": "Internet and digital culture"
+    },
+    "business": {
+      "name": "Business and company stories"
+    },
+    "movements": {
+      "name": "Social movements and activism"
+    },
+    "cities": {
+      "name": "Cities, urban life and development"
+    },
+    "sport": {
+      "name": "Sport and games"
+    },
+    "design": {
+      "name": "Design and everyday objects"
+    },
+    "ancient": {
+      "name": "Ancient civilisations"
+    },
+    "anthropology": {
+      "name": "Anthropology and society"
+    }
+  },
+  "lessons": [
+    {
+      "topicId": "lady-chatterley-trial",
+      "title": "The Lady Chatterley trial",
+      "area": "literature",
+      "tags": [
+        "literature",
+        "censorship",
+        "law",
+        "social_class",
+        "turning_points"
+      ],
+      "text": "In 1960 a British publisher was put on trial for printing a novel. Penguin had decided to publish all of D. H. Lawrence's Lady Chatterley's Lover, banned for over thirty years, and a new law let it call experts to defend it. The prosecutor's most famous question was whether the jury would want their wives or servants to read it. They laughed, and acquitted. The poet Philip Larkin later said the 1960s began around then. What did the trial really decide?",
+      "lessonPath": "lessons/lady-chatterley-trial/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-05"
+    },
+    {
+      "topicId": "hillary-and-tenzing",
+      "title": "Hillary and Tenzing on Everest",
+      "area": "exploration",
+      "tags": [
+        "mountains",
+        "exploration",
+        "firsts",
+        "adventure",
+        "records"
+      ],
+      "text": "At half past eleven on the morning of 29 May 1953, a New Zealand beekeeper and a Sherpa mountaineer stood on the top of the world. Edmund Hillary and Tenzing Norgay had made the first confirmed climb of Everest, after eight earlier expeditions had failed. They stayed only long enough for photographs, and to bury some sweets and a small cross in the snow. But the climb was a team effort of over 400 people. Who was on that team, and who stepped up first?",
+      "lessonPath": "lessons/hillary-and-tenzing/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-04"
+    },
+    {
+      "topicId": "oil-crisis-1973",
+      "title": "The 1973 oil crisis",
+      "area": "economics",
+      "tags": [
+        "energy",
+        "international_relations",
+        "financial_crises",
+        "trade",
+        "transport"
+      ],
+      "text": "In October 1973 a war in the Middle East turned into an economic shock felt in every petrol station on Earth. Arab oil producers cut supplies and banned sales to the United States, and the price of oil roughly quadrupled within months. Drivers queued for hours, speed limits were cut, and some European governments banned Sunday driving. The crisis ended the era of cheap energy, and many of the rules we still live by began there. How did a few barrels change the world?",
+      "lessonPath": "lessons/oil-crisis-1973/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-03"
+    },
+    {
+      "topicId": "sikh-langar",
+      "title": "The Sikh langar",
+      "area": "religion",
+      "tags": [
+        "religion",
+        "food",
+        "community",
+        "traditions",
+        "inequality"
+      ],
+      "text": "Every day, in thousands of Sikh temples around the world, volunteers cook a free vegetarian meal and serve it to anyone who walks in, whatever their faith, wealth or background. At the Golden Temple in Amritsar the kitchen feeds an estimated 100,000 people a day. The meal is simple. The idea behind it, which dates back over 500 years, is not: everyone eats side by side, on the floor, as equals. How did a kitchen become a statement about equality?",
+      "lessonPath": "lessons/sikh-langar/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-02"
+    },
+    {
+      "topicId": "montgomery-bus-boycott",
+      "title": "The Montgomery bus boycott",
+      "area": "movements",
+      "tags": [
+        "civil_rights",
+        "racism",
+        "activism",
+        "transport",
+        "turning_points"
+      ],
+      "text": "On 1 December 1955 Rosa Parks was arrested for keeping her seat on a Montgomery bus. Four days later, the city's Black residents stopped riding. They walked, shared cars and held out for 381 days, through arrests and bombings, until the Supreme Court said segregated buses were illegal. It made a 26-year-old minister called Martin Luther King Jr. famous, and showed that a boycott can be as powerful as a vote. Who actually organised it, and why was Rosa Parks not the first to be arrested?",
+      "lessonPath": "lessons/montgomery-bus-boycott/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-01"
+    },
+    {
+      "topicId": "plate-tectonics",
+      "title": "Plate Tectonics",
+      "area": "science",
+      "tags": [
+        "earth_science",
+        "discovery",
+        "controversy",
+        "pioneers",
+        "natural_disasters"
+      ],
+      "text": "The ground beneath you is moving, about as fast as your fingernails grow. A weather scientist who suggested it in 1912 was laughed at, and the proof came from the bottom of the sea fifty years later. Plate tectonics explains earthquakes, mountains and why South America and Africa fit together, and it shaped everything from tsunami warnings to the monsoon that feeds billions of people.",
+      "lessonPath": "lessons/plate-tectonics/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-11-30"
+    }
+  ]
+}

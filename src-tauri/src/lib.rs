@@ -95,6 +95,33 @@ fn remove_store(app: tauri::AppHandle, key: String) -> Result<(), String> {
     }
 }
 
+/// The window's own background (what shows before the page has drawn) should
+/// match the app's colours: white, or near-black in dark mode. The page tells
+/// us which one it is using; it is remembered in the cache folder and applied
+/// on the next launch as soon as the window exists.
+const LIGHT_BG: tauri::window::Color = tauri::window::Color(255, 255, 255, 255);
+const DARK_BG: tauri::window::Color = tauri::window::Color(17, 19, 24, 255);
+
+#[tauri::command]
+fn remember_window_color(app: tauri::AppHandle, window: tauri::WebviewWindow, dark: bool) -> Result<(), String> {
+    window
+        .set_background_color(Some(if dark { DARK_BG } else { LIGHT_BG }))
+        .map_err(|e| e.to_string())?;
+    let path = store_path(&app, "window-color")?;
+    fs::write(path, if dark { "dark" } else { "light" }).map_err(|e| e.to_string())
+}
+
+fn apply_remembered_window_color(app: &tauri::App) {
+    let dark = store_path(&app.handle(), "window-color")
+        .ok()
+        .and_then(|p| fs::read_to_string(p).ok())
+        .map(|t| t.trim() == "dark")
+        .unwrap_or(false);
+    if let Some(window) = app.get_webview_window("main") {
+        let _ = window.set_background_color(Some(if dark { DARK_BG } else { LIGHT_BG }));
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = tauri::Builder::default()
@@ -106,8 +133,13 @@ pub fn run() {
             ratings_file_path,
             read_store,
             write_store,
-            remove_store
-        ]);
+            remove_store,
+            remember_window_color
+        ])
+        .setup(|app| {
+            apply_remembered_window_color(app);
+            Ok(())
+        });
 
     // Remembers the window's size and position between launches (desktop only).
     #[cfg(desktop)]

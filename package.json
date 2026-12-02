@@ -11,11 +11,14 @@
     "tauri": "tauri",
     "app:dev": "tauri dev",
     "app:build": "tauri build",
-    "sync-topics": "node tools/sync-topics.mjs"
+    "sync-content": "node tools/sync-content.mjs",
+    "update-library": "node tools/update-library.mjs",
+    "publish": "node tools/publish.mjs"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "2.12.4",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
-    "@tauri-apps/cli": "2.12.4"
+    "esbuild": "^0.25.12"
   }
 }

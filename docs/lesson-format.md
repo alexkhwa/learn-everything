@@ -1,6 +1,6 @@
 # Daily Learn lesson format
 
-The contract between the daily writing task and the app. A lesson is one file, `daily-learn.json` (schema: `schemas/daily-learn.schema.json`), published in `days/<date>/` of the content repository. `npm run validate` enforces everything marked **checked** below. The instructions the daily task will follow are the next thing to be written (`pipeline/DAILY_LEARN.md`).
+The contract between the daily writing task and the app. A lesson is one file, `lesson.json` (schema: `schemas/daily-learn.schema.json`), published in `lessons/<topic-id>/` of the content repository (images beside it, in `images/`). The manifest schedules a topic for each date; every user gets the same file. A `revision` number (starting at 1) goes up whenever the lesson is corrected, so apps replace their saved copy. `npm run validate` enforces everything marked **checked** below. The instructions the daily task will follow are the next thing to be written (`pipeline/DAILY_LEARN.md`).
 
 ## Time and length
 - About **6-7 minutes of reading** (about 1,400 words at 215 words a minute) plus **2-3 minutes of questions and extras**: about 9 minutes in all.
@@ -62,7 +62,7 @@ Text may use `**bold**` and `*italic*` only. The app skips block types it doesn'
 - The writer notes in `reviewNotes` why each image was chosen. The first weeks of lessons should be spot-checked by a person.
 
 ## The bite
-`bite.text` is a trailer for the lesson: about 70 words that make someone want to read it, standing on their own. It feeds the home page carousel. `tools/update-bites.mjs` collects every lesson's bite into `bites.json`.
+`bite.text` is a trailer for the lesson: about 70 words that make someone want to read it, standing on their own. It feeds the home page carousel. `npm run update-library` collects every lesson's bite into the library index, `lessons/index.json`.
 
 ## Review notes
 `reviewNotes` is for the person reviewing: anything disputed or legendary, why each image was chosen, and any claim the writer was less sure of.
