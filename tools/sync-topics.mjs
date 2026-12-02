@@ -20,3 +20,8 @@ if (!existsSync(from)) {
 }
 copyFileSync(from, join(root, "content", "topics.json"));
 console.log(`Copied ${from} -> content/topics.json`);
+const bites = join(contentRepo, "bites.json");
+if (existsSync(bites)) {
+  copyFileSync(bites, join(root, "content", "bites.json"));
+  console.log(`Copied ${bites} -> content/bites.json`);
+}

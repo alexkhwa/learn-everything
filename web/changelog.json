@@ -4,6 +4,20 @@
   "note": "Builds before 0.1.13 showed \"Version 0.1.0\" in the app; they are listed here by their build number.",
   "entries": [
     {
+      "version": "0.1.17",
+      "date": "2026-12-02",
+      "title": "Richer lessons and an explore carousel",
+      "changes": [
+        "Lessons have a fuller shape: setting the scene, the story, the twist, the wider picture (why it matters beyond itself) and connections to other areas",
+        "A \"Check yourself\" question in the middle of each lesson, and a short quiz at the end with your score. Scores stay on your device",
+        "New ways to show things: big numbers, timelines, myth-versus-fact cards and comparison tables",
+        "Images show who made them and under what licence, with a full list on the sources page",
+        "A new \"Explore more for you\" carousel on the home page: short teasers picked from what you've read and rated, with a Refresh button and thumbs up or down on each card. Until you've read something it says \"Nothing here yet\"",
+        "If a day has a lesson but no World Today, the card shows the latest briefing instead",
+        "The example Plate Tectonics lesson was rewritten in the new format"
+      ]
+    },
+    {
       "version": "0.1.16",
       "date": "2026-12-02",
       "title": "What's new",

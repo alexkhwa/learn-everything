@@ -17,7 +17,7 @@ const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false, strictRequired: false, strictTuples: false });
 addFormats(ajv);
-for (const name of ["common", "world-today", "daily-learn", "topics", "ratings", "manifest", "changelog"]) {
+for (const name of ["common", "world-today", "daily-learn", "topics", "ratings", "manifest", "changelog", "bites"]) {
   ajv.addSchema(readJson(join(root, "schemas", `${name}.schema.json`)));
 }
 const validators = {
@@ -27,6 +27,7 @@ const validators = {
   ratings: ajv.getSchema("https://learn-everything.local/schemas/ratings.schema.json"),
   manifest: ajv.getSchema("https://learn-everything.local/schemas/manifest.schema.json"),
   changelog: ajv.getSchema("https://learn-everything.local/schemas/changelog.schema.json"),
+  bites: ajv.getSchema("https://learn-everything.local/schemas/bites.schema.json"),
 };
 
 function findJson(dir) {
@@ -92,17 +93,38 @@ function topicChecks(doc) {
   return { errors, warnings };
 }
 
-let catalogueIds;
+let catalogueTopics;
+let catalogueAreas = new Set();
+/** The topic catalogue as a Map of id -> topic (empty if it can't be read). */
 function catalogue() {
-  if (!catalogueIds) {
-    try { catalogueIds = new Set(readJson(join(root, "content", "topics.json")).topics.map((t) => t.id)); }
-    catch { catalogueIds = new Set(); }
+  if (!catalogueTopics) {
+    try {
+      const c = readJson(join(root, "content", "topics.json"));
+      catalogueTopics = new Map(c.topics.map((t) => [t.id, t]));
+      catalogueAreas = new Set(Object.keys(c.areas));
+    } catch { catalogueTopics = new Map(); }
   }
-  return catalogueIds;
+  return catalogueTopics;
 }
 
 function semanticChecks(doc, file) {
   if (doc.kind === "topics") return topicChecks(doc);
+  if (doc.kind === "bites") {
+    const errors = [];
+    const warnings = [];
+    for (const d of duplicates(doc.bites.map((b) => b.topicId))) errors.push(`topic "${d}" has more than one bite`);
+    for (const b of doc.bites) {
+      const t = catalogue().get(b.topicId);
+      if (!t) { if (catalogue().size) errors.push(`bite "${b.topicId}" is not in the topic catalogue`); continue; }
+      if (t.area !== b.area) errors.push(`bite "${b.topicId}": area "${b.area}" doesn't match the catalogue ("${t.area}")`);
+      if (t.tags.join() !== b.tags.join()) errors.push(`bite "${b.topicId}": tags don't match the catalogue`);
+      if (!b.preview && !b.lessonDate) errors.push(`bite "${b.topicId}" has no lessonDate; only previews may omit it`);
+      const words = b.text.trim().split(/\s+/).length;
+      if (!b.preview && (words < 45 || words > 100)) warnings.push(`bite "${b.topicId}" has ${words} words; about 70 is the target`);
+    }
+    console.log(`    ${doc.bites.length} bites (${doc.bites.filter((b) => !b.preview).length} from lessons, ${doc.bites.filter((b) => b.preview).length} previews)`);
+    return { errors, warnings };
+  }
   if (doc.kind === "changelog") {
     const errors = [];
     const key = (v) => v.split(".").map(Number).reduce((a, n) => a * 100000 + n, 0);
@@ -145,12 +167,14 @@ function semanticChecks(doc, file) {
     }
   };
 
+  const MAX_IMAGE_BYTES = 200 * 1024;
   const checkImages = (blocks, where) => {
     for (const b of blocks) {
-      if (b.type === "image" && !/^https?:\/\//.test(b.url)) {
-        const p = join(dirname(file), b.url);
-        if (!existsSync(p)) errors.push(`${where}: image file not found: ${b.url}`);
-      }
+      if (b.type !== "image") continue;
+      if (/^https?:\/\//.test(b.url)) { errors.push(`${where}: image "${b.url}" must be a file stored with the lesson, not a web address`); continue; }
+      const p = join(dirname(file), b.url);
+      if (!existsSync(p)) errors.push(`${where}: image file not found: ${b.url}`);
+      else if (statSync(p).size > MAX_IMAGE_BYTES) errors.push(`${where}: image ${b.url} is ${Math.round(statSync(p).size / 1024)} KB; the limit is ${MAX_IMAGE_BYTES / 1024} KB`);
     }
   };
 
@@ -174,23 +198,92 @@ function semanticChecks(doc, file) {
   }
 
   if (doc.kind === "daily-learn") {
-    if (!catalogue().has(doc.topic.id)) errors.push(`topic id "${doc.topic.id}" is not in content/topics.json`);
+    const topic = catalogue().get(doc.topic.id);
+    if (!topic) errors.push(`topic id "${doc.topic.id}" is not in content/topics.json`);
+    else {
+      if (topic.area !== doc.topic.area) errors.push(`topic area "${doc.topic.area}" doesn't match the catalogue ("${topic.area}")`);
+      if (topic.tags.join() !== doc.topic.tags.join()) errors.push(`topic tags don't match the catalogue (${topic.tags.join(", ")})`);
+    }
+    for (const id of doc.related) {
+      if (id === doc.topic.id) errors.push(`related lists the lesson's own topic "${id}"`);
+      else if (catalogue().size && !catalogue().has(id)) errors.push(`related topic "${id}" is not in the catalogue`);
+    }
+
+    // Page order: intro, lessons with one check in the middle, connections, quiz, summary, sources.
     const pages = doc.pages;
     const types = pages.map((p) => p.type);
     for (const d of duplicates(pages.map((p) => p.id))) errors.push(`duplicate page id "${d}"`);
-    if (types[0] !== "intro") errors.push(`first page must be "intro", got "${types[0]}"`);
-    if (types.at(-2) !== "summary") errors.push(`second-last page must be "summary", got "${types.at(-2)}"`);
-    if (types.at(-1) !== "sources") errors.push(`last page must be "sources", got "${types.at(-1)}"`);
-    types.slice(1, -2).forEach((t, i) => {
-      if (t !== "lesson") errors.push(`page ${i + 2} must be "lesson", got "${t}"`);
+    const tail = ["connections", "quiz", "summary", "sources"];
+    tail.forEach((t, k) => {
+      const at = types.length - tail.length + k;
+      if (types[at] !== t) errors.push(`page ${at + 1} must be "${t}", got "${types[at]}"`);
     });
-    if (!types.slice(1, -2).length) errors.push(`needs at least one "lesson" page`);
-    for (const p of pages) {
-      if (p.blocks) {
-        checkRefs(collectSourceIds(p.blocks), `page "${p.id}"`);
-        checkImages(p.blocks, `page "${p.id}"`);
-      }
+    if (types[0] !== "intro") errors.push(`first page must be "intro", got "${types[0]}"`);
+    const middle = types.slice(1, -tail.length);
+    middle.forEach((t, k) => { if (t !== "lesson" && t !== "check") errors.push(`page ${k + 2} must be "lesson" or "check", got "${t}"`); });
+    const lessonCount = middle.filter((t) => t === "lesson").length;
+    if (lessonCount < 4) errors.push(`needs at least 4 lesson pages, has ${lessonCount}`);
+    if (middle.filter((t) => t === "check").length !== 1) errors.push(`needs exactly one "check" page`);
+    else if (middle[0] === "check" || middle.at(-1) === "check") errors.push(`the "check" page must sit between lesson pages`);
+
+    // Questions: the answer must be one of the options.
+    const questions = pages.flatMap((p) => (p.type === "check" ? [p.question] : p.type === "quiz" ? p.questions : []));
+    for (const q of questions) {
+      if (q.answerIndex >= q.options.length) errors.push(`question "${q.prompt.slice(0, 40)}": answerIndex ${q.answerIndex} is not one of its ${q.options.length} options`);
+      checkRefs(q.sourceIds || [], `question "${q.prompt.slice(0, 40)}"`);
     }
+
+    // Connections point at real areas and topics.
+    for (const c of pages.find((p) => p.type === "connections")?.items ?? []) {
+      if (catalogueAreas.size && !catalogueAreas.has(c.area)) errors.push(`connection "${c.title}": unknown area "${c.area}"`);
+      if (c.topicId && catalogue().size && !catalogue().has(c.topicId)) errors.push(`connection "${c.title}": topic "${c.topicId}" is not in the catalogue`);
+    }
+
+    // Citations and images. Every paragraph must cite a source.
+    for (const p of pages) {
+      if (!p.blocks) continue;
+      checkRefs(collectSourceIds(p.blocks), `page "${p.id}"`);
+      checkImages(p.blocks, `page "${p.id}"`);
+      for (const b of p.blocks) if (b.type === "paragraph" && !b.sourceIds?.length) errors.push(`page "${p.id}": a paragraph has no source ("${b.text.slice(0, 40)}…")`);
+    }
+
+    // Sources: 3 to 6 is the target.
+    if (doc.sources.length < 3) errors.push(`needs at least 3 sources, has ${doc.sources.length}`);
+    else if (doc.sources.length > 6) warnings.push(`has ${doc.sources.length} sources; 3 to 6 is the target`);
+
+    // Length: about 6 to 7 minutes of reading (at about 215 words a minute).
+    const plain = (t) => String(t ?? "").replace(/\*\*?/g, "");
+    const count = (t) => (plain(t).trim().match(/\S+/g) || []).length;
+    const blockWords = (b) => {
+      switch (b.type) {
+        case "paragraph": case "callout": case "heading": case "quote": return count(b.text);
+        case "list": return b.items.reduce((n, i) => n + count(i), 0);
+        case "keyTerm": return count(b.term) + count(b.definition);
+        case "bigNumber": return count(b.value) + count(b.label);
+        case "timeline": return b.items.reduce((n, i) => n + count(i.when) + count(i.text), 0);
+        case "mythFact": return count(b.myth) + count(b.fact);
+        case "comparison": return count(b.leftTitle) + count(b.rightTitle) + b.rows.reduce((n, r) => n + count(r.label) + count(r.left) + count(r.right), 0);
+        case "image": return count(b.caption);
+        default: return 0;
+      }
+    };
+    const pageWords = (p) => {
+      if (p.blocks) return p.blocks.reduce((n, b) => n + blockWords(b), 0);
+      if (p.type === "connections") return count(p.intro) + p.items.reduce((n, c) => n + count(c.title) + count(c.why), 0);
+      return 0;
+    };
+    let reading = 0;
+    for (const p of pages) {
+      const w = pageWords(p);
+      reading += w;
+      if (w > 400) errors.push(`page "${p.id}" has ${w} words; the limit is 400`);
+      else if (w > 320) warnings.push(`page "${p.id}" has ${w} words; about 250 is the target`);
+    }
+    if (reading < 900 || reading > 2000) errors.push(`the lesson has ${reading} words of reading; it should be about 1,400 (6 to 7 minutes)`);
+    else if (reading < 1250 || reading > 1550) warnings.push(`the lesson has ${reading} words of reading; about 1,400 is the target`);
+    const minutes = Math.round(reading / 215 + 3);
+    if (Math.abs(minutes - doc.topic.estimatedMinutes) > 2) warnings.push(`estimatedMinutes is ${doc.topic.estimatedMinutes} but the length suggests about ${minutes}`);
+    console.log(`    ${reading} words of reading (about ${(reading / 215).toFixed(1)} min), ${questions.length} questions, ${doc.sources.length} sources`);
   }
 
   for (const id of sourceIds) {

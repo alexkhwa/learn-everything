@@ -70,6 +70,11 @@ function cites(ids, citeFor) {
   return links.length ? `<sup class="cite">${links.join(",")}</sup>` : "";
 }
 
+/** "Image: Title · Author · Licence", with links to the page and the licence. */
+export function creditLine(c) {
+  return `<a href="${esc(safeUrl(c.sourceUrl))}" target="_blank" rel="noopener">${esc(c.title)}</a> · ${esc(c.author)} · <a href="${esc(safeUrl(c.licenseUrl))}" target="_blank" rel="noopener">${esc(c.license)}</a>`;
+}
+
 /** Render a list of content blocks to HTML. Unknown block types are skipped. */
 export function renderBlocks(blocks, { citeFor, base } = {}) {
   return blocks
@@ -92,9 +97,18 @@ export function renderBlocks(blocks, { citeFor, base } = {}) {
           return `<blockquote class="b-quote">${inline(b.text)}<footer>${esc(b.attribution)}${c}</footer></blockquote>`;
         case "image": {
           const dims = b.width && b.height ? ` width="${b.width}" height="${b.height}"` : "";
-          const cap = [b.caption ? inline(b.caption) : "", b.credit ? `Credit: ${esc(b.credit)}` : ""].filter(Boolean).join(" ");
-          return `<figure class="b-image"><img src="${esc(safeUrl(b.url, base))}" alt="${esc(b.alt)}" loading="lazy"${dims}>${cap || c ? `<figcaption>${cap}${c}</figcaption>` : ""}</figure>`;
+          const cap = b.caption ? `<span class="img-caption">${inline(b.caption)}</span>` : "";
+          const credit = b.credit ? `<span class="img-credit">${creditLine(b.credit)}</span>` : "";
+          return `<figure class="b-image"><img src="${esc(safeUrl(b.url, base))}" alt="${esc(b.alt)}" loading="lazy"${dims}>${cap || credit || c ? `<figcaption>${cap}${credit}${c}</figcaption>` : ""}</figure>`;
         }
+        case "bigNumber":
+          return `<div class="b-bignum"><div class="num">${esc(b.value)}</div><div class="lab">${inline(b.label)}${c}</div></div>`;
+        case "timeline":
+          return `<ol class="b-timeline">${b.items.map((i) => `<li><span class="when">${esc(i.when)}</span><span class="what">${inline(i.text)}</span></li>`).join("")}</ol>${c ? `<p class="b-paragraph" style="margin-top:4px">${c}</p>` : ""}`;
+        case "mythFact":
+          return `<div class="b-mythfact"><div class="mf myth"><span class="mf-label">Myth</span>${inline(b.myth)}</div><div class="mf fact"><span class="mf-label">Fact</span>${inline(b.fact)}${c}</div></div>`;
+        case "comparison":
+          return `<div class="b-compare" role="table"><div class="cmp-head" role="row"><span></span><span role="columnheader">${esc(b.leftTitle)}</span><span role="columnheader">${esc(b.rightTitle)}</span></div>${b.rows.map((r) => `<div class="cmp-row" role="row"><span class="cmp-label" role="rowheader">${esc(r.label)}</span><span role="cell">${inline(r.left)}</span><span role="cell">${inline(r.right)}</span></div>`).join("")}${c ? `<div class="cmp-cite">${c}</div>` : ""}</div>`;
         default:
           return `<div class="unknown-block" data-type="${esc(b.type)}"></div>`;
       }

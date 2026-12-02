@@ -33,7 +33,7 @@ export function activeSource() {
 
 const invoke = () => window.__TAURI__?.core?.invoke;
 
-async function storeRead(key) {
+export async function storeRead(key) {
   const inv = invoke();
   if (inv) {
     try { return await inv("read_store", { key }); } catch { return null; }
@@ -41,7 +41,7 @@ async function storeRead(key) {
   try { return localStorage.getItem(`le:store:${key}`); } catch { return null; }
 }
 
-async function storeWrite(key, text) {
+export async function storeWrite(key, text) {
   const inv = invoke();
   if (inv) {
     try { await inv("write_store", { key, contents: text }); } catch {}
@@ -124,6 +124,7 @@ export function getManifest() {
       manifest,
       base: source.url,
       topicsUrl: manifest.topics ? new URL(manifest.topics, source.url).href : null,
+      bitesUrl: manifest.bites ? new URL(manifest.bites, source.url).href : null,
       origin,
       fetchedAt,
       source,
@@ -156,6 +157,11 @@ const FIELD = { "world-today": "worldToday", "daily-learn": "dailyLearn" };
  * it is never saved, and the saved copy or built-in day is used instead.
  * Full validation is tools/validate.mjs; this only guards against crashes.
  */
+function questionOk(q) {
+  return !!q && typeof q.prompt === "string" && Array.isArray(q.options) && q.options.length >= 2 &&
+    Number.isInteger(q.answerIndex) && q.answerIndex >= 0 && q.answerIndex < q.options.length && typeof q.explanation === "string";
+}
+
 function isUsableDay(kind, doc) {
   if (!doc || doc.kind !== kind || !Array.isArray(doc.sources)) return false;
   const blocksOk = (blocks) => Array.isArray(blocks) && blocks.every((b) => b && typeof b.type === "string");
@@ -168,7 +174,10 @@ function isUsableDay(kind, doc) {
     return !!(doc.topic && doc.topic.id && doc.topic.title) && Array.isArray(p) && p.length >= 4 &&
       p.every((page) => page && page.id && page.type && page.title) &&
       p.filter((page) => page.type === "intro" || page.type === "lesson").every((page) => blocksOk(page.blocks)) &&
-      p.filter((page) => page.type === "summary").every((page) => Array.isArray(page.keyPoints));
+      p.filter((page) => page.type === "summary").every((page) => Array.isArray(page.keyPoints)) &&
+      p.filter((page) => page.type === "check").every((page) => questionOk(page.question)) &&
+      p.filter((page) => page.type === "quiz").every((page) => Array.isArray(page.questions) && page.questions.length > 0 && page.questions.every(questionOk)) &&
+      p.filter((page) => page.type === "connections").every((page) => Array.isArray(page.items) && page.items.every((c) => c && c.area && c.title && c.why));
   }
   return false;
 }
@@ -189,7 +198,10 @@ export async function loadDay(kind, date = null) {
   if (info.origin === "bundled") return loadBundled(kind);
 
   const days = info.manifest.days;
-  const entry = days.find((d) => d.date === (date || info.manifest.latest)) || days.at(-1);
+  let entry = days.find((d) => d.date === (date || info.manifest.latest)) || days.at(-1);
+  // A day may have a lesson but no World Today (or the other way round):
+  // show the most recent day that has this kind of content.
+  if (!entry[FIELD[kind]]) entry = [...days].reverse().find((d) => d[FIELD[kind]]) || entry;
   const path = entry[FIELD[kind]];
   if (!path) throw new Error(`No ${kind} content for ${entry.date}`);
   const url = new URL(path, info.base);
@@ -236,6 +248,36 @@ export async function loadTopicsText() {
     if (saved) return saved;
   }
   return fetchText(new URL("content/topics.json", location.href).href);
+}
+
+// ---------- Bites ----------
+
+/** The pool of bites from the source, the saved copy, or the bundled copy. */
+export async function loadBitesText() {
+  const info = await getManifest();
+  if (info.bitesUrl && info.origin !== "bundled") {
+    if (info.origin === "network") {
+      try {
+        const text = await fetchText(info.bitesUrl);
+        JSON.parse(text);
+        await storeWrite("bites.json", text);
+        return text;
+      } catch {}
+    }
+    const saved = await storeRead("bites.json");
+    if (saved) return saved;
+  }
+  return fetchText(new URL("content/bites.json", location.href).href);
+}
+
+/** The list of bites (empty if none can be loaded). */
+export async function loadBites() {
+  try {
+    const doc = JSON.parse(await loadBitesText());
+    return Array.isArray(doc.bites) ? doc.bites.filter((b) => b && b.topicId && b.title && b.text && Array.isArray(b.tags)) : [];
+  } catch {
+    return [];
+  }
 }
 
 // ---------- Status for the UI ----------

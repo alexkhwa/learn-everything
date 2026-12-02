@@ -181,7 +181,11 @@
             "list",
             "keyTerm",
             "quote",
-            "image"
+            "image",
+            "bigNumber",
+            "timeline",
+            "mythFact",
+            "comparison"
           ]
         }
       },
@@ -268,6 +272,54 @@
           },
           "then": {
             "$ref": "#/$defs/imageBlock"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "bigNumber"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/bigNumberBlock"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "timeline"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/timelineBlock"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "mythFact"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/mythFactBlock"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "comparison"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/comparisonBlock"
           }
         }
       ]
@@ -428,14 +480,15 @@
       "required": [
         "type",
         "url",
-        "alt"
+        "alt",
+        "credit"
       ],
       "properties": {
         "type": {
           "const": "image"
         },
         "url": {
-          "description": "An https URL, or a path relative to the content file.",
+          "description": "A path relative to the day's folder (for example images/ridge.jpg). The file is stored in the content repository, resized to at most 200 KB.",
           "type": "string",
           "minLength": 1
         },
@@ -448,7 +501,7 @@
           "$ref": "#/$defs/inlineText"
         },
         "credit": {
-          "type": "string"
+          "$ref": "#/$defs/imageCredit"
         },
         "width": {
           "type": "integer",
@@ -457,6 +510,192 @@
         "height": {
           "type": "integer",
           "minimum": 1
+        },
+        "sourceIds": {
+          "$ref": "#/$defs/sourceIds"
+        }
+      }
+    },
+    "imageCredit": {
+      "description": "Where an image came from and the terms it can be used on. Required for every image. Only public domain, CC0, CC BY and CC BY-SA images are allowed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "author",
+        "license",
+        "licenseUrl",
+        "sourceUrl",
+        "retrievedAt"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The file's title, for example the Wikimedia Commons file name."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "license": {
+          "type": "string",
+          "pattern": "^(Public domain|CC0 1\\.0|CC BY (2\\.0|2\\.5|3\\.0|4\\.0)|CC BY-SA (2\\.0|2\\.5|3\\.0|4\\.0))$"
+        },
+        "licenseUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "The page the image was taken from."
+        },
+        "retrievedAt": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "bigNumberBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value",
+        "label"
+      ],
+      "properties": {
+        "type": {
+          "const": "bigNumber"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "label": {
+          "$ref": "#/$defs/inlineText"
+        },
+        "sourceIds": {
+          "$ref": "#/$defs/sourceIds"
+        }
+      }
+    },
+    "timelineBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "timeline"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "when",
+              "text"
+            ],
+            "properties": {
+              "when": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 30
+              },
+              "text": {
+                "$ref": "#/$defs/inlineText"
+              }
+            }
+          }
+        },
+        "sourceIds": {
+          "$ref": "#/$defs/sourceIds"
+        }
+      }
+    },
+    "mythFactBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "myth",
+        "fact"
+      ],
+      "properties": {
+        "type": {
+          "const": "mythFact"
+        },
+        "myth": {
+          "$ref": "#/$defs/inlineText"
+        },
+        "fact": {
+          "$ref": "#/$defs/inlineText"
+        },
+        "sourceIds": {
+          "$ref": "#/$defs/sourceIds"
+        }
+      }
+    },
+    "comparisonBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "leftTitle",
+        "rightTitle",
+        "rows"
+      ],
+      "properties": {
+        "type": {
+          "const": "comparison"
+        },
+        "leftTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "rightTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "left",
+              "right"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "left": {
+                "$ref": "#/$defs/inlineText"
+              },
+              "right": {
+                "$ref": "#/$defs/inlineText"
+              }
+            }
+          }
         },
         "sourceIds": {
           "$ref": "#/$defs/sourceIds"

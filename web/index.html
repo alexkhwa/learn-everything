@@ -37,6 +37,28 @@
         </a>
       </div>
 
+      <section class="discover" id="discover" aria-labelledby="discover-title">
+        <div class="discover-head">
+          <div>
+            <h2 id="discover-title">Explore more for you</h2>
+            <p class="discover-sub">Short teasers, picked from what you've enjoyed</p>
+          </div>
+          <div class="discover-tools">
+            <button type="button" class="icon-btn" id="discover-prev" aria-label="Previous topics" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="discover-next" aria-label="Next topics" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="btn-secondary refresh" id="discover-refresh" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L21 15"/><path d="M21 20v-5h-5"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+        <div class="discover-body" id="discover-body" aria-live="polite"></div>
+      </section>
+
       <p class="home-foot" id="content-status" role="status"></p>
       <p class="home-version" data-app-version></p>
     </div>
@@ -46,6 +68,8 @@
     import { loadContent, formatShortDate, localISODate, selectedDate, mountNav, showAppVersion, ICONS } from "./common.js";
     import { contentStatus } from "./sources.js";
     import { startClock } from "./clock.js";
+    import { mountDiscover } from "./discover.js";
+    import { loadCatalogue } from "./ratings.js";
 
     mountNav("home");
     showAppVersion();
@@ -85,6 +109,10 @@
         }
       } catch {}
     }).catch(() => {});
+
+    loadCatalogue().then((cat) =>
+      mountDiscover(document.getElementById("discover"), { areaNames: Object.fromEntries(Object.entries(cat.areas).map(([id, a]) => [id, a.name])) }),
+    ).catch((err) => console.error(err));
 
     contentStatus().then((s) => {
       const el = document.getElementById("content-status");

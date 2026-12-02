@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://learn-everything.local/schemas/bites.schema.json",
+  "title": "Learn Everything: bites",
+  "description": "The pool of bites behind the home page carousel. A bite is a short trailer card (about 70 words) for a topic. tools/update-bites.mjs builds the pool from published lessons; 'preview' bites are placeholders for topics whose lesson hasn't been written yet and carry only the topic's one-line hook.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "bites"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "bites"
+    },
+    "updatedAt": {
+      "$ref": "common.schema.json#/$defs/dateTime"
+    },
+    "bites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topicId",
+          "title",
+          "area",
+          "tags",
+          "text"
+        ],
+        "properties": {
+          "topicId": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "area": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "tags": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+            }
+          },
+          "text": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 600
+          },
+          "lessonDate": {
+            "description": "The day of the lesson this bite leads to; absent for previews.",
+            "$ref": "common.schema.json#/$defs/date"
+          },
+          "preview": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

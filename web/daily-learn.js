@@ -1,5 +1,7 @@
-import { loadContent, esc, inline, renderBlocks, renderSourceItem, sampleBanner, showError, carryDate } from "./common.js";
-import { getRating, rateTopic } from "./ratings.js";
+import { loadContent, esc, inline, renderBlocks, renderSourceItem, creditLine, sampleBanner, showError, carryDate } from "./common.js";
+import { getRating, rateTopic, loadCatalogue } from "./ratings.js";
+import { loadBites } from "./sources.js";
+import { saveQuizResult } from "./results.js";
 
 carryDate();
 
@@ -20,7 +22,11 @@ const state = {
   furthest: 0,    // highest page the user may open
   done: new Set(), // pages whose bottom has been reached
   completed: false,
+  answers: {},     // pageId -> picked option for each question (null if not yet answered)
 };
+const qView = {};  // quiz pageId -> the question on screen (not saved)
+let areaNames = {};          // area id -> display name, from the topic catalogue
+let lessonDates = new Map(); // topic id -> date of its lesson, from the bite pool
 let finished = false; // showing the completion screen
 let observer;
 
@@ -31,6 +37,7 @@ function save() {
       furthest: state.furthest,
       done: [...state.done],
       completed: state.completed,
+      answers: state.answers,
     }));
   } catch {}
 }
@@ -44,6 +51,7 @@ function restore() {
     state.current = Math.min(Math.max(0, s.current | 0), state.furthest);
     state.done = new Set((s.done || []).filter((i) => i >= 0 && i <= max));
     state.completed = !!s.completed;
+    if (s.answers && typeof s.answers === "object") state.answers = s.answers;
   } catch {}
 }
 
@@ -58,7 +66,11 @@ function citeFor(id) {
 }
 
 function kicker(page, i) {
-  const label = { intro: "Introduction", lesson: `Part ${i}`, summary: "Recap", sources: "Further reading" }[page.type] ?? "";
+  const sectionLabel = { scene: "Setting the scene", story: "The story", twist: "The twist", wider: "The wider picture" }[page.section];
+  const label = {
+    intro: "Introduction", lesson: sectionLabel ?? `Part ${i}`, check: "Quick question", quiz: "Quiz",
+    connections: "Connections", summary: "Recap", sources: "Further reading",
+  }[page.type] ?? "";
   if (page.type === "intro") {
     return `<div class="page-kicker">
       <span class="topic-chip">${esc(doc.topic.title)} · ${doc.topic.estimatedMinutes} min</span>
@@ -77,10 +89,22 @@ function renderPage(page, i) {
           <h3 class="terms-title">Key terms</h3>
           <div class="terms">${page.keyTerms.map((t) => `<dl class="b-keyterm"><dt>${esc(t.term)}</dt><dd>${inline(t.definition)}</dd></dl>`).join("")}</div>` : ""}`;
       break;
-    case "sources":
+    case "sources": {
+      const images = [...new Map(doc.pages.flatMap((p) => p.blocks ?? []).filter((b) => b.type === "image" && b.credit).map((b) => [b.url, b])).values()];
       body = `
         ${page.intro ? `<p class="b-paragraph" style="margin-bottom:22px">${inline(page.intro)}</p>` : ""}
-        <ol class="sources-list">${doc.sources.map((s) => renderSourceItem(s)).join("")}</ol>`;
+        <ol class="sources-list">${doc.sources.map((s) => renderSourceItem(s)).join("")}</ol>
+        ${images.length ? `<h3 class="terms-title">Image credits</h3><ul class="credits">${images.map((b) => `<li>${creditLine(b.credit)}</li>`).join("")}</ul>` : ""}`;
+      break;
+    }
+    case "check":
+    case "quiz":
+      body = `<div class="interactive" data-page="${esc(page.id)}">${renderInteractive(page)}</div>`;
+      break;
+    case "connections":
+      body = `
+        ${page.intro ? `<p class="b-paragraph" style="margin-bottom:22px">${inline(page.intro)}</p>` : ""}
+        <ul class="connections">${page.items.map(renderConnection).join("")}</ul>`;
       break;
     default: // intro, lesson, and any future block-based page type
       body = `<div class="blocks">${renderBlocks(page.blocks ?? [], { citeFor, base })}</div>
@@ -95,8 +119,131 @@ function renderPage(page, i) {
     </article>`;
 }
 
+// ---------- Questions: "Check yourself" and the end quiz ----------
+
+const isInteractive = (page) => page?.type === "check" || page?.type === "quiz";
+const questionsOf = (page) => (page.type === "check" ? [page.question] : page.questions);
+
+function answersFor(page) {
+  const a = state.answers[page.id];
+  const n = questionsOf(page).length;
+  return Array.isArray(a) && a.length === n ? a : Array(n).fill(null);
+}
+
+function renderQuestion(q, picked) {
+  const answered = picked != null;
+  const right = picked === q.answerIndex;
+  const cites = (q.sourceIds ?? []).map((id) => {
+    const n = sourceIndex().get(id);
+    return n ? `<sup class="cite"><a href="${esc(doc.sources[n - 1].url)}" target="_blank" rel="noopener" title="${esc(doc.sources[n - 1].title)}">${n}</a></sup>` : "";
+  }).join("");
+  return `
+    <div class="qz">
+      <p class="qz-prompt">${inline(q.prompt)}</p>
+      <div class="qz-options" role="group" aria-label="Answers">
+        ${q.options.map((o, i) => {
+          const cls = answered ? (i === q.answerIndex ? "correct" : i === picked ? "wrong" : "dim") : "";
+          return `<button type="button" class="qz-opt ${cls}" data-opt="${i}"${answered ? " disabled" : ""}><span class="qz-key">${"ABCD"[i]}</span><span class="qz-text">${esc(o)}</span>${answered && i === q.answerIndex ? `<span class="qz-mark" aria-label="Correct answer">✓</span>` : answered && i === picked ? `<span class="qz-mark" aria-label="Your answer">✗</span>` : ""}</button>`;
+        }).join("")}
+      </div>
+      ${answered ? `<div class="qz-explain ${right ? "right" : "wrong"}" role="status"><strong>${right ? "Correct!" : "Not quite."}</strong> ${inline(q.explanation)}${cites}</div>` : ""}
+    </div>`;
+}
+
+function quizScore(page) {
+  const answers = answersFor(page);
+  const qs = questionsOf(page);
+  return { score: qs.filter((q, i) => answers[i] === q.answerIndex).length, total: qs.length, complete: answers.every((a) => a != null) };
+}
+
+function renderInteractive(page) {
+  const qs = questionsOf(page);
+  const answers = answersFor(page);
+  if (page.type === "check") return renderQuestion(qs[0], answers[0]);
+  let v = qView[page.id];
+  if (v == null) {
+    v = answers.findIndex((a) => a == null);
+    qView[page.id] = v = v < 0 ? qs.length : v;
+  }
+  if (v >= qs.length) {
+    const { score, total } = quizScore(page);
+    const ratio = score / total;
+    const message = ratio === 1 ? "Perfect score!" : ratio >= 0.75 ? "Well done." : ratio >= 0.5 ? "A good start." : "Worth another look at the lesson.";
+    return `
+      <div class="qz-result">
+        <div class="qz-score"><b>${score}</b><span> out of ${total}</span></div>
+        <p class="qz-message">${message}</p>
+        <ol class="qz-review">${qs.map((q, i) => `<li class="${answers[i] === q.answerIndex ? "right" : "wrong"}"><span class="qz-mark">${answers[i] === q.answerIndex ? "✓" : "✗"}</span><span>${inline(q.prompt)}</span></li>`).join("")}</ol>
+        <button type="button" class="btn-secondary" data-retry>Try again</button>
+      </div>`;
+  }
+  return `
+    <div class="qz-progress">Question ${v + 1} of ${qs.length}</div>
+    ${renderQuestion(qs[v], answers[v])}
+    ${answers[v] != null ? `<button type="button" class="btn-primary qz-next" data-next>${v === qs.length - 1 ? "See my score" : "Next question"}</button>` : ""}`;
+}
+
+function refreshInteractive(page) {
+  const box = stage.querySelector(".interactive");
+  if (!box) return;
+  box.innerHTML = renderInteractive(page);
+  box.querySelector(".qz-explain, .qz-next")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function onStageClick(e) {
+  const page = doc.pages[state.current];
+  if (finished || !isInteractive(page)) return;
+  const opt = e.target.closest(".qz-opt[data-opt]");
+  if (opt) {
+    const qi = page.type === "check" ? 0 : qView[page.id];
+    const answers = answersFor(page);
+    if (qi == null || answers[qi] != null) return;
+    answers[qi] = Number(opt.dataset.opt);
+    state.answers[page.id] = answers;
+    save();
+    refreshInteractive(page);
+    // The page is complete once every question is answered.
+    if (answers.every((a) => a != null)) {
+      if (page.type === "quiz") {
+        const { score, total } = quizScore(page);
+        saveQuizResult(doc.topic.id, score, total).catch(() => {});
+      }
+      markBottomReached();
+    }
+    return;
+  }
+  if (e.target.closest("[data-next]")) {
+    qView[page.id] += 1;
+    refreshInteractive(page);
+    stage.querySelector(".qz-progress, .qz-result")?.scrollIntoView({ block: "nearest" });
+  } else if (e.target.closest("[data-retry]")) {
+    state.answers[page.id] = null;
+    qView[page.id] = 0;
+    save();
+    refreshInteractive(page);
+  }
+}
+stage.addEventListener("click", onStageClick);
+
+// ---------- Connections ----------
+
+function renderConnection(c) {
+  const date = c.topicId ? lessonDates.get(c.topicId) : null;
+  const inner = `
+    <span class="conn-area">${esc(areaNames[c.area] ?? c.area.replace(/-/g, " "))}</span>
+    <h3 class="conn-title">${esc(c.title)}</h3>
+    <p class="conn-why">${inline(c.why)}</p>
+    ${date ? `<span class="conn-go">Read the lesson →</span>` : c.topicId ? `<span class="conn-soon">Lesson coming soon</span>` : ""}`;
+  return date
+    ? `<li><a class="conn conn-link" href="daily-learn.html?date=${esc(date)}">${inner}</a></li>`
+    : `<li class="conn">${inner}</li>`;
+}
+
 function renderDone() {
   const lessonPages = doc.pages.filter((p) => p.type === "lesson").length;
+  const quiz = doc.pages.find((p) => p.type === "quiz");
+  const q = quiz ? quizScore(quiz) : null;
+  const thirdStat = q?.complete ? `<div class="stat"><b>${q.score}/${q.total}</b><span>quiz score</span></div>` : `<div class="stat"><b>${doc.sources.length}</b><span>sources</span></div>`;
   return `
     <div class="wrap done">
       <div class="done-badge">
@@ -107,7 +254,7 @@ function renderDone() {
       <div class="done-stats">
         <div class="stat"><b>${lessonPages}</b><span>lesson pages</span></div>
         <div class="stat"><b>${doc.topic.estimatedMinutes} min</b><span>reading</span></div>
-        <div class="stat"><b>${doc.sources.length}</b><span>sources</span></div>
+        ${thirdStat}
       </div>
       <div class="rate" role="group" aria-labelledby="rate-q">
         <p class="rate-q" id="rate-q">Did you enjoy this topic?</p>
@@ -199,7 +346,8 @@ function updateAction() {
   continueBtn.disabled = !unlocked;
   continueBtn.classList.toggle("red", last);
   continueBtn.textContent = last ? "Finish lesson" : state.current === 0 ? "Let's begin" : "Continue";
-  hint.innerHTML = unlocked ? keys : "Read to the end of the page to continue";
+  const page = doc.pages[state.current];
+  hint.innerHTML = unlocked ? keys : page.type === "check" ? "Pick an answer to continue" : page.type === "quiz" ? "Finish the quiz to continue" : "Read to the end of the page to continue";
   if (wasDisabled && unlocked) {
     continueBtn.classList.remove("unlocked");
     void continueBtn.offsetWidth;
@@ -219,6 +367,7 @@ function markBottomReached() {
 
 function show(direction) {
   observer?.disconnect();
+  if (!finished && isInteractive(doc.pages[state.current])) delete qView[doc.pages[state.current].id];
   stage.innerHTML = finished ? renderDone() : renderPage(doc.pages[state.current], state.current);
   const el = stage.firstElementChild;
   el.classList.add("dl-page");
@@ -232,7 +381,7 @@ function show(direction) {
       finished = false;
       go(0);
     });
-  } else {
+  } else if (!isInteractive(doc.pages[state.current])) {
     // The page counts as read once its end marker scrolls above the Continue bar.
     observer = new IntersectionObserver(
       (entries) => entries.some((e) => e.isIntersecting) && markBottomReached(),
@@ -277,6 +426,10 @@ backBtn.addEventListener("click", () => {
 document.addEventListener("keydown", (e) => {
   if (document.querySelector("dialog[open]")) return; // keys belong to the Settings window
   if (e.target.closest("a, button") && (e.key === "Enter" || e.key === " ")) return;
+  const next = stage.querySelector("[data-next]");
+  if ((e.key === "ArrowRight" || e.key === "Enter") && next) { next.click(); return; }
+  const optIndex = e.key.length === 1 ? "1234".indexOf(e.key) >= 0 ? "1234".indexOf(e.key) : "abcd".indexOf(e.key.toLowerCase()) : -1;
+  if (optIndex >= 0) { stage.querySelector(`.qz-opt[data-opt="${optIndex}"]:not(:disabled)`)?.click(); return; }
   if (e.key === "ArrowRight" || e.key === "Enter") continueBtn.click();
   if (e.key === "ArrowLeft") backBtn.click();
 });
@@ -299,6 +452,9 @@ window.addEventListener("scroll", () => {
 
 try {
   ({ doc, base } = await loadContent("daily-learn"));
+  const [catalogue, bites] = await Promise.all([loadCatalogue(), loadBites()]);
+  areaNames = Object.fromEntries(Object.entries(catalogue.areas).map(([id, a]) => [id, a.name]));
+  lessonDates = new Map(bites.filter((b) => b.lessonDate && b.topicId !== doc.topic.id).map((b) => [b.topicId, b.lessonDate]));
   storeKey = `le:learn:${doc.date}:${doc.topic.id}`;
   restore();
   buildProgress();

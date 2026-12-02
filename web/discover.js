@@ -1,0 +1,177 @@
+// The "Explore more for you" carousel on the home page.
+//
+// It shows a selection of "bites" (short trailer cards for topics) chosen from
+// the pool using the interests profile built from ratings (see ratings.js):
+//   - most picks are drawn from the topics whose tags you've liked,
+//   - about one in five is a surprise, so the profile keeps learning,
+//   - topics you've already read or rated are left out.
+// "Refresh" draws a new selection. Until you've read or rated something there
+// is nothing to go on, so the carousel says so instead of guessing.
+
+import { esc, inline } from "./common.js";
+import { loadBites } from "./sources.js";
+import { loadRatings, currentProfile, rateTopic } from "./ratings.js";
+
+const COUNT = 10;
+const SURPRISE_SHARE = 0.2;
+const SIGNAL_WEIGHT = 5; // how strongly liked tags pull a bite towards the front
+
+const THUMB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 18.2 21H7"/></svg>';
+
+/** Topic ids of lessons that have been completed on this device. */
+export function readTopicIds() {
+  const ids = new Set();
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key?.startsWith("le:learn:")) continue;
+      if (JSON.parse(localStorage.getItem(key) || "{}").completed) ids.add(key.split(":").slice(3).join(":"));
+    }
+  } catch {}
+  return ids;
+}
+
+/** How much the profile likes a bite: -1 (tags disliked) to +1 (tags liked). */
+export function biteScore(bite, profile) {
+  const tagScores = bite.tags.map((t) => profile?.tags?.[t]?.score ?? 0);
+  const tags = tagScores.reduce((a, b) => a + b, 0) / (tagScores.length || 1);
+  const area = profile?.areas?.[bite.area]?.score ?? 0;
+  return 0.8 * tags + 0.2 * area;
+}
+
+/**
+ * Choose up to `count` bites: mostly the best matches for the profile (picked
+ * with some randomness, so a refresh gives a different mix), plus surprises
+ * from the rest. `rng` returns a number in [0, 1).
+ */
+export function pickBites({ bites, profile, excluded = new Set(), count = COUNT, surpriseShare = SURPRISE_SHARE, rng = Math.random }) {
+  const pool = bites.filter((b) => !excluded.has(b.topicId));
+  if (!pool.length) return [];
+  const surprises = Math.min(Math.max(1, Math.round(count * surpriseShare)), Math.max(0, pool.length - 1));
+  const matches = Math.min(count - surprises, pool.length);
+
+  // Weighted random choice without replacement: better matches are likelier.
+  const remaining = pool.map((b) => ({ b, w: Math.exp(SIGNAL_WEIGHT * biteScore(b, profile)) }));
+  const chosen = [];
+  while (chosen.length < matches && remaining.length) {
+    let r = rng() * remaining.reduce((n, x) => n + x.w, 0);
+    let k = remaining.findIndex((x) => (r -= x.w) < 0);
+    if (k < 0) k = remaining.length - 1;
+    chosen.push(remaining.splice(k, 1)[0].b);
+  }
+  chosen.sort((a, b) => biteScore(b, profile) - biteScore(a, profile));
+
+  // Surprises: uniformly random from what's left, slotted evenly among the matches.
+  const extras = [];
+  for (let n = 0; n < surprises && remaining.length; n++) extras.push(remaining.splice(Math.floor(rng() * remaining.length), 1)[0].b);
+  const out = [...chosen];
+  extras.forEach((b, k) => out.splice(Math.min(out.length, Math.floor(((k + 1) * (out.length + extras.length)) / (extras.length + 1))), 0, b));
+  return out.slice(0, count);
+}
+
+// ---------- Rendering ----------
+
+function renderCard(b, areaNames) {
+  const area = areaNames[b.area] ?? b.area;
+  const link = b.lessonDate
+    ? `<a class="bite-go" href="daily-learn.html?date=${esc(b.lessonDate)}">Read the lesson <span aria-hidden="true">→</span></a>`
+    : `<span class="bite-soon">Preview · lesson coming soon</span>`;
+  return `
+    <article class="bite" data-topic="${esc(b.topicId)}">
+      <span class="bite-area">${esc(area)}</span>
+      <h3 class="bite-title">${esc(b.title)}</h3>
+      <p class="bite-text">${inline(b.text)}</p>
+      <div class="bite-foot">
+        ${link}
+        <span class="bite-rate" role="group" aria-label="Rate ${esc(b.title)}">
+          <button type="button" class="thumb thumb-up" data-rating="up" aria-pressed="false" aria-label="Thumbs up: more like this">${THUMB}</button>
+          <button type="button" class="thumb thumb-down" data-rating="down" aria-pressed="false" aria-label="Thumbs down: less like this">${THUMB}</button>
+        </span>
+      </div>
+    </article>`;
+}
+
+const EMPTY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>';
+
+function renderEmpty(kind) {
+  return kind === "nothing"
+    ? `<div class="discover-empty">
+         <span class="empty-icon">${EMPTY_ICON}</span>
+         <h3>Nothing here yet</h3>
+         <p>Get reading to explore more topics for you!</p>
+         <a class="btn-primary" href="daily-learn.html" data-keep-date>Start today's lesson</a>
+       </div>`
+    : `<div class="discover-empty">
+         <span class="empty-icon">${EMPTY_ICON}</span>
+         <h3>You're all caught up</h3>
+         <p>You've seen everything we have for now. New topics arrive every day.</p>
+       </div>`;
+}
+
+/** Fill the carousel section. `root` holds #discover-body and #discover-refresh. */
+export async function mountDiscover(root, { areaNames = {} } = {}) {
+  const body = root.querySelector("#discover-body");
+  const refresh = root.querySelector("#discover-refresh");
+  const prev = root.querySelector("#discover-prev");
+  const next = root.querySelector("#discover-next");
+
+  const [bites, ratings, { profile }] = await Promise.all([loadBites(), loadRatings(), currentProfile()]);
+  const read = readTopicIds();
+  const hasSignal = ratings.ratings.length > 0 || read.size > 0;
+
+  const draw = () => {
+    if (!hasSignal) {
+      body.innerHTML = renderEmpty("nothing");
+      root.dataset.state = "nothing";
+      refresh.hidden = true;
+      return;
+    }
+    const excluded = new Set([...read, ...ratings.ratings.map((r) => r.topicId)]);
+    const picks = pickBites({ bites, profile, excluded });
+    root.dataset.state = picks.length ? "cards" : "caught-up";
+    refresh.hidden = !picks.length;
+    body.innerHTML = picks.length ? `<div class="carousel" tabindex="0" aria-label="Topics for you">${picks.map((b) => renderCard(b, areaNames)).join("")}</div>` : renderEmpty("caught-up");
+    body.querySelector(".carousel")?.scrollTo({ left: 0 });
+    updateArrows();
+  };
+
+  const carousel = () => body.querySelector(".carousel");
+  function updateArrows() {
+    const c = carousel();
+    const show = !!c && c.scrollWidth > c.clientWidth + 4;
+    prev.hidden = next.hidden = !show;
+    if (show) {
+      prev.disabled = c.scrollLeft < 8;
+      next.disabled = c.scrollLeft + c.clientWidth >= c.scrollWidth - 8;
+    }
+  }
+  const step = (dir) => {
+    const c = carousel();
+    const card = c?.querySelector(".bite");
+    if (c && card) c.scrollBy({ left: dir * (card.getBoundingClientRect().width + 14), behavior: "smooth" });
+  };
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  body.addEventListener("scroll", updateArrows, { capture: true, passive: true });
+  window.addEventListener("resize", updateArrows);
+
+  refresh.addEventListener("click", () => {
+    body.classList.remove("refreshing");
+    void body.offsetWidth;
+    body.classList.add("refreshing");
+    draw();
+  });
+
+  // Thumbs on a card feed the same interests profile as the end of a lesson.
+  body.addEventListener("click", async (e) => {
+    const btn = e.target.closest(".bite .thumb");
+    if (!btn) return;
+    const card = btn.closest(".bite");
+    const pressed = btn.getAttribute("aria-pressed") === "true";
+    const rating = pressed ? null : btn.dataset.rating;
+    card.querySelectorAll(".thumb").forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.rating === rating)));
+    try { await rateTopic(card.dataset.topic, rating, "bite"); } catch (err) { console.error(err); }
+  });
+
+  draw();
+}

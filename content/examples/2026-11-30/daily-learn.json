@@ -3,17 +3,27 @@
   "kind": "daily-learn",
   "date": "2026-11-30",
   "edition": "global",
-  "generatedAt": "2026-11-30T05:00:00Z",
-  "generator": { "method": "manual", "reviewed": true },
+  "generatedAt": "2026-12-02T10:00:00Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
   "sample": true,
   "topic": {
     "id": "plate-tectonics",
     "title": "Plate Tectonics",
     "subtitle": "Why continents drift, mountains rise and the ground shakes",
-    "subject": "earth-science",
-    "tags": ["geology", "earthquakes", "volcanoes"],
+    "area": "science",
+    "tags": [
+      "earth_science",
+      "discovery",
+      "controversy",
+      "pioneers",
+      "natural_disasters"
+    ],
     "difficulty": "beginner",
-    "estimatedMinutes": 8
+    "estimatedMinutes": 9
   },
   "pages": [
     {
@@ -23,129 +33,415 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Right now, the continent you are sitting on is drifting. It moves only a few centimetres a year, about as fast as your fingernails grow, but over millions of years that is enough to open oceans and push up mountain ranges."
+          "text": "Here is a strange fact to begin with: while you read this, the ground under you is moving. Not by much, only a few centimetres a year, about as fast as your fingernails grow. But give it a hundred million years and that is enough to open oceans, raise the Himalayas and carry whole continents around the planet.",
+          "sourceIds": [
+            "usgs-dynamic-earth",
+            "natgeo-plate-tectonics"
+          ]
         },
         {
           "type": "paragraph",
-          "text": "The theory that explains this is called **plate tectonics**. It is one of the big ideas of modern science, and it ties together earthquakes, volcanoes, mountains and the shape of the continents.",
-          "sourceIds": ["usgs-dynamic-earth"]
+          "text": "That slow movement is called **plate tectonics**. It ties together earthquakes, volcanoes, mountain ranges and the shape of the world map. It also solves a puzzle that fooled scientists for decades: why the coastlines of South America and Africa look as if they were once a single piece.",
+          "sourceIds": [
+            "usgs-dynamic-earth",
+            "britannica-plate-tectonics"
+          ]
         },
         {
           "type": "callout",
           "tone": "blue",
           "label": "By the end",
-          "text": "You'll know what plates are, why they move, and what happens where they meet, including **why Iceland is slowly splitting in two**."
+          "text": "You'll know how the idea was laughed at, why it was finally accepted, and why a slow-moving rock matters to people on the far side of the world."
         }
       ]
     },
     {
-      "id": "layers",
+      "id": "scene",
       "type": "lesson",
-      "title": "Inside the Earth",
+      "section": "scene",
+      "title": "A world with a cracked shell",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "To understand plates, start with what the Earth is made of. It has layers, a bit like an onion: a thin **crust**, a thick **mantle**, and a metal **core** at the centre.",
-          "sourceIds": ["usgs-dynamic-earth"]
+          "text": "To see why the plates move, start with what the Earth is made of. Under a thin crust of rock lies the mantle, a thick layer of hot rock almost 3,000 kilometres deep, and below that a core made mostly of metal.",
+          "sourceIds": [
+            "usgs-dynamic-earth",
+            "britannica-plate-tectonics"
+          ]
         },
         {
           "type": "image",
-          "url": "earth-layers.svg",
+          "url": "images/earth-layers.svg",
           "alt": "Cross-section of the Earth showing the crust, mantle, liquid outer core and solid inner core",
           "caption": "Layer thicknesses are approximate and not to scale.",
           "width": 640,
-          "height": 360
+          "height": 360,
+          "credit": {
+            "title": "earth-layers.svg",
+            "author": "Learn Everything",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sourceUrl": "https://github.com/alexkhwa/learn-everything-content-public/blob/main/days/2026-11-30/images/earth-layers.svg",
+            "retrievedAt": "2026-12-02"
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "The crust and the very top of the mantle together form a rigid outer shell called the **lithosphere**. It is not one piece. It is cracked into seven or eight large plates and many smaller ones, 15 to 20 in all, fitted together like a broken eggshell.",
+          "sourceIds": [
+            "usgs-dynamic-earth",
+            "natgeo-plate-tectonics"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Beneath it, the **asthenosphere** is hotter and softer. It is still solid rock, but over millions of years it can flow very slowly, rather like thick tar. The plates ride on top of it.",
+          "sourceIds": [
+            "britannica-plate-tectonics"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "What pushes the plates around? Heat from deep inside the Earth keeps the mantle slowly churning, and the weight of cold, heavy ocean floor sinking back into the mantle drags the rest of the plate along behind it. Scientists still debate how much each force matters.",
+          "sourceIds": [
+            "britannica-plate-tectonics",
+            "wikipedia-plate-tectonics"
+          ]
         },
         {
           "type": "keyTerm",
           "term": "Lithosphere",
-          "definition": "The rigid outer shell of the Earth: the crust plus the very top of the mantle. It is this shell that is broken into plates.",
-          "sourceIds": ["britannica-plate-tectonics"]
-        },
-        {
-          "type": "keyTerm",
-          "term": "Asthenosphere",
-          "definition": "A hotter, softer layer of the upper mantle just below the lithosphere. It is solid rock, but it can flow very slowly, which lets the plates above it move.",
-          "sourceIds": ["britannica-plate-tectonics"]
+          "definition": "The rigid outer shell of the Earth, made of the crust and the top of the mantle. It is broken into plates.",
+          "sourceIds": [
+            "britannica-plate-tectonics"
+          ]
         }
       ]
     },
     {
-      "id": "plates",
+      "id": "story-1",
       "type": "lesson",
-      "title": "A cracked shell",
+      "section": "story",
+      "title": "The man with the wrong idea",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The lithosphere is not one solid piece. It is broken into about **15 major plates** and many smaller ones, fitted together like a cracked eggshell.",
-          "sourceIds": ["natgeo-plate-tectonics"]
+          "text": "In 1912 a German meteorologist called Alfred Wegener told a scientific meeting that the continents had once been joined together, then drifted apart. He named the giant supercontinent **Pangaea**, meaning \"all lands\". He published the idea in a book in 1915 and kept arguing for it for the rest of his life.",
+          "sourceIds": [
+            "wikipedia-alfred-wegener"
+          ]
         },
         {
           "type": "paragraph",
-          "text": "Plates carry both continents and ocean floor. The Pacific Plate is almost entirely ocean, while the North American Plate carries a continent and half of the Atlantic sea floor.",
-          "sourceIds": ["usgs-dynamic-earth"]
+          "text": "He had good evidence. South America and Africa fit together like jigsaw pieces. Fossils of the same freshwater reptile turn up on both sides of the Atlantic. Mountain ranges and rock layers line up across oceans, and traces of ancient glaciers appear in places that are now tropical.",
+          "sourceIds": [
+            "wikipedia-alfred-wegener",
+            "britannica-plate-tectonics"
+          ]
         },
         {
-          "type": "heading",
-          "text": "Why do they move?"
+          "type": "bigNumber",
+          "value": "2–10 cm",
+          "label": "a year: how fast the plates move, depending on the plate. A fingernail grows around 3 cm a year.",
+          "sourceIds": [
+            "usgs-dynamic-earth",
+            "natgeo-plate-tectonics"
+          ]
         },
         {
           "type": "paragraph",
-          "text": "Heat from deep inside the Earth keeps the mantle slowly churning. Plates are also pulled along by their own weight: where old, cold, dense ocean floor sinks back into the mantle, it drags the rest of the plate behind it. Scientists call this **slab pull**, and think it is one of the strongest forces involved.",
-          "sourceIds": ["britannica-plate-tectonics", "wikipedia-plate-tectonics"]
+          "text": "Most geologists rejected the idea. Wegener could show that the continents had moved, but not how. Nobody could imagine a force strong enough to push continents through solid ocean floor, and critics pointed out that he was a weather scientist, not a geologist.",
+          "sourceIds": [
+            "wikipedia-alfred-wegener"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "He died on an expedition to Greenland in 1930, still without an answer. The answer would come from the bottom of the sea.",
+          "sourceIds": [
+            "wikipedia-alfred-wegener"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "section": "story",
+      "title": "Proof from the sea floor",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After the Second World War, ships began mapping the ocean floor. The American scientist Marie Tharp turned depth readings into a map and noticed a long mountain range running down the middle of the Atlantic, with a deep valley along its crest. It looked like a crack where the Earth was pulling apart.",
+          "sourceIds": [
+            "wikipedia-plate-tectonics"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In the early 1960s the geologist Harry Hess suggested that molten rock rises at the ridge, hardens into new sea floor and pushes the older floor outwards on both sides. The ocean floor was moving like a very slow conveyor belt. This is called **seafloor spreading**.",
+          "sourceIds": [
+            "wikipedia-plate-tectonics",
+            "britannica-plate-tectonics"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "There is a catch. The Earth is not growing, so if new sea floor is made at the ridges, old sea floor must disappear somewhere else. It does, at deep ocean trenches, where one plate dives beneath another and sinks back into the mantle. This is called **subduction**, and it recycles the ocean floor every 200 million years or so.",
+          "sourceIds": [
+            "usgs-dynamic-earth",
+            "britannica-plate-tectonics"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "1912",
+              "text": "Wegener proposes that the continents drift"
+            },
+            {
+              "when": "1950s",
+              "text": "Tharp and her colleagues map the mid-ocean ridge"
+            },
+            {
+              "when": "1962",
+              "text": "Hess describes seafloor spreading"
+            },
+            {
+              "when": "1963",
+              "text": "Magnetic stripes in sea-floor rock back it up"
+            },
+            {
+              "when": "Late 1960s",
+              "text": "Plate tectonics is widely accepted"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-plate-tectonics"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The proof was in the rock itself. Magnetic minerals in new volcanic rock line up with Earth's magnetic field as it cools, and that field has flipped many times. Surveys found matching stripes of rock, in the same pattern, on either side of the ridge. By the late 1960s, the idea Wegener was mocked for had become the foundation of modern geology.",
+          "sourceIds": [
+            "britannica-plate-tectonics",
+            "wikipedia-plate-tectonics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "Why did most geologists reject Wegener's idea at first?",
+        "options": [
+          "His fossil evidence was proved false",
+          "He couldn't explain what force could move the continents",
+          "The coastlines turned out not to fit together",
+          "He had never seen the Atlantic Ocean"
+        ],
+        "answerIndex": 1,
+        "explanation": "He had real evidence that the continents had moved, but no convincing explanation of how. That explanation, seafloor spreading, arrived about fifty years later.",
+        "sourceIds": [
+          "wikipedia-alfred-wegener"
+        ]
+      }
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "section": "twist",
+      "title": "What everyone gets wrong",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "The plates float on a sea of molten rock.",
+          "fact": "The mantle is solid rock that flows, but only over millions of years, a bit like a glacier. Melted rock is found only in small pockets, and the liquid outer core is metal, far below.",
+          "sourceIds": [
+            "usgs-dynamic-earth",
+            "britannica-plate-tectonics"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The movement is slow, but it is not smooth. Plates lock together where they meet, pressure builds for decades or centuries, and then they slip in seconds. That sudden release is an earthquake.",
+          "sourceIds": [
+            "usgs-dynamic-earth"
+          ]
+        },
+        {
+          "type": "comparison",
+          "leftTitle": "Pulling apart",
+          "rightTitle": "Pushing together",
+          "rows": [
+            {
+              "label": "What happens",
+              "left": "New crust forms as hot rock rises and cools",
+              "right": "One plate dives under the other, or both crumple upwards"
+            },
+            {
+              "label": "Example",
+              "left": "Iceland and the Mid-Atlantic Ridge",
+              "right": "The Himalayas and the Andes"
+            },
+            {
+              "label": "What you see",
+              "left": "Rift valleys and volcanoes",
+              "right": "Mountains, deep ocean trenches and volcanoes"
+            }
+          ],
+          "sourceIds": [
+            "usgs-dynamic-earth",
+            "natgeo-plate-tectonics"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The movement never stops. India is still pushing north into Asia at around five centimetres a year, which is why the Himalayas are still rising and why earthquakes still shake the region.",
+          "sourceIds": [
+            "usgs-dynamic-earth"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A third kind of boundary slides sideways. California's San Andreas Fault is the famous example, where the Pacific and North American plates grind past each other.",
+          "sourceIds": [
+            "usgs-dynamic-earth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "section": "wider",
+      "title": "Why it matters beyond the rocks",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The edges of the plates are where most of the world's danger is concentrated. About 90 per cent of earthquakes, and roughly three-quarters of active volcanoes, lie along the Ring of Fire, the belt around the Pacific. In December 2004 a huge earthquake off Sumatra, where one plate dives under another, set off a tsunami that killed about 230,000 people in 14 countries.",
+          "sourceIds": [
+            "natgeo-plate-tectonics",
+            "wikipedia-2004-indian-ocean-earthquake"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Understanding plates changed how the world prepares. It is the reason there are tsunami warning systems across the Indian Ocean, which were built after 2004, and building codes in earthquake zones, and maps of where the danger is greatest.",
+          "sourceIds": [
+            "wikipedia-2004-indian-ocean-earthquake",
+            "usgs-dynamic-earth"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The same movements also made the world we live on. Colliding plates raised the Himalayas, which help shape the Asian monsoon that waters the farmland of billions of people. Rising molten rock carries metals up into mines, and in Iceland hot rock near the surface heats most homes. Over hundreds of millions of years, volcanoes and moving plates also help recycle carbon, which keeps the climate in balance.",
+          "sourceIds": [
+            "usgs-dynamic-earth"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The story isn't finished. The plates are still moving, and some models suggest that in a couple of hundred million years the continents will gather into a new supercontinent. No human will see it, but it is the same slow process that scattered Pangaea.",
+          "sourceIds": [
+            "wikipedia-plate-tectonics"
+          ]
         },
         {
           "type": "callout",
           "tone": "blue",
-          "label": "Did you know?",
-          "text": "In 1912 Alfred Wegener argued that the continents had once been joined in a supercontinent he called **Pangaea**. Most geologists rejected the idea for decades, because he could not explain what moved them.",
-          "sourceIds": ["usgs-dynamic-earth"]
+          "label": "Why it matters",
+          "text": "Earth is the only planet we know of with active plate tectonics, and some scientists think it is one of the reasons the planet has stayed good for life.",
+          "sourceIds": [
+            "wikipedia-plate-tectonics"
+          ]
         }
       ]
     },
     {
-      "id": "boundaries",
-      "type": "lesson",
-      "title": "Where plates meet",
-      "blocks": [
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "Plate tectonics reaches far beyond geology. Here are three places it turns up in other areas of knowledge.",
+      "items": [
         {
-          "type": "paragraph",
-          "text": "Most of the action happens at the edges, called **plate boundaries**. There are three main kinds.",
-          "sourceIds": ["usgs-dynamic-earth"]
+          "area": "disasters",
+          "title": "Fukushima",
+          "why": "The 2011 earthquake and tsunami that struck the nuclear plant began where one plate slides under another off Japan.",
+          "topicId": "fukushima-disaster"
         },
         {
-          "type": "heading",
-          "text": "1. Divergent: pulling apart"
+          "area": "history",
+          "title": "The Year Without a Summer",
+          "why": "The 1815 eruption of Tambora, a volcano on a plate boundary in Indonesia, cooled the whole planet and caused famine.",
+          "topicId": "year-without-a-summer"
         },
         {
-          "type": "paragraph",
-          "text": "Plates move away from each other and molten rock rises to fill the gap, creating new crust. The Mid-Atlantic Ridge runs right through **Iceland**, which is why the island is slowly being pulled in two.",
-          "sourceIds": ["usgs-dynamic-earth"]
+          "area": "economics",
+          "title": "The silver of Potosí",
+          "why": "The silver that funded an empire sits in rock formed by volcanic activity linked to the plate collision that built the Andes.",
+          "topicId": "potosi-silver"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "What kind of plate boundary is the Mid-Atlantic Ridge?",
+          "options": [
+            "Plates pulling apart",
+            "Plates pushing together",
+            "Plates sliding sideways"
+          ],
+          "answerIndex": 0,
+          "explanation": "At the ridge the plates pull apart and new crust forms, which is why Iceland is slowly splitting in two.",
+          "sourceIds": [
+            "usgs-dynamic-earth"
+          ]
         },
         {
-          "type": "heading",
-          "text": "2. Convergent: pushing together"
+          "prompt": "True or false: the plates float on a sea of molten rock.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "The mantle is solid rock that flows very slowly. Melted rock is found only in small pockets.",
+          "sourceIds": [
+            "britannica-plate-tectonics"
+          ]
         },
         {
-          "type": "paragraph",
-          "text": "When plates collide, one may slide beneath the other in a process called **subduction**, forming deep ocean trenches and chains of volcanoes. When two continents collide, neither sinks easily, so the crust crumples upward. That is how the Himalayas formed.",
-          "sourceIds": ["natgeo-plate-tectonics"]
+          "prompt": "Which came first?",
+          "options": [
+            "Wegener's idea of drifting continents",
+            "The discovery of magnetic stripes on the sea floor"
+          ],
+          "answerIndex": 0,
+          "explanation": "Wegener proposed it in 1912. The magnetic stripes were found in 1963, about half a century later.",
+          "sourceIds": [
+            "wikipedia-plate-tectonics"
+          ]
         },
         {
-          "type": "heading",
-          "text": "3. Transform: sliding past"
-        },
-        {
-          "type": "paragraph",
-          "text": "Plates grind sideways past each other. They tend to lock, build up strain and then slip suddenly, causing earthquakes. California's **San Andreas Fault** is a famous example.",
-          "sourceIds": ["usgs-dynamic-earth"]
-        },
-        {
-          "type": "callout",
-          "tone": "red",
-          "label": "Ring of Fire",
-          "text": "Most of the world's earthquakes and active volcanoes lie along the edges of the Pacific Plate, a horseshoe-shaped zone known as the Ring of Fire.",
-          "sourceIds": ["natgeo-plate-tectonics"]
+          "prompt": "Roughly how fast do the plates move?",
+          "options": [
+            "About as fast as fingernails grow",
+            "About a metre a day",
+            "About a kilometre a year",
+            "Too slowly ever to be measured"
+          ],
+          "answerIndex": 0,
+          "explanation": "Typically a few centimetres a year, and modern satellites can measure it.",
+          "sourceIds": [
+            "natgeo-plate-tectonics"
+          ]
         }
       ]
     },
@@ -154,26 +450,51 @@
       "type": "summary",
       "title": "Summary sheet",
       "keyPoints": [
-        "The Earth's rigid outer shell, the **lithosphere**, is broken into about 15 major plates and many smaller ones.",
-        "Plates ride on the softer **asthenosphere** and move a few centimetres a year.",
-        "They are driven by heat in the mantle and by **slab pull**, as dense ocean floor sinks back into the mantle.",
-        "**Divergent** boundaries pull apart and create new crust, as in Iceland.",
-        "**Convergent** boundaries push together, forming trenches, volcanoes and mountains such as the Himalayas.",
-        "**Transform** boundaries slide past each other and cause earthquakes, as along the San Andreas Fault."
+        "The Earth's rigid outer shell, the **lithosphere**, is cracked into seven or eight large plates and many smaller ones.",
+        "The plates ride on the softer **asthenosphere** and move a few centimetres a year, about as fast as fingernails grow.",
+        "**Wegener** proposed drifting continents in 1912 and was rejected because he couldn't explain how they moved.",
+        "**Seafloor spreading** and magnetic stripes in the 1960s supplied the proof.",
+        "Plates pull apart, push together or slide past each other, and most earthquakes and volcanoes happen at those edges.",
+        "The same movements shape tsunami warnings, mountains, the monsoon, mineral wealth and possibly life itself."
       ],
       "keyTerms": [
-        { "term": "Lithosphere", "definition": "The rigid crust and uppermost mantle, broken into plates." },
-        { "term": "Asthenosphere", "definition": "The soft, slowly flowing layer beneath the plates." },
-        { "term": "Subduction", "definition": "One plate sinking beneath another at a convergent boundary." },
-        { "term": "Pangaea", "definition": "The supercontinent that existed about 300 to 200 million years ago." }
+        {
+          "term": "Lithosphere",
+          "definition": "The rigid crust and uppermost mantle, broken into plates."
+        },
+        {
+          "term": "Asthenosphere",
+          "definition": "The soft, slowly flowing layer beneath the plates."
+        },
+        {
+          "term": "Pangaea",
+          "definition": "The supercontinent that existed about 300 to 200 million years ago."
+        },
+        {
+          "term": "Seafloor spreading",
+          "definition": "New sea floor forming at mid-ocean ridges and moving outwards."
+        }
       ]
     },
     {
       "id": "sources",
       "type": "sources",
       "title": "Sources",
-      "intro": "This lesson was put together from these references. Each is worth reading if you want to go deeper."
+      "intro": "This lesson was put together from these references. Credits for the images are listed below them."
     }
+  ],
+  "bite": {
+    "text": "The ground beneath you is moving, about as fast as your fingernails grow. A weather scientist who suggested it in 1912 was laughed at, and the proof came from the bottom of the sea fifty years later. Plate tectonics explains earthquakes, mountains and why South America and Africa fit together, and it shaped everything from tsunami warnings to the monsoon that feeds billions of people."
+  },
+  "related": [
+    "fukushima-disaster",
+    "year-without-a-summer",
+    "potosi-silver",
+    "chicxulub-impact"
+  ],
+  "reviewNotes": [
+    "Sample lesson written from general knowledge to test the lesson format. Facts and source links have not been checked against the pages themselves.",
+    "The only image is a diagram made for this project (CC0). Real lessons will use Wikimedia Commons images with credits."
   ],
   "sources": [
     {
@@ -200,6 +521,18 @@
       "title": "Plate tectonics",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Plate_tectonics"
+    },
+    {
+      "id": "wikipedia-alfred-wegener",
+      "title": "Alfred Wegener",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alfred_Wegener"
+    },
+    {
+      "id": "wikipedia-2004-indian-ocean-earthquake",
+      "title": "2004 Indian Ocean earthquake and tsunami",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami"
     }
   ]
 }

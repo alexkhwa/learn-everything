@@ -94,7 +94,7 @@ export async function getRating(topicId) {
 }
 
 /** Rate a topic "up" or "down", or pass null to remove the rating. */
-export async function rateTopic(topicId, rating) {
+export async function rateTopic(topicId, rating, via = "lesson") {
   const [doc, cat] = await Promise.all([loadRatings(), loadCatalogue()]);
   doc.ratings = doc.ratings.filter((r) => r.topicId !== topicId);
   if (rating === "up" || rating === "down") {
@@ -102,6 +102,7 @@ export async function rateTopic(topicId, rating) {
     doc.ratings.push({
       topicId,
       rating,
+      via,
       ratedAt: new Date().toISOString(),
       area: t.area ?? null,
       level: t.level ?? null,

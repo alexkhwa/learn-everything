@@ -2,26 +2,92 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://learn-everything.local/schemas/daily-learn.schema.json",
   "title": "Learn Everything: Daily Learn",
-  "description": "One day's lesson: an intro page, one or more lesson pages, a summary sheet and a sources page, in that order.",
-  "allOf": [{ "$ref": "common.schema.json#/$defs/envelope" }],
+  "description": "One day's lesson. Pages in order: intro; lesson pages (with one 'check yourself' question in the middle); connections; quiz; summary; sources. About 6-7 minutes of reading and 2-3 minutes of questions. Order and length are checked by tools/validate.mjs; the daily writing instructions (pipeline/DAILY_LEARN.md) are still to be written.",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
   "type": "object",
   "unevaluatedProperties": false,
-  "required": ["topic", "pages"],
+  "required": [
+    "topic",
+    "pages",
+    "bite",
+    "related"
+  ],
   "properties": {
-    "kind": { "const": "daily-learn" },
-    "topic": { "$ref": "#/$defs/topic" },
+    "kind": {
+      "const": "daily-learn"
+    },
+    "topic": {
+      "$ref": "#/$defs/topic"
+    },
     "pages": {
-      "description": "Order is checked by tools/validate.mjs: intro first, summary second-last, sources last, lesson pages in between.",
+      "description": "Order is checked by tools/validate.mjs.",
       "type": "array",
-      "minItems": 4,
-      "maxItems": 12,
-      "prefixItems": [{ "$ref": "#/$defs/introPage" }],
+      "minItems": 8,
+      "maxItems": 14,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/introPage"
+        }
+      ],
       "items": {
         "oneOf": [
-          { "$ref": "#/$defs/lessonPage" },
-          { "$ref": "#/$defs/summaryPage" },
-          { "$ref": "#/$defs/sourcesPage" }
+          {
+            "$ref": "#/$defs/lessonPage"
+          },
+          {
+            "$ref": "#/$defs/checkPage"
+          },
+          {
+            "$ref": "#/$defs/connectionsPage"
+          },
+          {
+            "$ref": "#/$defs/quizPage"
+          },
+          {
+            "$ref": "#/$defs/summaryPage"
+          },
+          {
+            "$ref": "#/$defs/sourcesPage"
+          }
         ]
+      }
+    },
+    "bite": {
+      "description": "A trailer for the lesson, shown on a card in the home page carousel: about 70 words that make someone want to read the lesson.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 120,
+          "maxLength": 600
+        }
+      }
+    },
+    "related": {
+      "description": "2 to 4 ids of other topics in the catalogue that this lesson links to.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "reviewNotes": {
+      "description": "Notes for the person reviewing the lesson: anything disputed or legendary, and why each image was chosen.",
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "maxLength": 400
       }
     }
   },
@@ -29,80 +95,311 @@
     "topic": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "title", "subject", "estimatedMinutes"],
+      "required": [
+        "id",
+        "title",
+        "area",
+        "tags",
+        "estimatedMinutes"
+      ],
       "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/id" },
-        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
-        "subtitle": { "type": "string", "maxLength": 140 },
-        "subject": { "$ref": "common.schema.json#/$defs/id" },
-        "tags": {
-          "type": "array",
-          "items": { "$ref": "common.schema.json#/$defs/id" },
-          "uniqueItems": true
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
         },
-        "difficulty": { "enum": ["beginner", "intermediate", "advanced"] },
-        "estimatedMinutes": { "type": "integer", "minimum": 1, "maximum": 60 }
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "subject": {
+          "type": "string"
+        },
+        "tags": {
+          "description": "Copied from the topic catalogue (exactly five tags).",
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+          }
+        },
+        "difficulty": {
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ]
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "area": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
       }
     },
     "pageBase": {
       "type": "object",
-      "required": ["id", "type", "title"],
+      "required": [
+        "id",
+        "type",
+        "title"
+      ],
       "properties": {
-        "id": { "$ref": "common.schema.json#/$defs/id" },
-        "title": { "type": "string", "minLength": 1, "maxLength": 100 }
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
       }
     },
     "blocks": {
       "type": "array",
-      "items": { "$ref": "common.schema.json#/$defs/block" },
+      "items": {
+        "$ref": "common.schema.json#/$defs/block"
+      },
       "minItems": 1,
       "maxItems": 20
     },
     "introPage": {
-      "allOf": [{ "$ref": "#/$defs/pageBase" }],
+      "allOf": [
+        {
+          "$ref": "#/$defs/pageBase"
+        }
+      ],
       "unevaluatedProperties": false,
-      "required": ["blocks"],
+      "required": [
+        "blocks"
+      ],
       "properties": {
-        "type": { "const": "intro" },
-        "blocks": { "$ref": "#/$defs/blocks" }
+        "type": {
+          "const": "intro"
+        },
+        "blocks": {
+          "$ref": "#/$defs/blocks"
+        }
       }
     },
     "lessonPage": {
       "description": "Middle page. Its format is still being designed, so for now it is a titled list of blocks.",
-      "allOf": [{ "$ref": "#/$defs/pageBase" }],
+      "allOf": [
+        {
+          "$ref": "#/$defs/pageBase"
+        }
+      ],
       "unevaluatedProperties": false,
-      "required": ["blocks"],
+      "required": [
+        "blocks"
+      ],
       "properties": {
-        "type": { "const": "lesson" },
-        "blocks": { "$ref": "#/$defs/blocks" }
+        "type": {
+          "const": "lesson"
+        },
+        "blocks": {
+          "$ref": "#/$defs/blocks"
+        },
+        "section": {
+          "description": "Which part of the story this page is, used for its label.",
+          "enum": [
+            "scene",
+            "story",
+            "twist",
+            "wider"
+          ]
+        }
       }
     },
     "summaryPage": {
-      "allOf": [{ "$ref": "#/$defs/pageBase" }],
+      "allOf": [
+        {
+          "$ref": "#/$defs/pageBase"
+        }
+      ],
       "unevaluatedProperties": false,
-      "required": ["keyPoints"],
+      "required": [
+        "keyPoints"
+      ],
       "properties": {
-        "type": { "const": "summary" },
+        "type": {
+          "const": "summary"
+        },
         "keyPoints": {
           "type": "array",
-          "items": { "$ref": "common.schema.json#/$defs/inlineText" },
+          "items": {
+            "$ref": "common.schema.json#/$defs/inlineText"
+          },
           "minItems": 2,
           "maxItems": 10
         },
         "keyTerms": {
           "type": "array",
-          "items": { "$ref": "common.schema.json#/$defs/keyTerm" },
+          "items": {
+            "$ref": "common.schema.json#/$defs/keyTerm"
+          },
           "maxItems": 12
         }
       }
     },
     "sourcesPage": {
       "description": "Has no data of its own: the app lists the file's top-level 'sources'.",
-      "allOf": [{ "$ref": "#/$defs/pageBase" }],
+      "allOf": [
+        {
+          "$ref": "#/$defs/pageBase"
+        }
+      ],
       "unevaluatedProperties": false,
       "properties": {
-        "type": { "const": "sources" },
-        "intro": { "$ref": "common.schema.json#/$defs/inlineText" }
+        "type": {
+          "const": "sources"
+        },
+        "intro": {
+          "$ref": "common.schema.json#/$defs/inlineText"
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prompt",
+        "options",
+        "answerIndex",
+        "explanation"
+      ],
+      "properties": {
+        "prompt": {
+          "$ref": "common.schema.json#/$defs/inlineText"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          }
+        },
+        "answerIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "explanation": {
+          "description": "Shown after answering, whether the answer was right or wrong. One or two sentences.",
+          "$ref": "common.schema.json#/$defs/inlineText"
+        },
+        "sourceIds": {
+          "$ref": "common.schema.json#/$defs/sourceIds"
+        }
+      }
+    },
+    "checkPage": {
+      "description": "One multiple-choice question in the middle of the lesson. Can't be failed; nothing is scored or saved.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/pageBase"
+        }
+      ],
+      "unevaluatedProperties": false,
+      "required": [
+        "question"
+      ],
+      "properties": {
+        "type": {
+          "const": "check"
+        },
+        "question": {
+          "$ref": "#/$defs/question"
+        }
+      }
+    },
+    "quizPage": {
+      "description": "The end quiz: 3 to 5 questions, one at a time, scored at the end.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/pageBase"
+        }
+      ],
+      "unevaluatedProperties": false,
+      "required": [
+        "questions"
+      ],
+      "properties": {
+        "type": {
+          "const": "quiz"
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/question"
+          }
+        }
+      }
+    },
+    "connectionsPage": {
+      "description": "Links to other areas of knowledge. A card links to its lesson once that lesson exists.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/pageBase"
+        }
+      ],
+      "unevaluatedProperties": false,
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "connections"
+        },
+        "intro": {
+          "$ref": "common.schema.json#/$defs/inlineText"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "area",
+              "title",
+              "why"
+            ],
+            "properties": {
+              "area": {
+                "$ref": "common.schema.json#/$defs/id",
+                "description": "An area id from the topic catalogue."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "why": {
+                "$ref": "common.schema.json#/$defs/inlineText"
+              },
+              "topicId": {
+                "description": "A topic in the catalogue, if this connection is one.",
+                "$ref": "common.schema.json#/$defs/id"
+              }
+            }
+          }
+        }
       }
     }
   }
