@@ -7,7 +7,7 @@
 //   node tools/validate.mjs path/to/file.json ...
 
 import { pathToFileURL } from "node:url";
-import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";

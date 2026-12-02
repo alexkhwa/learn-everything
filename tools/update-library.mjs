@@ -19,7 +19,7 @@
 // Usage: node tools/update-library.mjs [path to content repository]
 //        (default: ../learn-everything-content-public next to this repository)
 
-import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { writeFileSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
