@@ -9,4 +9,5 @@ node tests/mock-remote.mjs ../learn-everything-content-public &   # fake "live" 
 node tests/stress-network.cjs   # slow, hanging, offline, flaky and corrupt network; corrupt and full storage
 node tests/stress-load.cjs      # 1,095 ratings, rapid clicks, 100 page loads, 48 h clock, 14 window sizes
 node tests/streak-edge.cjs      # streak across DST, year ends, leap day, gaps and a clock set backwards
+node tests/layout-and-splash.cjs  # sidebar and top bar stay fixed; loading-screen length spread; quote delay
 ```
