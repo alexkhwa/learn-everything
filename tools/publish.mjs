@@ -103,7 +103,13 @@ step(`Pushing to ${remote}/${target}`);
 const branch = git("rev-parse", "--abbrev-ref", "HEAD");
 const refspec = `${branch}:refs/heads/${target}`;
 // `review` is a staging branch that is rewritten to match your latest work; `main` must only move forward.
-const push = spawnSync("git", ["push", ...(toMain ? [] : ["--force-with-lease"]), remote, refspec], { cwd: repo, stdio: "inherit" });
+// The lease names the branch tip we just looked up, so it works even when this folder has never fetched `review`.
+let lease = [];
+if (!toMain) {
+  const tip = git("ls-remote", remote, `refs/heads/${target}`).split(/\s+/)[0];
+  lease = tip ? [`--force-with-lease=refs/heads/${target}:${tip}`] : [];
+}
+const push = spawnSync("git", ["push", ...lease, remote, refspec], { cwd: repo, stdio: "inherit" });
 if (push.status !== 0) {
   fail(toMain
     ? `The push to main was refused. If main has changed on GitHub, run "git pull" in ${repo} first.`

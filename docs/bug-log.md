@@ -17,6 +17,13 @@ Newest first. Each entry: **symptom** (what you'd see), **cause**, **fix**, **gu
 
 ---
 
+### 2026-12-03 · `npm run publish` refused to update the `review` branch
+- Where: `tools/publish.mjs`
+- Symptom: the second publish to `review` failed with "rejected (stale info)".
+- Cause: `--force-with-lease` with no expected value needs a remembered copy of the remote branch, and the content folder had never fetched `review`.
+- Fix: the tool looks up the branch tip on GitHub and passes it as the lease. (`git ls-remote`)
+- Guard: publish twice in a row to the same branch when changing this tool.
+
 ### 2026-12-03 · Sidebar and top bar bounced with the page on a Mac
 - Where: `web/styles.css` (`.sidebar`, `.dl-top`)
 - Symptom: scrolling past the top or bottom of a page lifted the whole window, including the sidebar, showing empty space under the content.
