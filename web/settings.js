@@ -91,7 +91,7 @@ function buildDialog() {
   showAppVersion(dialog);
   try {
     const st = JSON.parse(sessionStorage.getItem("le:startup") || "null");
-    if (st) dialog.querySelector("#about-startup").textContent = `This launch: first screen ready after ${st.contentMs} ms (loading screen held for at least 1.5 s).`;
+    if (st) dialog.querySelector("#about-startup").textContent = `This launch: first screen ready after ${st.contentMs} ms (the loading screen stays on for a short, random moment).`;
   } catch {}
 
   const form = dialog.querySelector("form");

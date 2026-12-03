@@ -8,9 +8,10 @@
       "date": "2026-12-03",
       "title": "Smoother scrolling and carousel, a loading screen for reads",
       "changes": [
-        "Pages no longer bounce at the top and bottom on a Mac, so the whole window doesn't lift past the sidebar",
+        "At the top and bottom of a page, only the content moves: the sidebar and the top bar of a read stay put",
         "In the Explore carousel, cards at the ends now shrink and fade out instead of being cut off; they stay in the row and return as you scroll",
-        "The first time you open a read after starting the app, a short loading screen shows a line like \"Gathering resources…\" or \"Building a mind palace…\". Reopening it in the same session skips it"
+        "The first time you open a read after starting the app, a short loading screen shows a line like \"Gathering resources…\" or \"Building a mind palace…\". Reopening it in the same session skips it",
+        "Loading screens last a random time, between half a second and three seconds (most often about one and a half), and the line under the spinner only appears after three quarters of a second"
       ]
     },
     {

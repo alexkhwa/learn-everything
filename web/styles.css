@@ -84,9 +84,9 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-/* No elastic "rubber band" at the ends of a page: on a Mac the whole window
-   would otherwise lift past the sidebar and the fixed bars. */
-html, body { overscroll-behavior: none; }
+/* The elastic "rubber band" at the ends of a page stays, but only the content
+   moves: the sidebar and top bar are position: fixed, not sticky. */
+
 body {
   margin: 0;
   background: var(--bg);
@@ -118,13 +118,14 @@ button { font: inherit; color: inherit; }
     grid-template-columns: var(--sidebar) minmax(0, 1fr);
     min-height: 100vh;
   }
+  body.app > .app-main { grid-column: 2; }
   .sidebar {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    position: sticky;
-    top: 0;
-    height: 100vh;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: var(--sidebar);
     padding: 28px 16px;
     border-right: 1px solid var(--line);
     background: var(--surface);
@@ -634,10 +635,11 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Daily Learn ---------- */
 
-.dl-shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.dl-shell { --dl-top-h: 66px; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding-top: var(--dl-top-h); }
 .dl-top {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--dl-top-h);
   z-index: 10;
   background: var(--bg);
   padding: 14px 0 12px;
@@ -1306,6 +1308,8 @@ html[data-splash] .splash { display: flex; }
   border-top-color: var(--blue);
   animation: splash-spin 0.9s linear infinite, splash-hue 2.4s ease-in-out infinite;
 }
+.splash-line, .splash-src { opacity: 0; transition: opacity 0.5s ease; }
+.splash.quote .splash-line, .splash.quote .splash-src { opacity: 1; }
 .splash-line { margin: 0; font-family: var(--reading, Georgia, serif); font-size: 1.25rem; line-height: 1.45; min-height: 3.6em; }
 .splash-src { margin: 10px 0 0; font-size: 0.82rem; color: var(--ink-3); min-height: 1.3em; }
 @keyframes splash-spin { to { transform: rotate(360deg); } }

@@ -17,12 +17,12 @@ Newest first. Each entry: **symptom** (what you'd see), **cause**, **fix**, **gu
 
 ---
 
-### 2026-12-03 · Whole page bounced past the sidebar on a Mac
-- Where: `web/styles.css` (page and body scrolling)
-- Symptom: scrolling to the top or bottom of any page lifted the whole window, showing empty space under the content while the sidebar and bars stayed put.
-- Cause: macOS's elastic "rubber band" scrolling applies to the whole page.
-- Fix: `overscroll-behavior: none` on the page and body, and `contain` on the sideways carousel. Not verifiable here (no Mac); confirm on a Mac. If it still bounces, the next step is to scroll inside a container instead of the page.
-- Guard: none automated (a Chromium test can't see the Mac effect); check by hand on a Mac after each release.
+### 2026-12-03 · Sidebar and top bar bounced with the page on a Mac
+- Where: `web/styles.css` (`.sidebar`, `.dl-top`)
+- Symptom: scrolling past the top or bottom of a page lifted the whole window, including the sidebar, showing empty space under the content.
+- Cause: the sidebar and the read's top bar were `position: sticky`, which moves with the page's elastic "rubber band" scroll on macOS.
+- Fix: both are now `position: fixed` (the read page leaves room for its bar), so only the content bounces. A first attempt (`overscroll-behavior: none`) was dropped: the bounce is acceptable, the sidebar moving was the problem. Not verifiable here (no Mac); confirm on a Mac.
+- Guard: none automated (a Chromium test can't show the Mac bounce); `layout2` check that the sidebar and bar stay at y=0 after scrolling.
 
 ### 2026-12-02 · Mac build failed while making the .dmg (runner flake)
 - Where: GitHub Actions, `Desktop builds` (macOS job), step "Build app"
