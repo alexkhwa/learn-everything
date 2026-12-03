@@ -127,7 +127,27 @@ export async function mountDiscover(root) {
   };
 
   const carousel = () => body.querySelector(".carousel");
+
+  // Cards at the ends of the carousel shrink and fade out as they leave the
+  // edge, instead of being cut off. How much of a card is in view sets how
+  // much it shrinks and fades; they stay in the row and come back as you scroll.
+  function shadeCards() {
+    const c = carousel();
+    if (!c) return;
+    const mid = c.clientWidth / 2;
+    for (const card of c.children) {
+      const left = card.offsetLeft - c.scrollLeft;
+      const visible = Math.min(left + card.offsetWidth, c.clientWidth) - Math.max(left, 0);
+      const f = Math.max(0, Math.min(1, visible / card.offsetWidth));
+      const e = f * f * f; // starts early, so a card that is only partly in view is already faint
+      card.style.opacity = (0.12 + 0.88 * e).toFixed(3);
+      card.style.transform = e < 1 ? `scale(${(0.86 + 0.14 * e).toFixed(3)})` : "";
+      card.style.transformOrigin = left + card.offsetWidth / 2 < mid ? "right center" : "left center";
+    }
+  }
+
   function updateArrows() {
+    shadeCards();
     const c = carousel();
     const show = !!c && c.scrollWidth > c.clientWidth + 4;
     prev.hidden = next.hidden = !show;

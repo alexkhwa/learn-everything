@@ -84,6 +84,9 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* No elastic "rubber band" at the ends of a page: on a Mac the whole window
+   would otherwise lift past the sidebar and the fixed bars. */
+html, body { overscroll-behavior: none; }
 body {
   margin: 0;
   background: var(--bg);
@@ -1240,12 +1243,14 @@ a.version-link:hover { color: var(--blue-text); }
 .carousel {
   display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 14px; margin: 0 -2px;
   scroll-snap-type: x mandatory; scrollbar-width: thin; scroll-padding-left: 2px;
+  position: relative; overscroll-behavior-x: contain;
 }
 .carousel:focus-visible { outline-offset: 0; }
 .bite {
   flex: 0 0 min(320px, 84%); scroll-snap-align: start;
   display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 14px;
   border-radius: 20px; border: 2px solid var(--line); background: var(--surface);
+  will-change: transform, opacity; /* cards at the ends shrink and fade (see shadeCards in discover.js) */
 }
 .bite-area { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-text); font-size: 12px; font-weight: 750; letter-spacing: 0.03em; }
 .bite-title { margin: 6px 0 0; font-family: var(--reading); font-size: calc(22px * var(--text-scale)); line-height: 1.2; letter-spacing: -0.01em; }

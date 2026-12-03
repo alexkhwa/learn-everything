@@ -359,14 +359,15 @@ for (const file of files) {
 
 // The loading-screen lines (only checked when validating the app's own files).
 if (process.argv.length <= 2) {
-  const { QUOTES, APP_LINES } = await import(pathToFileURL(join(root, "web", "loading-lines.js")).href);
+  const { QUOTES, APP_LINES, READ_LINES } = await import(pathToFileURL(join(root, "web", "loading-lines.js")).href);
   const problems = [];
   for (const q of QUOTES) {
     if (!q.text || !q.by || !q.source) problems.push(`quote needs text, by and source: ${JSON.stringify(q).slice(0, 60)}`);
     if (q.text && q.text.length > 160) problems.push(`quote too long for the loading screen (${q.text.length} characters): ${q.text.slice(0, 40)}…`);
   }
   for (const l of APP_LINES) if (typeof l !== "string" || !l || l.length > 100) problems.push(`app line empty or over 100 characters: ${String(l).slice(0, 40)}`);
-  console.log(`${problems.length ? "✗" : "✓"} web/loading-lines.js (${QUOTES.length} quotes, ${APP_LINES.length} app lines)`);
+  for (const l of READ_LINES) if (typeof l !== "string" || !l || l.length > 60) problems.push(`read line empty or over 60 characters: ${String(l).slice(0, 40)}`);
+  console.log(`${problems.length ? "✗" : "✓"} web/loading-lines.js (${QUOTES.length} quotes, ${APP_LINES.length} app lines, ${READ_LINES.length} read lines)`);
   for (const p of problems) console.log(`    error: ${p}`);
   if (problems.length) failed++;
 }
