@@ -17,6 +17,13 @@ Newest first. Each entry: **symptom** (what you'd see), **cause**, **fix**, **gu
 
 ---
 
+### 2026-12-02 · Mac build failed while making the .dmg (runner flake)
+- Where: GitHub Actions, `Desktop builds` (macOS job), step "Build app"
+- Symptom: the Windows build passed but the Mac build failed with `bundle_dmg.sh: Searching for mounted interstitial disk image`.
+- Cause: the macOS runner's disk-image tool failed to mount a disk image. Nothing in the app changed; the next two runs passed.
+- Fix: none needed; re-run the job (or push again).
+- Guard: check both builds are green before downloading installers.
+
 ### 2026-12-02 · Streak reset when the computer's clock was set back
 - Where: `web/profile.js` (`recordRead`, `liveStreak`)
 - Symptom: after the system clock moved backwards, the next finished read set the streak to 1 and later days started from scratch.
