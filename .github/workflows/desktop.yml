@@ -1,6 +1,10 @@
-# Builds the desktop app and attaches it to the workflow run
-# (Actions tab -> run -> Artifacts). For a tag such as v0.1.0 it also
-# creates a GitHub Release with the Windows files attached.
+# Builds the desktop app. When both builds pass, the installers are published
+# on the repository's Releases page as plain files (no zip): a Windows Setup
+# .exe (plus a Portable .exe) and a macOS .dmg.
+#   - every push or manual run replaces the rolling "Latest build" pre-release
+#     (a fixed link: https://github.com/<owner>/<repo>/releases/tag/latest)
+#   - a version tag such as v0.1.0 creates a normal, permanent release
+# The files also stay on the workflow run (Actions tab -> run -> Artifacts).
 #
 # Builds Windows and macOS. To add Linux, uncomment its entry in the matrix
 # below; nothing else needs to change.
@@ -123,16 +127,6 @@ jobs:
           if-no-files-found: error
           path: out/*.exe
 
-      - name: Publish GitHub Release
-        if: runner.os == 'Windows' && startsWith(github.ref, 'refs/tags/v')
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "${GITHUB_REF_NAME}" out/*.exe \
-            --title "Learn Everything ${GITHUB_REF_NAME}" \
-            --notes "Windows: download the Setup file to install, or the Portable file to run without installing. The app is not code-signed, so Windows SmartScreen may warn on first launch: click More info, then Run anyway."
-
       - uses: actions/upload-artifact@v4
         if: runner.os != 'Windows'
         with:
@@ -143,3 +137,33 @@ jobs:
             src-tauri/target/**/release/bundle/deb/*.deb
             src-tauri/target/**/release/bundle/rpm/*.rpm
             src-tauri/target/**/release/bundle/appimage/*.AppImage
+
+  # Publishes the installers from both builds as release files (not a zip).
+  release:
+    name: Publish installers
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: learn-everything-*
+          path: artifacts
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mapfile -d '' files < <(find artifacts -type f \( -name '*.exe' -o -name '*.dmg' \) -print0)
+          printf 'Publishing: %s\n' "${files[@]}"
+          notes="Windows: download the Setup file and run it (or the Portable file to run without installing). Mac: download the .dmg, open it and drag Learn Everything into Applications. The app is not code-signed yet, so on first launch Windows SmartScreen says More info > Run anyway, and on a Mac you right-click the app, choose Open, then Open again."
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            gh release create "$GITHUB_REF_NAME" "${files[@]}" --title "Learn Everything $GITHUB_REF_NAME" --notes "$notes"
+          else
+            gh release delete latest --cleanup-tag --yes 2>/dev/null || true
+            gh release create latest "${files[@]}" --prerelease --target "$GITHUB_SHA" \
+              --title "Latest build (${GITHUB_SHA::7})" --notes "Rolling build of the newest commit. $notes"
+          fi
