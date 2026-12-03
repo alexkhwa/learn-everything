@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-07",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-03T15:41:29Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "ship-of-theseus",
+    "title": "The Ship of Theseus",
+    "subtitle": "If every plank is replaced, is it still the same ship?",
+    "area": "philosophy",
+    "tags": [
+      "identity",
+      "thought_experiments",
+      "paradoxes",
+      "mythology",
+      "meaning_of_life"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "The Athenians kept the ship of their hero Theseus for centuries, replacing each rotten plank with a new one. Eventually not one original piece was left. Was it still the same ship? And if someone had collected all the old planks and rebuilt the ship, which one would be the real one? The puzzle is over two thousand years old, and it is not about boats at all."
+  },
+  "related": [
+    "trolley-problem",
+    "brain-in-a-vat",
+    "simulation-argument",
+    "chestertons-fence"
+  ],
+  "reviewNotes": [
+    "Facts were checked against the two cited Wikipedia articles, which were opened while writing. Philosophy sources are better than Wikipedia (for example the Stanford Encyclopedia of Philosophy and Plutarch's own text); a person should check the key claims against them before this counts as reviewed.",
+    "The lesson presents several proposed answers as positions, not as settled results. It avoids saying any answer is correct.",
+    "The USS Constitution figure (\"as little as eight percent\" original) is quoted as the museum's estimate as reported by the source.",
+    "Images are from Wikimedia Commons, stored with the lesson with credits."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-ship-of-theseus",
+      "title": "Ship of Theseus",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ship_of_Theseus"
+    },
+    {
+      "id": "wikipedia-plutarch",
+      "title": "Plutarch",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Plutarch"
+    },
+    {
+      "id": "wikipedia-theseus",
+      "title": "Theseus",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Theseus"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "A ship that was never the same twice",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Imagine a wooden ship. Over the years a plank rots, so you replace it. Then another. Eventually every single plank has been replaced. Is it still the same ship?",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The question is called the **Ship of Theseus**, or Theseus's paradox. It has been asked for more than two thousand years, and it turns out to be about much more than boats: about people, objects, and what it means for anything to stay the same.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know where the puzzle comes from, how Thomas Hobbes made it harder, what some of the best-known answers are, and why it appears in museums, shrines and your own body.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "A hero and his ship",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Greek biographer Plutarch, a philosopher, historian and priest at the Temple of Apollo in Delphi who lived around the first century AD, described the puzzle in his *Life of Theseus*. Theseus was a mythical king of Athens who sailed to Crete, killed the Minotaur and rescued the children of Athens from King Minos.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus",
+            "wikipedia-theseus",
+            "wikipedia-plutarch"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The Athenians preserved the thirty-oared ship he returned in. According to Plutarch, they kept it for centuries, removing the old planks as they decayed and putting in new, strong timber. In his words it became \"a standing example among the philosophers\" for the logical question of things that grow: \"one side holding that the ship remained the same, and the other contending that it was not the same\".",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "So the question was already an old argument by Plutarch's day. It matters because we meet the same problem in many settings: an object, an institution or a person that changes bit by bit over time.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "The wooden warship USS Constitution under sail in Boston harbour",
+          "caption": "USS Constitution under sail in 2012. Its museum says that as little as eight percent of the 1797 ship may be original.",
+          "width": 900,
+          "height": 600,
+          "credit": {
+            "title": "Flickr - Official U.S. Navy Imagery - USS Constitution sets sail. (2).jpg",
+            "author": "Official Navy Page from United States of America Mass Communication Specialist 2nd Class Kathryn E. Macdonald/U.S. Navy",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AFlickr_-_Official_U.S._Navy_Imagery_-_USS_Constitution_sets_sail._(2).jpg",
+            "retrievedAt": "2026-12-03"
+          }
+        },
+        {
+          "type": "keyTerm",
+          "term": "Paradox",
+          "definition": "A puzzle in which reasonable ideas lead to a conclusion that seems contradictory or absurd.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "Hobbes builds a second ship",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In the 17th century the English philosopher Thomas Hobbes, writing in *De Corpore* (1655), made the problem sharper. Suppose, he said, that someone had kept all the old planks as they were taken out, and then put them back together in the same order to make a second ship.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Now there are two candidates for the original: the ship the Athenians kept repairing, and the ship rebuilt from the original planks. Hobbes noted that if both were \"the same numerical ship\" as the original, there would be two ships numerically the same, which is absurd.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "comparison",
+          "leftTitle": "The repaired ship",
+          "rightTitle": "The rebuilt ship",
+          "rows": [
+            {
+              "label": "Parts",
+              "left": "All replaced, one by one",
+              "right": "All original planks"
+            },
+            {
+              "label": "Shape",
+              "left": "Kept the same form throughout",
+              "right": "Same form, rebuilt later"
+            },
+            {
+              "label": "Hobbes's reading",
+              "left": "Same \"form\"",
+              "right": "Same \"matter\""
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hobbes saw that the two ships illustrate two meanings of \"the same\": being the same in form, which persists through a complete change of material, and being the same in matter, which stops being 100 percent the same ship as soon as the first part is replaced.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "Some ways out",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Philosophers have offered many answers, and none has won. The most popular, according to the Stanford Encyclopedia of Philosophy, is that the ship and the wood it is made of are different things, which happen to occupy the same space at the same time.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The American philosopher David Lewis proposed another: treat every object as made of slices of time, and then the two ships are simply different objects, which avoids having two different things in the same place.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A third view, called deflationism, says the facts of the case are not in dispute, so the question is only about the meaning of the word \"ship\". The philosopher Hilary Putnam argued that the words \"object\" and \"existence\" have many different uses and not just one absolute meaning.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A fourth idea, continued identity theory, says an object stays the same as long as it is never fully changed all at once. A house that has its front wall replaced one year, and its ceiling another, is still the same house. But if every wall and the roof are replaced in one go, it counts as a new house.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "None of these is the official answer, and philosophers still argue about it.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "What did Hobbes add to the puzzle?",
+        "options": [
+          "A second ship built from the discarded original planks",
+          "A third ship made of metal",
+          "A rule that settles the question",
+          "A fake museum"
+        ],
+        "answerIndex": 0,
+        "explanation": "He supposed someone collected the old planks and rebuilt the ship, leaving two rival candidates for the original.",
+        "sourceIds": [
+          "wikipedia-ship-of-theseus"
+        ]
+      }
+    },
+    {
+      "id": "around",
+      "type": "lesson",
+      "title": "Ships, shrines and axes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The puzzle shows up in real life. The museum that looks after the wooden frigate USS Constitution, launched in 1797, uses it as an example, saying that perhaps as little as eight percent of the ship is original. A boating society says a boat counts as preserved if it keeps at least 60% of its original deck and topsides, yet says that the Constitution, with essentially none of its original wood, is not a replica: \"It is Old Ironsides.\"",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The deep-sea research submarine *Alvin* is taken apart completely every three to five years and its parts are inspected and changed, so every component, including the hull's main structure, has been changed at least once. In Japan, the Ise Grand Shrine is rebuilt every twenty years with entirely new wood. Its continuity is considered spiritual and comes from the source of the wood, harvested from an adjoining sacred forest.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The same story is told with other objects all over the world. In France there is Jeannot's knife, in Hungary Lajos Kossuth's pocket knife, and in Britain \"Trigger's broom\", from the sitcom *Only Fools and Horses*, a road sweeper's broom that has had 17 new heads and 14 new handles in 20 years.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A Buddhist text, the *Da zhidu lun*, tells a similar story about a traveller who meets two demons at night. One rips off the traveller's body parts one by one while the other replaces them with parts from a corpse, and the traveller is confused about who he is.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "Is it about ships at all?",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "The Ship of Theseus has a correct answer that cleverer people have found.",
+          "fact": "Philosophers disagree. The most popular view says the ship and its wood are different things, but others say the question is only about words, and some argue that our intuitions about identity are poor guides to what is true. The puzzle remains a useful problem because it makes us notice how we use the word \"same\".",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Some scientists reply that the puzzle tells us about people rather than ships. The linguist Noam Chomsky argued that human intuition is often mistaken, so the puzzle is better treated as a study of the human mind. In cognitive science, one strand sees the ship as an organisational structure that has perceptual continuity, not a collection of parts.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It also bears on people. In contemporary philosophy the puzzle is applied to the study of identity over time, and has inspired proposals about what keeps a person the same person as their body and mind change.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it still matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The question is practical whenever something is restored. Is a rebuilt cathedral the same cathedral? Is a company still the same company when none of its original staff or products remain? How much of a work of art can be restored before it becomes a copy?",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It also helps us notice how we decide. When we say two things are \"the same\", we sometimes mean the same material, and sometimes the same form, the same history or the same job. Hobbes's two ships show these meanings pulling apart.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The puzzle has stayed alive since antiquity because it costs nothing to ask and nobody has an answer that everyone accepts. That is a good reason to keep it in your pocket for the next time you are at a dinner table.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "The Ship of Theseus shows that \"the same\" is not as simple as it sounds, which matters for objects, institutions and ourselves.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "Thought experiments that probe our intuitions. Here are three connections.",
+      "items": [
+        {
+          "area": "philosophy",
+          "title": "The trolley problem",
+          "why": "Another thought experiment that makes us notice what we believe, and why.",
+          "topicId": "trolley-problem"
+        },
+        {
+          "area": "philosophy",
+          "title": "Chesterton's fence",
+          "why": "A case for asking why something is as it is before changing it, as the Athenians did with their ship.",
+          "topicId": "chestertons-fence"
+        },
+        {
+          "area": "philosophy",
+          "title": "The brain in a vat",
+          "why": "Another puzzle about what we can be sure of, from a different direction.",
+          "topicId": "brain-in-a-vat"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "Who described the Ship of Theseus puzzle in writing?",
+          "options": [
+            "Plutarch, the Greek biographer",
+            "Thomas Hobbes only",
+            "Aristotle in a lost play"
+          ],
+          "answerIndex": 0,
+          "explanation": "It is preserved in Plutarch's Life of Theseus. Hobbes later extended it.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "prompt": "What did Hobbes add?",
+          "options": [
+            "A second ship built from the old planks",
+            "A rule for deciding",
+            "A third captain"
+          ],
+          "answerIndex": 0,
+          "explanation": "He imagined the discarded planks being reassembled into a second ship.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "prompt": "True or false: philosophers have agreed on the right answer.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "There are several proposed solutions and no consensus.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        },
+        {
+          "prompt": "How often is Japan's Ise Grand Shrine rebuilt with new wood?",
+          "options": [
+            "Every twenty years",
+            "Every century",
+            "Never"
+          ],
+          "answerIndex": 0,
+          "explanation": "It is rebuilt every twenty years, with continuity coming from the sacred forest the wood is taken from.",
+          "sourceIds": [
+            "wikipedia-ship-of-theseus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "The **Ship of Theseus** asks whether a ship is the same after all its parts have been replaced.",
+        "**Plutarch** recorded the Athenians' repairs. **Hobbes** added a second ship rebuilt from the old planks.",
+        "Hobbes's two ships illustrate two meanings of \"same\": the same **form** and the same **matter**.",
+        "Proposed answers include **constitution is not identity**, **time slices**, **deflationism** and **continued identity**.",
+        "It appears in the real world: the **USS Constitution**, the submersible **Alvin** and Japan's **Ise Grand Shrine**."
+      ],
+      "keyTerms": [
+        {
+          "term": "Paradox",
+          "definition": "A puzzle in which reasonable ideas lead to a seemingly contradictory conclusion."
+        },
+        {
+          "term": "Identity",
+          "definition": "What makes a thing the same thing over time."
+        },
+        {
+          "term": "Thought experiment",
+          "definition": "A made-up scenario used to test ideas, rather than a real experiment."
+        },
+        {
+          "term": "Deflationism",
+          "definition": "The view that a puzzle is only about the meaning of words."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This read was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

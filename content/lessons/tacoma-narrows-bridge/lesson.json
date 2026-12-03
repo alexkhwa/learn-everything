@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-09",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-03T15:41:29Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "tacoma-narrows-bridge",
+    "title": "The Tacoma Narrows Bridge collapse",
+    "subtitle": "\"Galloping Gertie\" and the wind that tore a bridge apart",
+    "area": "disasters",
+    "tags": [
+      "engineering",
+      "failure",
+      "infrastructure",
+      "physics",
+      "disasters"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "Four months after it opened in 1940, a brand-new suspension bridge in Washington state twisted itself to pieces in a 40 mph wind, while a film camera was running. Builders had nicknamed it \"Galloping Gertie\" because the deck rolled in the wind from the start. The film is still shown to students as a warning. The usual explanation, resonance, turns out to be wrong. So what really destroyed the bridge?"
+  },
+  "related": [
+    "quebec-bridge",
+    "challenger-disaster",
+    "hyatt-regency-walkway",
+    "roman-concrete"
+  ],
+  "reviewNotes": [
+    "Facts were checked against the cited Wikipedia articles, which were opened while writing. A person should check the key claims against stronger sources (for example the Federal Works Agency report and the cited physics papers) before this counts as reviewed.",
+    "The lesson says the textbook \"resonance\" explanation is disputed and that the sources prefer aeroelastic flutter (wind-driven amplification of torsional oscillation). The source itself says the debate is partly about definitions, and the lesson reflects that.",
+    "The lesson states that the only casualty was a dog, as in the source; people were injured fleeing or attempting a rescue. Image: a frame or photograph of the bridge from the Commons (public domain) chosen for the lesson."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-tacoma-narrows-bridge-1940",
+      "title": "Tacoma Narrows Bridge (1940)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_(1940)"
+    },
+    {
+      "id": "wikipedia-aeroelasticity",
+      "title": "Aeroelasticity",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aeroelasticity"
+    },
+    {
+      "id": "wikipedia-leon-moisseiff",
+      "title": "Leon Moisseiff",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Leon_Moisseiff"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "A bridge that danced",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On the morning of 7 November 1940, a suspension bridge in Washington state began to twist. One half of the roadway rose while the other half fell, and the movement kept growing until the deck tore apart and fell into the water.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It had been open for only four months. Two people with cameras filmed the whole thing, and the footage became one of the most famous pieces of engineering film ever made.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know why the bridge was built so slender, why it moved from the first day, what actually broke it, and what the world changed afterwards.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "A slim and elegant bridge",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Tacoma Narrows Bridge crossed Puget Sound between Tacoma and the Kitsap Peninsula. People had proposed such a bridge for decades. Financing was always a problem: tolls would not cover the costs.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The state engineer's plans called for a conventional design with stiffening trusses 25 feet deep beneath the roadway. A rival design by the noted New York bridge engineer Leon Moisseiff, who served as designer and consultant engineer for the Golden Gate Bridge, argued for slimmer eight-foot-deep plate girders instead. His theory, published with Frederick Lienhard, was probably the most important advance in bridge theory of the decade, and it said that a slimmer bridge would be safe. It was also much cheaper, so it won.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940",
+            "wikipedia-leon-moisseiff"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Construction took nineteen months and cost $6.4 million. With a main span of 2,800 feet it was the third-longest suspension bridge in the world, after the George Washington Bridge and the Golden Gate Bridge. But it was designed with just two lanes and was only 39 feet wide, very narrow for its length.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "The Tacoma Narrows Bridge twisting in the wind during its collapse in 1940",
+          "caption": "A still from the film of the Tacoma Narrows Bridge twisting in the wind on 7 November 1940.",
+          "width": 800,
+          "height": 600,
+          "credit": {
+            "title": "Tacoma Narrows still.png",
+            "author": "Barney Elliot",
+            "license": "Public domain",
+            "licenseUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATacoma_Narrows_still.png",
+            "retrievedAt": "2026-12-03"
+          }
+        },
+        {
+          "type": "keyTerm",
+          "term": "Suspension bridge",
+          "definition": "A bridge whose deck hangs from cables strung between tall towers.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "Galloping Gertie",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The bridge moved from the start. Even while the deck was being built it began to move up and down in the wind, and the workers nicknamed it **\"Galloping Gertie\"**. A mild to moderate wind could make alternate halves of the centre span rise and fall several feet every four to five seconds.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The motion continued after the bridge opened to traffic on 1 July 1940. Engineers tried several measures to damp the motion, but it continued.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "There had been warnings. At a conference in 1938, with its designer in the audience, the bridge engineer David Steinman predicted its failure. But at the time the mass of the bridge was considered enough to keep it safe.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "4 months",
+          "label": "from opening, on 1 July 1940, to collapse, on 7 November 1940.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "7 November 1940",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "At about 9:45 in the morning, especially strong winds, around 40 miles per hour, made the bridge sway wildly. The motion changed: instead of the span rising and falling, the two halves began to twist in opposite directions, a movement no one had seen on the bridge before.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A delivery truck tipped over, and a car driven by Leonard Coatsworth, an editor at a local newspaper, began to slide from side to side. Coatsworth and others left their vehicles and made their way off on foot. Coatsworth's daughter's three-legged dog, Tubby, was left in the car.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "1 Jul 1940",
+              "text": "Bridge opens to traffic"
+            },
+            {
+              "when": "7 Nov, ~9:45 am",
+              "text": "Strong winds start a wild, twisting motion"
+            },
+            {
+              "when": "~11:00 am",
+              "text": "The main span collapses into the water"
+            },
+            {
+              "when": "1950",
+              "text": "A replacement bridge opens"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Traffic was stopped to keep others from driving on. At about 11 o'clock the main span collapsed into the strait. The only fatality was Tubby the dog, and people suffered injuries, including those who fled the bridge or tried to rescue the dog.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "What new kind of motion appeared just before the collapse?",
+        "options": [
+          "A twisting motion, with the two halves of the deck moving in opposite directions",
+          "The whole bridge rising and falling together",
+          "Side-to-side swaying of the towers",
+          "A sudden drop in the middle"
+        ],
+        "answerIndex": 0,
+        "explanation": "A never-before-seen torsional (twisting) vibration set in, with one side of the roadway going down as the other rose.",
+        "sourceIds": [
+          "wikipedia-tacoma-narrows-bridge-1940"
+        ]
+      }
+    },
+    {
+      "id": "around",
+      "type": "lesson",
+      "title": "The famous film",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Two camera owners from a Tacoma shop, Barney Elliott and Harbine Monroe, filmed the collapse on 16 mm colour film, including an attempt to rescue Tubby. Paramount bought the footage and showed it in newsreels around the world.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In 1998 it was chosen for preservation in the US National Film Registry. Engineering, architecture and physics students are still shown it as a cautionary tale.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Most copies in circulation show the bridge swinging about 50% faster than it really did. The two cameras ran at different speeds, and copies were made on the assumption that the film was shot at 24 frames per second, when one camera actually ran at 16.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A second reel emerged in 2019, from the other side of the bridge, shot by Arthur Leach, the toll collector, who is believed to have been the last person to cross to the west and who tried to stop further crossings.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "What really broke it",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "The bridge collapsed because the wind matched its natural rhythm: resonance.",
+          "fact": "That is the explanation in many textbooks, but the official investigation, which included the aerodynamicist Theodore von Kármán, did not find it likely, and later physicists and engineers have rejected it. The failure is described as **aeroelastic flutter**: wind feeding energy into a twisting motion, which then grew without limit.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Flutter is an instability of an elastic structure in a flow of air or water, caused by feedback between how the structure bends and the force the flow exerts on it. The forces driving the movement are not checked by forces that limit it, so the motion keeps growing until something breaks. Here the suspender cables began to fail, which overloaded the cables next to them, until almost all of the central deck fell.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940",
+            "wikipedia-aeroelasticity"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The source notes that part of the argument is about how to define resonance. Some scientists say it is a form of self-exciting oscillation, with the wind providing the power and the motion tapping it, which is different from ordinary resonance. What most agree on is that the shallow, narrow girders made the deck too flexible, and that the new plate-girder design diverted the wind above and below the roadway instead of letting it pass through, as with a truss.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it still matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After the collapse, engineers paid much more attention to aerodynamics, and wind tunnel testing of designs was eventually made mandatory. Similar bridges were reinforced: the Bronx-Whitestone Bridge got steel trusses in 1943, and later had aerodynamic fairings installed.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Suspension bridges went back to deeper, heavier truss designs, as in the 1950 replacement. In the 1960s box girders with an airfoil shape, as on the Severn Bridge, offered stiffness with less twisting force. The replacement bridge opened on 14 October 1950, and the wreckage on the seabed now acts as an artificial reef.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Othmar Ammann, a leading bridge designer on the investigating commission, wrote that bridge engineering is not an exact science. When a structure goes into new and unexplored territory, neither theory nor experience can fully guide us, and failures are, in his words, \"a price for human progress\".",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "A bridge built with confidence in a new theory failed in an unexpected way, and engineers learned to test designs against the wind before building them.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "Failures that changed the rules. Here are three connections.",
+      "items": [
+        {
+          "area": "disasters",
+          "title": "The Quebec Bridge collapses",
+          "why": "An earlier bridge failure where engineers also trusted their calculations too far.",
+          "topicId": "quebec-bridge"
+        },
+        {
+          "area": "disasters",
+          "title": "The Challenger disaster",
+          "why": "Another case where warning signs were seen before a failure.",
+          "topicId": "challenger-disaster"
+        },
+        {
+          "area": "inventions",
+          "title": "Roman concrete",
+          "why": "A structure type that has lasted two thousand years, for very different reasons.",
+          "topicId": "roman-concrete"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "What did construction workers nickname the bridge?",
+          "options": [
+            "Galloping Gertie",
+            "Windy Wendy",
+            "The Dancer"
+          ],
+          "answerIndex": 0,
+          "explanation": "The deck moved in the wind from the start.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "prompt": "How long did the bridge stand?",
+          "options": [
+            "About four months",
+            "Ten years",
+            "Two weeks"
+          ],
+          "answerIndex": 0,
+          "explanation": "It opened on 1 July 1940 and collapsed on 7 November.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "prompt": "True or false: the collapse is now widely explained as simple resonance.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "The investigation and later physicists rejected the simple resonance story, pointing to aeroelastic flutter.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        },
+        {
+          "prompt": "What did engineers make mandatory afterwards?",
+          "options": [
+            "Wind tunnel testing of designs",
+            "Stricter speed limits",
+            "Free tolls"
+          ],
+          "answerIndex": 0,
+          "explanation": "Wind tunnel testing eventually became mandatory.",
+          "sourceIds": [
+            "wikipedia-tacoma-narrows-bridge-1940"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "The Tacoma Narrows Bridge opened on **1 July 1940** and collapsed on **7 November 1940**.",
+        "It used **slim eight-foot plate girders** to save money, and moved so much in the wind that it was nicknamed **Galloping Gertie**.",
+        "In **40 mph winds** it began to twist, and the deck tore apart.",
+        "The cause is described as **aeroelastic flutter**, not simply resonance.",
+        "Afterwards, **aerodynamics and wind tunnel tests** became part of bridge design."
+      ],
+      "keyTerms": [
+        {
+          "term": "Aeroelastic flutter",
+          "definition": "A wind-driven vibration that grows without limit because nothing checks it."
+        },
+        {
+          "term": "Resonance",
+          "definition": "A large vibration caused by pushes that match a structure's natural rhythm."
+        },
+        {
+          "term": "Plate girder",
+          "definition": "A deep beam built up from steel plates."
+        },
+        {
+          "term": "Torsional",
+          "definition": "To do with twisting."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This read was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

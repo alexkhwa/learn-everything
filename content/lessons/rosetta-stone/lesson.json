@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-11",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-03T15:41:29Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "rosetta-stone",
+    "title": "The Rosetta Stone",
+    "subtitle": "One decree in three scripts, and the key to a lost language",
+    "area": "language",
+    "tags": [
+      "writing_systems",
+      "language",
+      "discovery",
+      "mythology",
+      "pioneers"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "For about 1,400 years nobody could read Egyptian hieroglyphs. Then in 1799 French soldiers digging a fort wall near Rosetta found a stone with the same decree in three scripts, one of them Greek, which scholars could read. It took 23 years and a fierce rivalry before anyone worked out the hieroglyphs. And the stone's own text is not about anything exciting at all. How did a tax-break decree unlock a civilisation?"
+  },
+  "related": [
+    "voynich-manuscript",
+    "sapir-whorf-hypothesis",
+    "esperanto",
+    "library-of-alexandria"
+  ],
+  "reviewNotes": [
+    "Facts were checked against the cited Wikipedia articles, which were opened while writing. A person should check the key claims against stronger sources (for example the British Museum's own pages and Champollion's 1822 letter) before this counts as reviewed.",
+    "The lesson says the decree was largely about honouring the young king and confirming the priests' favour. It avoids describing the decree's contents in more detail than the source gives.",
+    "Egypt's requests for the stone's return (2003 and 2022) are mentioned as claims made by Egyptian officials; the lesson does not take a side.",
+    "Images are from Wikimedia Commons, stored with the lesson with credits."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-rosetta-stone",
+      "title": "Rosetta Stone",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+    },
+    {
+      "id": "wikipedia-champollion",
+      "title": "Jean-François Champollion",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Champollion"
+    },
+    {
+      "id": "wikipedia-thomas-young",
+      "title": "Thomas Young (scientist)",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Young_(scientist)"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "A broken slab in a fort wall",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In July 1799, French soldiers were strengthening an old fort near the Egyptian port of Rosetta when they pulled down a wall and found a dark slab covered in writing. One officer, Lieutenant Pierre-François Bouchard, saw at once that it might be important.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The slab carried the same text three times, in three different scripts. Two were Egyptian. The third was ancient Greek, a language scholars could read. For the first time in modern history, there was a way into the writing of the pharaohs.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know what the Rosetta Stone says, how it was found, how scholars used it, who actually cracked the code, and why a museum in London is still being asked to return it.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "A forgotten script",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hieroglyphs faded as the old temples closed and Egypt became Christian. The last known hieroglyphic inscription is dated 24 August 394, and the last known text in Demotic, the everyday cursive script, from 452. Within a few more generations nobody could read either.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Over the centuries, people tried to guess. A fifth-century writer, Horapollo, explained almost two hundred signs in a book that was believed for a long time, but was often misleading. Medieval Arab historians and later European scholars, including Athanasius Kircher in the seventeenth century, also tried, without success. Because hieroglyphs look like little pictures, many people assumed that each stood for an idea, not a sound.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Napoleon's army invaded Egypt in 1798 and brought with it 151 scholars and technical experts. Interest in ancient Egypt, sometimes called Egyptomania, swept France. The discovery of the stone was reported that September, and its finders hoped it might one day be the key to deciphering hieroglyphs.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone",
+            "wikipedia-champollion"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "The Rosetta Stone, a dark slab carved with three registers of writing, on display at the British Museum",
+          "caption": "The Rosetta Stone in the British Museum: hieroglyphs at the top, Demotic in the middle and Greek below.",
+          "width": 700,
+          "height": 819,
+          "credit": {
+            "title": "Rosetta Stone.JPG",
+            "author": "Hans Hillewaert",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARosetta_Stone.JPG",
+            "retrievedAt": "2026-12-03"
+          }
+        },
+        {
+          "type": "keyTerm",
+          "term": "Stele",
+          "definition": "An upright stone slab, often carved with an inscription.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "What the stone is",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Rosetta Stone is a stele of granodiorite, about 112 cm high, 76 cm wide and 28 cm thick, weighing roughly 760 kilograms. It is a broken piece of a larger stele and none of its three texts is complete. The top register, in hieroglyphs, is the most damaged: only the last 14 lines remain. The middle one, in Demotic, survives best, with 32 lines. The bottom, in Greek, has 54 lines, the first 27 complete.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The text is a decree issued in 196 BC by a council of priests who met at Memphis, on behalf of the young king Ptolemy V. He had come to the throne at five years old after both his parents died, and was crowned at 12. The decree honours him and confirms the temples' support. It records gifts of silver and grain and that he had the excess waters of a high Nile flood dammed for the benefit of farmers. In return, the priests pledged to honour him.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Why in three scripts? Egypt had been ruled by Greek-speaking kings since Alexander the Great, and Greek was the language of government. The decree also included Egyptian texts to show the king's connection to the general population. The three versions say essentially the same thing, with only minor differences, and that is what makes it a key.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "3",
+          "label": "scripts on one stone: hieroglyphs, Demotic and ancient Greek.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "From fort wall to British Museum",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The stone was carved in the Hellenistic period and was probably displayed in a temple, perhaps at Sais. It was later reused as building material, and ended up in the foundations of a fort near Rashid, which the Europeans called Rosetta. The French savants made copies by printing from the stone itself, and sent them around Europe's scholars.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In 1801 the British defeated the French in Egypt. Under the terms of the surrender in Alexandria, the stone went to London. It has been on public display in the British Museum almost continuously since 1802, and is the most visited object there.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "196 BC",
+              "text": "The decree is issued at Memphis"
+            },
+            {
+              "when": "July 1799",
+              "text": "French soldiers find the stone near Rosetta"
+            },
+            {
+              "when": "1801",
+              "text": "The British take the stone under the terms of surrender"
+            },
+            {
+              "when": "1822",
+              "text": "Champollion announces how the hieroglyphs work"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Scholars first worked from the Greek text, which they could read. The first published translations came out in 1803. The hieroglyphic and Demotic texts took much longer.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "Why was the Greek text so useful?",
+        "options": [
+          "Scholars could read Greek, and it said the same thing as the two Egyptian scripts",
+          "It was the oldest of the three",
+          "It was written by Napoleon",
+          "It explained the hieroglyphs in a table"
+        ],
+        "answerIndex": 0,
+        "explanation": "The decree has only minor differences between its three versions, and Greek could already be read.",
+        "sourceIds": [
+          "wikipedia-rosetta-stone"
+        ]
+      }
+    },
+    {
+      "id": "around",
+      "type": "lesson",
+      "title": "A race to read it",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Many people contributed. The Swedish diplomat Johan David Åkerblad and the French scholar Silvestre de Sacy worked on the Demotic in 1801 and showed that it used phonetic characters to spell foreign names. In 1811 de Sacy followed a suggestion that foreign names in hieroglyphic inscriptions, enclosed in oval rings called cartouches, might be spelled phonetically.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Thomas Young, a British polymath best known for his work on light, found in 1814 that the hieroglyphs in one cartouche spelled \"Ptolemaios\", and noted about 80 similarities between the hieroglyphic and Demotic texts. He deduced that Demotic was only partly phonetic. He could make no further progress.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone",
+            "wikipedia-thomas-young"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Jean-François Champollion, a French scholar born in 1790, had loved languages since he was a child and read Coptic, Greek, Latin, Hebrew and Arabic. Coptic, the last stage of the Egyptian language, was his key. In 1822, comparing the names Ptolemaios and Kleopatra on another monument, the Philae obelisk, he quickly built a table of phonetic hieroglyphs. He finished on 14 September and announced it publicly on 27 September.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone",
+            "wikipedia-champollion"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "There were rivalries over who deserved the credit, and the quarrel between supporters of Young and of Champollion has never completely died away. Champollion himself died suddenly in 1832, at 41.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone",
+            "wikipedia-champollion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "Not a key to everything",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "The Rosetta Stone was the \"key\" that let scholars read hieroglyphs straight away.",
+          "fact": "It took 23 years from its discovery to Champollion's breakthrough, and longer still before scholars could read Egyptian texts confidently. The stone provided the Greek starting point, the royal names and the idea of comparing three versions. The real breakthrough was understanding that hieroglyphs combine sound signs with meaning signs.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Key advances came step by step: that the stone has three versions of the same text (1799), that the Demotic spelled foreign names with sound signs (1802), that the hieroglyphs did too and are closely related to Demotic (1814), and that sound signs were also used for ordinary Egyptian words (1822 to 1824).",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "What the decree says is also less exciting than its fame. It is mostly about honouring a young king and securing the priests' favour. The stone matters for what it let people read afterwards: temple walls, tombs and papyri.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it still matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Once the script could be read, inscriptions and papyri could be understood, and Champollion is regarded as a founding figure of Egyptology. The stone has given its name to a way of speaking: a \"Rosetta Stone\" is any key that unlocks a code, and the term has been used for the Behistun Inscription in Iran, for the hydrogen spectrum in physics and for the European Space Agency's Rosetta comet probe.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone",
+            "wikipedia-champollion"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It is also at the centre of a debate about where objects belong. Egyptian officials, notably Zahi Hawass, have called for its return, describing it as an \"icon of Egyptian identity\", and in 2005 the British Museum presented Egypt with a full-sized replica. National museums typically oppose such requests. As the Egyptologist John Ray put it, \"the day may come when the stone has spent longer in the British Museum than it ever did in Rosetta.\"",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The deeper lesson is about how decipherment works: patience, comparison, many people, a good deal of rivalry, and one lucky find that gives a way in. Many scripts remain unread, and every one is waiting for its own Rosetta Stone.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "A decree from 196 BC became the starting point for reading a lost civilisation, and showed how a hard puzzle can be solved by many people working one clue at a time.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "Languages lost, found and invented. Here are three connections.",
+      "items": [
+        {
+          "area": "mysteries",
+          "title": "The Voynich manuscript",
+          "why": "A book in an unknown script that nobody has managed to read, even with centuries of effort.",
+          "topicId": "voynich-manuscript"
+        },
+        {
+          "area": "language",
+          "title": "Esperanto",
+          "why": "A language built on purpose so that everyone could read each other.",
+          "topicId": "esperanto"
+        },
+        {
+          "area": "literature",
+          "title": "The Library of Alexandria",
+          "why": "Alexandria, where Greek-speaking Egypt kept its books, was at the heart of the world the Rosetta decree came from.",
+          "topicId": "library-of-alexandria"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "Which three scripts are on the Rosetta Stone?",
+          "options": [
+            "Hieroglyphs, Demotic and ancient Greek",
+            "Hieroglyphs, Latin and Arabic",
+            "Cuneiform, Greek and Latin"
+          ],
+          "answerIndex": 0,
+          "explanation": "Hieroglyphs on top, Demotic in the middle, Greek at the bottom.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "prompt": "When was the stone found?",
+          "options": [
+            "July 1799",
+            "1066",
+            "1900"
+          ],
+          "answerIndex": 0,
+          "explanation": "French soldiers found it in July 1799 near Rosetta.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "prompt": "True or false: scholars read the hieroglyphs as soon as the stone was found.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "It took until 1822, and longer for confident reading.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        },
+        {
+          "prompt": "Who announced the key to how hieroglyphs work in 1822?",
+          "options": [
+            "Jean-François Champollion",
+            "Napoleon Bonaparte",
+            "Thomas Hobbes"
+          ],
+          "answerIndex": 0,
+          "explanation": "Champollion announced it in Paris in September 1822.",
+          "sourceIds": [
+            "wikipedia-rosetta-stone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "The **Rosetta Stone** is part of a **196 BC** decree for King Ptolemy V, carved in **hieroglyphs, Demotic and Greek**.",
+        "French soldiers found it in **July 1799**; the British took it in **1801** and it has been in the **British Museum** since 1802.",
+        "Scholars read the **Greek** first and compared it with the Egyptian versions.",
+        "**Thomas Young** spotted royal names; **Champollion** worked out how hieroglyphs combine sound and meaning signs in **1822**.",
+        "Egypt has asked for the stone to be **returned**, and the British Museum has so far kept it."
+      ],
+      "keyTerms": [
+        {
+          "term": "Hieroglyphs",
+          "definition": "The picture-based writing of ancient Egypt, used for monuments and religious texts."
+        },
+        {
+          "term": "Demotic",
+          "definition": "A fast, cursive Egyptian script used for everyday writing."
+        },
+        {
+          "term": "Cartouche",
+          "definition": "An oval ring around a royal name in hieroglyphic writing."
+        },
+        {
+          "term": "Decipherment",
+          "definition": "Working out how to read a lost script or language."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This read was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

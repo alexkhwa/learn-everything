@@ -104,52 +104,20 @@
   },
   "lessons": [
     {
-      "topicId": "lady-chatterley-trial",
-      "title": "The Lady Chatterley trial",
-      "area": "literature",
+      "topicId": "operation-mincemeat",
+      "title": "Operation Mincemeat",
+      "area": "war",
       "tags": [
-        "literature",
-        "censorship",
-        "law",
-        "social_class",
-        "turning_points"
+        "deception",
+        "espionage",
+        "world_wars",
+        "secrecy",
+        "bizarre"
       ],
-      "text": "In 1960 a British publisher was put on trial for printing a novel. Penguin had decided to publish all of D. H. Lawrence's Lady Chatterley's Lover, banned for over thirty years, and a new law let it call experts to defend it. The prosecutor's most famous question was whether the jury would want their wives or servants to read it. They laughed, and acquitted. The poet Philip Larkin later said the 1960s began around then. What did the trial really decide?",
-      "lessonPath": "lessons/lady-chatterley-trial/lesson.json",
+      "text": "In April 1943 a British submarine released a dead man in a Royal Marines uniform into the sea off Spain. In his briefcase, chained to his coat, were letters that said the Allies would invade Greece, not Sicily. The man was invented, the pocket litter had been rubbed on trousers to look worn, and the letters contained a joke about sardines. The Germans believed it, moved troops and left Sicily thinly defended. How much did it really change the war?",
+      "lessonPath": "lessons/operation-mincemeat/lesson.json",
       "revision": 1,
-      "lessonDate": "2026-12-05"
-    },
-    {
-      "topicId": "hillary-and-tenzing",
-      "title": "Hillary and Tenzing on Everest",
-      "area": "exploration",
-      "tags": [
-        "mountains",
-        "exploration",
-        "firsts",
-        "adventure",
-        "records"
-      ],
-      "text": "At half past eleven on the morning of 29 May 1953, a New Zealand beekeeper and a Sherpa mountaineer stood on the top of the world. Edmund Hillary and Tenzing Norgay had made the first confirmed climb of Everest, after eight earlier expeditions had failed. They stayed only long enough for photographs, and to bury some sweets and a small cross in the snow. But the climb was a team effort of over 400 people. Who was on that team, and who stepped up first?",
-      "lessonPath": "lessons/hillary-and-tenzing/lesson.json",
-      "revision": 1,
-      "lessonDate": "2026-12-04"
-    },
-    {
-      "topicId": "oil-crisis-1973",
-      "title": "The 1973 oil crisis",
-      "area": "economics",
-      "tags": [
-        "energy",
-        "international_relations",
-        "financial_crises",
-        "trade",
-        "transport"
-      ],
-      "text": "In October 1973 a war in the Middle East turned into an economic shock felt in every petrol station on Earth. Arab oil producers cut supplies and banned sales to the United States, and the price of oil roughly quadrupled within months. Drivers queued for hours, speed limits were cut, and some European governments banned Sunday driving. The crisis ended the era of cheap energy, and many of the rules we still live by began there. How did a few barrels change the world?",
-      "lessonPath": "lessons/oil-crisis-1973/lesson.json",
-      "revision": 1,
-      "lessonDate": "2026-12-03"
+      "lessonDate": "2026-12-14"
     },
     {
       "topicId": "sikh-langar",
@@ -165,7 +133,119 @@
       "text": "Every day, in thousands of Sikh temples around the world, volunteers cook a free vegetarian meal and serve it to anyone who walks in, whatever their faith, wealth or background. At the Golden Temple in Amritsar the kitchen feeds an estimated 100,000 people a day. The meal is simple. The idea behind it, which dates back over 500 years, is not: everyone eats side by side, on the floor, as equals. How did a kitchen become a statement about equality?",
       "lessonPath": "lessons/sikh-langar/lesson.json",
       "revision": 1,
-      "lessonDate": "2026-12-02"
+      "lessonDate": "2026-12-13"
+    },
+    {
+      "topicId": "oil-crisis-1973",
+      "title": "The 1973 oil crisis",
+      "area": "economics",
+      "tags": [
+        "energy",
+        "international_relations",
+        "financial_crises",
+        "trade",
+        "transport"
+      ],
+      "text": "In October 1973 a war in the Middle East turned into an economic shock felt in every petrol station on Earth. Arab oil producers cut supplies and banned sales to the United States, and the price of oil roughly quadrupled within months. Drivers queued for hours, speed limits were cut, and some European governments banned Sunday driving. The crisis ended the era of cheap energy, and many of the rules we still live by began there. How did a few barrels change the world?",
+      "lessonPath": "lessons/oil-crisis-1973/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-12"
+    },
+    {
+      "topicId": "rosetta-stone",
+      "title": "The Rosetta Stone",
+      "area": "language",
+      "tags": [
+        "writing_systems",
+        "language",
+        "discovery",
+        "mythology",
+        "pioneers"
+      ],
+      "text": "For about 1,400 years nobody could read Egyptian hieroglyphs. Then in 1799 French soldiers digging a fort wall near Rosetta found a stone with the same decree in three scripts, one of them Greek, which scholars could read. It took 23 years and a fierce rivalry before anyone worked out the hieroglyphs. And the stone's own text is not about anything exciting at all. How did a tax-break decree unlock a civilisation?",
+      "lessonPath": "lessons/rosetta-stone/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-11"
+    },
+    {
+      "topicId": "octopus-intelligence",
+      "title": "Octopus intelligence",
+      "area": "nature",
+      "tags": [
+        "animals",
+        "consciousness",
+        "oceans",
+        "biology",
+        "evolution"
+      ],
+      "text": "An octopus has about as many neurons as a dog, but two thirds of them are not in its head. They sit in its arms, which can taste what they touch and make some decisions on their own. Its last common ancestor with us lived more than 500 million years ago, so its intelligence evolved completely separately from ours. It unscrews jars, escapes from tanks and lives only a year or two. What does it mean to think with a body like that?",
+      "lessonPath": "lessons/octopus-intelligence/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-10"
+    },
+    {
+      "topicId": "tacoma-narrows-bridge",
+      "title": "The Tacoma Narrows Bridge collapse",
+      "area": "disasters",
+      "tags": [
+        "engineering",
+        "failure",
+        "infrastructure",
+        "physics",
+        "disasters"
+      ],
+      "text": "Four months after it opened in 1940, a brand-new suspension bridge in Washington state twisted itself to pieces in a 40 mph wind, while a film camera was running. Builders had nicknamed it \"Galloping Gertie\" because the deck rolled in the wind from the start. The film is still shown to students as a warning. The usual explanation, resonance, turns out to be wrong. So what really destroyed the bridge?",
+      "lessonPath": "lessons/tacoma-narrows-bridge/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-09"
+    },
+    {
+      "topicId": "hillary-and-tenzing",
+      "title": "Hillary and Tenzing on Everest",
+      "area": "exploration",
+      "tags": [
+        "mountains",
+        "exploration",
+        "firsts",
+        "adventure",
+        "records"
+      ],
+      "text": "At half past eleven on the morning of 29 May 1953, a New Zealand beekeeper and a Sherpa mountaineer stood on the top of the world. Edmund Hillary and Tenzing Norgay had made the first confirmed climb of Everest, after eight earlier expeditions had failed. They stayed only long enough for photographs, and to bury some sweets and a small cross in the snow. But the climb was a team effort of over 400 people. Who was on that team, and who stepped up first?",
+      "lessonPath": "lessons/hillary-and-tenzing/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-08"
+    },
+    {
+      "topicId": "ship-of-theseus",
+      "title": "The Ship of Theseus",
+      "area": "philosophy",
+      "tags": [
+        "identity",
+        "thought_experiments",
+        "paradoxes",
+        "mythology",
+        "meaning_of_life"
+      ],
+      "text": "The Athenians kept the ship of their hero Theseus for centuries, replacing each rotten plank with a new one. Eventually not one original piece was left. Was it still the same ship? And if someone had collected all the old planks and rebuilt the ship, which one would be the real one? The puzzle is over two thousand years old, and it is not about boats at all.",
+      "lessonPath": "lessons/ship-of-theseus/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-07"
+    },
+    {
+      "topicId": "lady-chatterley-trial",
+      "title": "The Lady Chatterley trial",
+      "area": "literature",
+      "tags": [
+        "literature",
+        "censorship",
+        "law",
+        "social_class",
+        "turning_points"
+      ],
+      "text": "In 1960 a British publisher was put on trial for printing a novel. Penguin had decided to publish all of D. H. Lawrence's Lady Chatterley's Lover, banned for over thirty years, and a new law let it call experts to defend it. The prosecutor's most famous question was whether the jury would want their wives or servants to read it. They laughed, and acquitted. The poet Philip Larkin later said the 1960s began around then. What did the trial really decide?",
+      "lessonPath": "lessons/lady-chatterley-trial/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-06"
     },
     {
       "topicId": "montgomery-bus-boycott",
@@ -180,6 +260,70 @@
       ],
       "text": "On 1 December 1955 Rosa Parks was arrested for keeping her seat on a Montgomery bus. Four days later, the city's Black residents stopped riding. They walked, shared cars and held out for 381 days, through arrests and bombings, until the Supreme Court said segregated buses were illegal. It made a 26-year-old minister called Martin Luther King Jr. famous, and showed that a boycott can be as powerful as a vote. Who actually organised it, and why was Rosa Parks not the first to be arrested?",
       "lessonPath": "lessons/montgomery-bus-boycott/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-05"
+    },
+    {
+      "topicId": "john-snow-broad-street",
+      "title": "John Snow and the Broad Street pump",
+      "area": "medicine",
+      "tags": [
+        "public_health",
+        "disease",
+        "maps",
+        "cities",
+        "pioneers"
+      ],
+      "text": "In the summer of 1854, cholera tore through one small corner of London's Soho, killing hundreds in days. The experts blamed bad air. One doctor, John Snow, talked to the survivors, marked the deaths on a map and pointed at a single water pump. The pump handle was removed, and a new way of finding the causes of disease was born. The twist is that the story we tell about it is neater than what really happened. What did Snow actually prove?",
+      "lessonPath": "lessons/john-snow-broad-street/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-04"
+    },
+    {
+      "topicId": "monty-hall-problem",
+      "title": "The Monty Hall problem",
+      "area": "mathematics",
+      "tags": [
+        "probability",
+        "mathematics",
+        "games",
+        "cognitive_biases",
+        "controversy"
+      ],
+      "text": "You pick one of three doors. Behind one is a car, behind the others goats. The host, who knows where the car is, opens another door to reveal a goat and asks if you'd like to switch. Should you? In 1990 a magazine columnist said yes, and around 10,000 readers wrote in to say she was wrong, nearly 1,000 of them with PhDs. She was right. Why does the correct answer feel so wrong?",
+      "lessonPath": "lessons/monty-hall-problem/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-03"
+    },
+    {
+      "topicId": "rite-of-spring-riot",
+      "title": "The Rite of Spring premiere",
+      "area": "music",
+      "tags": [
+        "music",
+        "dance",
+        "controversy",
+        "turning_points",
+        "human_behaviour"
+      ],
+      "text": "On 29 May 1913, in a brand-new Paris theatre, the audience of a Stravinsky ballet started jeering from the opening bars. Fans and critics shouted at each other, the dancers could not hear the orchestra and the choreographer shouted the beat from the wings. The piece has since been called one of the most important of the century. But was it really a riot, and who was angry at what? The truth is odder than the legend.",
+      "lessonPath": "lessons/rite-of-spring-riot/lesson.json",
+      "revision": 1,
+      "lessonDate": "2026-12-02"
+    },
+    {
+      "topicId": "voyager-golden-record",
+      "title": "The Voyager Golden Record",
+      "area": "space",
+      "tags": [
+        "space_exploration",
+        "music",
+        "storytelling",
+        "technology",
+        "meaning_of_life"
+      ],
+      "text": "In 1977 NASA launched two spacecraft carrying a gold-plated copper record, each with 116 pictures, the sounds of surf and whales, greetings in 55 languages and music from Bach to Chuck Berry. It was put together in about a year, on a $1,500 budget for the first six weeks. Nobody expects it to be found. So who was it really for?",
+      "lessonPath": "lessons/voyager-golden-record/lesson.json",
       "revision": 1,
       "lessonDate": "2026-12-01"
     },

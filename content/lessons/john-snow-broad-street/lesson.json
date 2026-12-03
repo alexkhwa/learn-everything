@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-04",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-03T15:41:29Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "john-snow-broad-street",
+    "title": "John Snow and the Broad Street pump",
+    "subtitle": "The doctor who mapped an outbreak and changed how we fight disease",
+    "area": "medicine",
+    "tags": [
+      "public_health",
+      "disease",
+      "maps",
+      "cities",
+      "pioneers"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "In the summer of 1854, cholera tore through one small corner of London's Soho, killing hundreds in days. The experts blamed bad air. One doctor, John Snow, talked to the survivors, marked the deaths on a map and pointed at a single water pump. The pump handle was removed, and a new way of finding the causes of disease was born. The twist is that the story we tell about it is neater than what really happened. What did Snow actually prove?"
+  },
+  "related": [
+    "semmelweis-handwashing",
+    "typhoid-mary",
+    "smallpox-eradication",
+    "penicillin-discovery"
+  ],
+  "reviewNotes": [
+    "Facts were checked against the cited Wikipedia articles, which were opened while writing; other reference sites could not be read automatically. A person should check the key claims against stronger sources (for example Snow's own 1855 book) before this counts as reviewed.",
+    "Numbers: 420 deaths in the Broad Street outbreak (127 in the first three days; more than 300 by 10 September); about 3,000 deaths across the wider 1854 epidemic; 14,137 deaths in the 1832 and 1849 outbreaks; households of the Southwark and Vauxhall company had a death rate 14 times higher than those of the Lambeth company at Seething Wells.",
+    "The popular claim that removing the pump handle ended the outbreak is explicitly doubted in the sources (Snow himself said the outbreak was already declining), so the lesson says so.",
+    "Images are from Wikimedia Commons, stored with the lesson with credits."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-1854-broad-street",
+      "title": "1854 Broad Street cholera outbreak",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/1854_Broad_Street_cholera_outbreak"
+    },
+    {
+      "id": "wikipedia-john-snow",
+      "title": "John Snow",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/John_Snow"
+    },
+    {
+      "id": "wikipedia-miasma-theory",
+      "title": "Miasma theory",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Miasma_theory"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "One pump, one map",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On 31 August 1854, cholera broke out around a water pump on Broad Street in Soho, London. Within three days 127 people near the street were dead. Within a week, three quarters of the residents had fled.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The doctors of the day mostly agreed that the disease was carried on foul air. One of them, **John Snow**, did not. He went door to door, asked who had been drinking what, and drew the answer on a map.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street",
+            "wikipedia-john-snow"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know why people blamed bad air, how Snow made his case, what the famous pump-handle story leaves out, and why he is still called a founder of epidemiology.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "A city that did not know why it was sick",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mid-nineteenth-century Soho was crowded and filthy. The London sewer system had not reached it. Cowsheds, slaughterhouses and grease-boiling dens lined the streets, and many cellars had cesspools under the floorboards. When the cesspools overflowed, the authorities began dumping the waste into the River Thames, which was also a source of drinking water.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Cholera had come before. The outbreaks of 1832 and 1849 together killed 14,137 people in London. The explanation most doctors accepted was **miasma theory**: that diseases came from \"bad air\", poisonous particles rising from rotting matter. William Farr, who ran the national statistics of births and deaths, thought the miasma rose from the soil around the Thames.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street",
+            "wikipedia-miasma-theory"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It was not a stupid idea. Dirty places did smell terrible, and dirty places did breed disease. The theory led people to clean up streets and drains, which helped. What it got wrong was the cause, and that mattered when it came to stopping the next outbreak.",
+          "sourceIds": [
+            "wikipedia-miasma-theory",
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "John Snow's 1854 map of cholera deaths around the Broad Street pump in Soho, London",
+          "caption": "Snow's map of the Broad Street area. Deaths are marked as bars on each house; the pump is at the centre of the cluster.",
+          "width": 900,
+          "height": 845,
+          "credit": {
+            "title": "Snow-cholera-map-1.jpg",
+            "author": "John Snow",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASnow-cholera-map-1.jpg",
+            "retrievedAt": "2026-12-03"
+          }
+        },
+        {
+          "type": "keyTerm",
+          "term": "Miasma theory",
+          "definition": "The old belief that diseases such as cholera were caused by poisonous \"bad air\" from rotting matter.",
+          "sourceIds": [
+            "wikipedia-miasma-theory"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "The doctor from Frith Street",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "John Snow was born in York in 1813, the first of nine children of a labourer. He trained as a doctor, earned his MD in 1844 and set up a practice at 54 Frith Street in Soho, right in the area where the outbreak would strike.",
+          "sourceIds": [
+            "wikipedia-john-snow"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "He was already well known for something else. In 1847, only a year after ether arrived in Britain, he published a guide to its use, and he became the most accomplished anaesthetist in the country, working out doses for ether and chloroform. In 1853 Queen Victoria asked him to give her chloroform when her eighth child was born, which helped make pain relief in childbirth acceptable.",
+          "sourceIds": [
+            "wikipedia-john-snow"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Snow had also been thinking about cholera for years. In 1849 he published an essay, \"On the Mode of Communication of Cholera\". He did not know what caused the disease, since germs were not yet accepted, but he believed that something in contaminated water passed from one person to another, because cholera attacked the gut, not the lungs.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street",
+            "wikipedia-john-snow"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "420",
+          "label": "people died in the Broad Street outbreak, 127 of them in the first three days.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "Following the water",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When the outbreak began, Snow went to the spot. With the help of a local curate, Henry Whitehead, he spoke to residents. He found that nearly all the deaths had happened near the pump on Broad Street. Only ten deaths were in houses closer to another pump. In five of those, the families said they always sent to Broad Street because they preferred its water. Three were children who went to school near the pump.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "There was a telling exception. None of the workers in the nearby brewery caught cholera. They were given a daily allowance of beer, so they did not drink the pump water, and the water used in brewing was boiled.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "31 Aug 1854",
+              "text": "Cholera breaks out around the Broad Street pump"
+            },
+            {
+              "when": "7 Sep",
+              "text": "Snow meets the parish Board of Guardians and shows them his evidence"
+            },
+            {
+              "when": "8 Sep",
+              "text": "The pump handle is removed"
+            },
+            {
+              "when": "1855",
+              "text": "Snow publishes a second, longer edition of his book"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Snow also drew a map of the cases, with the pumps marked. The map showed the deaths clustered around Broad Street and thinning out wherever another pump was nearer. The St James parish authorities were persuaded, even though Snow's test of the water under a microscope did not prove it was dangerous, and they had the pump handle removed.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "Why did the brewery workers escape the outbreak?",
+        "options": [
+          "They drank beer instead of the pump water, and brewing boils the water",
+          "They lived outside Soho",
+          "They had already had cholera",
+          "The brewery had a private doctor"
+        ],
+        "answerIndex": 0,
+        "explanation": "They were given a daily beer allowance and so did not drink the pump water, and boiling the wort killed the bacteria in the water used for brewing.",
+        "sourceIds": [
+          "wikipedia-1854-broad-street"
+        ]
+      }
+    },
+    {
+      "id": "around",
+      "type": "lesson",
+      "title": "A cesspit three feet away",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After the outbreak, investigators found the likely cause. The public well had been dug three feet from an old cesspit that had begun to leak. Waste water from washing the nappies of a baby who had caught cholera elsewhere drained into that cesspit. Snow and Whitehead traced the chain back to that baby, the first case.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Snow's best evidence did not come from Broad Street at all. He compared two water companies that both drew water from the Thames. The Southwark and Vauxhall company took its water from a part of the river polluted with London's sewage, while the Lambeth company had moved its intake further upriver. Houses supplied by the first had a cholera death rate 14 times higher than those supplied by the second.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Snow described it as an experiment ready-made: some 300,000 people, rich and poor, were split into two groups without their choice and often without their knowledge, one drinking water with London's sewage in it and the other not. Historians call this a **natural experiment**.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In Deptford, around 90 people died within a few days after clean water turned impure, apparently because a leaking pipe let sewage seep in. It looked much like Soho.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "The neat story and the real one",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "Snow removed the pump handle and that ended the outbreak.",
+          "fact": "The sources say the epidemic may already have been in rapid decline. Many residents had fled, and Snow himself wrote that the attacks had fallen before the water was shut off, so it was impossible to say whether the well still held the infection.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Snow was careful about it. Because so many people had left, he hesitated to draw conclusions from the Broad Street pump alone. His stronger evidence was the comparison of death rates between the two water companies. Closing the pump hardly made a dent in a citywide epidemic that went on to claim nearly 3,000 lives.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "And he did not win at once. Afterwards the officials put the pump handle back. The London Board of Health, which investigated, put the epidemic down to miasma. Accepting Snow's idea would have meant accepting that disease could spread through human waste in drinking water, which was too unpleasant for most people to contemplate.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it still matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Over the following years Snow's argument won. The germ that causes cholera was isolated in 1854, though the finding became well known and accepted only decades later, and Pasteur proposed germ theory in 1861. Snow's work, and the improved water and sewage systems that followed it, led to a great improvement in public health around the world.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street",
+            "wikipedia-john-snow"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "His study is regarded as a founding event of **epidemiology**, the study of how disease spreads through populations. It showed that you can find the cause of an outbreak by counting who got sick and where, even before you know what the germ is. Maps, comparison groups and careful questions are still the basic tools.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street",
+            "wikipedia-john-snow"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Snow died in 1858, at 45, of a stroke. A replica pump was put up in 1992 at the site of the original, and a pub nearby is named after him. His life is a reminder that a good explanation needs evidence, and that persuading people can take longer than finding the answer.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street",
+            "wikipedia-john-snow"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "Snow showed that the cause of a disease can be found by careful counting and comparison, even before anyone can see the germ.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "Spotting causes in messy data shows up everywhere. Here are three connections.",
+      "items": [
+        {
+          "area": "medicine",
+          "title": "Semmelweis and handwashing",
+          "why": "Another doctor who found a life-saving link between dirt and disease by counting, and was ignored for years.",
+          "topicId": "semmelweis-handwashing"
+        },
+        {
+          "area": "medicine",
+          "title": "Typhoid Mary",
+          "why": "The story of a healthy carrier who spread disease, and the clash between public health and personal freedom.",
+          "topicId": "typhoid-mary"
+        },
+        {
+          "area": "mathematics",
+          "title": "The birthday paradox",
+          "why": "Careful counting often gives results that feel wrong, and Snow's case shows why we count anyway.",
+          "topicId": "birthday-paradox"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "What did most doctors in 1854 believe caused cholera?",
+          "options": [
+            "Bad air, called miasma",
+            "Contaminated water",
+            "A virus spread by insects"
+          ],
+          "answerIndex": 0,
+          "explanation": "Miasma theory blamed poisonous \"bad air\" from rotting matter.",
+          "sourceIds": [
+            "wikipedia-miasma-theory"
+          ]
+        },
+        {
+          "prompt": "What did Snow do to build his case?",
+          "options": [
+            "Talked to residents and mapped the deaths around the pumps",
+            "Looked at the germs under a powerful microscope",
+            "Ran a laboratory experiment on animals"
+          ],
+          "answerIndex": 0,
+          "explanation": "He asked residents what water they drank and mapped the cases.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "prompt": "True or false: removing the pump handle clearly ended the outbreak.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "The outbreak may already have been declining, as many residents had fled.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        },
+        {
+          "prompt": "What was the strongest part of Snow's evidence?",
+          "options": [
+            "Comparing death rates between customers of two water companies",
+            "Chemical tests that found cholera in the water",
+            "The brewery's records"
+          ],
+          "answerIndex": 0,
+          "explanation": "Houses served by the Southwark and Vauxhall company had a death rate 14 times higher than those served by Lambeth.",
+          "sourceIds": [
+            "wikipedia-1854-broad-street"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "In 1854 cholera killed **420 people** in a few streets of Soho, in an age when most doctors blamed **bad air**.",
+        "**John Snow** talked to residents and mapped deaths, which clustered around the **Broad Street pump**.",
+        "The **pump handle** was removed, but the outbreak was probably already fading, so that is not the proof it is often made out to be.",
+        "His stronger evidence was a **natural experiment**: customers of two water companies had very different death rates.",
+        "Officials resisted at first, but his method became the foundation of **epidemiology** and of safe water and sewers."
+      ],
+      "keyTerms": [
+        {
+          "term": "Miasma",
+          "definition": "The old idea that disease came from poisonous bad air."
+        },
+        {
+          "term": "Epidemiology",
+          "definition": "The study of how disease spreads in populations and what causes it."
+        },
+        {
+          "term": "Natural experiment",
+          "definition": "A situation in which circumstances happen to split people into comparable groups, so you can study the effect without arranging it."
+        },
+        {
+          "term": "Index case",
+          "definition": "The first known case in an outbreak."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This read was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

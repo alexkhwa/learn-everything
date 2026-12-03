@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-14",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-03T15:41:29Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "operation-mincemeat",
+    "title": "Operation Mincemeat",
+    "subtitle": "The corpse that fooled the Germans",
+    "area": "war",
+    "tags": [
+      "deception",
+      "espionage",
+      "world_wars",
+      "secrecy",
+      "bizarre"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "In April 1943 a British submarine released a dead man in a Royal Marines uniform into the sea off Spain. In his briefcase, chained to his coat, were letters that said the Allies would invade Greece, not Sicily. The man was invented, the pocket litter had been rubbed on trousers to look worn, and the letters contained a joke about sardines. The Germans believed it, moved troops and left Sicily thinly defended. How much did it really change the war?"
+  },
+  "related": [
+    "enigma-bletchley-park",
+    "navajo-code-talkers",
+    "zimmermann-telegram",
+    "dazzle-camouflage"
+  ],
+  "reviewNotes": [
+    "Facts were checked against the cited Wikipedia article, which was opened while writing. A person should check the key claims against stronger sources (for example Ben Macintyre's and Ewen Montagu's books, and the National Archives files) before this counts as reviewed.",
+    "The source itself says the full effect of the operation is not known, and quotes historians who think its impact on the campaign was smaller than the legend suggests. The lesson says so.",
+    "The dead man's identity (Glyndwr Michael) was only established in 1996. The lesson treats him with respect and notes the memorial and the headstone added later.",
+    "Images are from Wikimedia Commons, stored with the lesson with credits."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-operation-mincemeat",
+      "title": "Operation Mincemeat",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Operation_Mincemeat"
+    },
+    {
+      "id": "wikipedia-ewen-montagu",
+      "title": "Ewen Montagu",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ewen_Montagu"
+    },
+    {
+      "id": "wikipedia-allied-invasion-of-sicily",
+      "title": "Allied invasion of Sicily",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Allied_invasion_of_Sicily"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "The man who never was",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In the early hours of 30 April 1943, a British submarine surfaced off the coast of Huelva, in southern Spain. The officers brought a metal canister on deck and lowered a body into the water.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The man wore the uniform of a Royal Marines officer and carried a briefcase. He had a name, a rank, a fiancée and a theatre ticket stub in his pocket. None of it was real. He was the centre of **Operation Mincemeat**, one of the strangest deceptions of the Second World War.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know why the British wanted the Germans to find a body, how they built a person who didn't exist, how the Germans reacted, and how much difference it made.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "Where do you invade next?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "By early 1943 the Allies had succeeded in North Africa and were looking at the next target in Europe. The obvious choice was Sicily: control of the island would open the Mediterranean to Allied shipping and allow an invasion of Italy. At the Casablanca Conference in January 1943, planners agreed on Sicily, codenamed Operation Husky.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The problem was that Sicily was too obvious. Churchill is reputed to have said, \"Everyone but a bloody fool would know that it's Sicily.\" The Allies knew that Hitler feared an invasion of the Balkans, which supplied raw materials to German industry. A wider deception, Operation Barclay, set out to feed that fear, including a fictional army headquartered in Cairo.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The idea for a body came from an old source. In 1939 a naval intelligence paper, the Trout memo, compared deceiving the enemy to fly fishing. Among its schemes, number 28 proposed planting misleading papers on a corpse. Writers had imagined it, and in 1942 a similar trick had worked in the desert, when a corpse carrying a false map in a minefield helped steer German tanks into soft sand.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "The headstone of Major William Martin in the cemetery at Huelva, Spain",
+          "caption": "The grave in Huelva, Spain, of \"Major William Martin\", where the real man's name was added in 1997.",
+          "width": 640,
+          "height": 480,
+          "credit": {
+            "title": "William Martin Lapida-2011-08-12.jpg",
+            "author": "Enrique Conde",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AWilliam_Martin_Lapida-2011-08-12.jpg",
+            "retrievedAt": "2026-12-03"
+          }
+        },
+        {
+          "type": "keyTerm",
+          "term": "Deception operation",
+          "definition": "A military plan designed to make the enemy believe something false so that they act against their own interests.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "Finding the right body",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In late 1942 an intelligence officer, Charles Cholmondeley, proposed a version of the idea, called Trojan Horse. A committee that ran double agents turned it down at first as unworkable, but saw potential, and gave it to the naval representative Ewen Montagu, a lawyer in peacetime.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The pair first checked the practicalities. The pathologist Bernard Spilsbury told them that someone who died in an air crash at sea often dies from shock, not drowning, so lungs full of water were not needed. He also said Spanish doctors, as Roman Catholics, were reluctant to carry out post-mortems.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A London coroner found a suitable body in January 1943: a man who had died after eating rat poison, and who had no relatives to claim him. His identity was kept secret for decades. In 1996 an amateur historian found evidence in the Public Record Office that he was **Glyndwr Michael**, a homeless Welshman. Montagu later described him as someone who had done one worthwhile thing, after his death.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "1 body",
+          "label": "and one invented officer, \"Captain (Acting Major) William Martin\" of the Royal Marines.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "Building a man from scratch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Montagu and Cholmondeley wrote a \"legend\" for the dead man: Captain (Acting Major) William Martin, assigned to Combined Operations Headquarters. Royal Marines came under the Admiralty, so any inquiries could be routed to naval intelligence. They gave him \"pocket litter\" to make him real: a photograph of an invented fiancée named Pam (really an MI5 clerk), two love letters, a receipt for a diamond engagement ring, theatre ticket stubs and a bill from a London club for four nights.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The identity cards looked too new for a long-serving officer, so Montagu spent weeks rubbing them on his trousers. The most important document was a personal letter from a senior general, Sir Archibald Nye, to General Sir Harold Alexander, in which Greece and Sardinia were named as the targets and Sicily as a cover. A letter of introduction included a clumsy joke about sardines, in the hope that the Germans would read it as a hint about Sardinia. A single black eyelash was placed in one letter, to show whether it had been opened.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "Sep 1939",
+              "text": "The Trout memo suggests planting papers on a corpse"
+            },
+            {
+              "when": "28 Jan 1943",
+              "text": "A suitable body is found"
+            },
+            {
+              "when": "17 Apr 1943",
+              "text": "The body is packed in dry ice and sent to the submarine HMS Seraph"
+            },
+            {
+              "when": "30 Apr 1943",
+              "text": "The body is released off Huelva and found by a fisherman"
+            },
+            {
+              "when": "9 Jul 1943",
+              "text": "The Allies invade Sicily"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The body was kept in a canister of dry ice, which filled it with carbon dioxide and drove out the oxygen, preserving it without refrigeration. Even then there was a last-minute hitch: the feet had frozen, and an electric heater was used to defrost them enough to put the boots on.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "Why did the planners choose to put the body off the coast of Spain?",
+        "options": [
+          "Spain was officially neutral but known to co-operate with German intelligence",
+          "Spain was an Allied country",
+          "The submarine could not go further",
+          "Spanish fishermen were paid to find it"
+        ],
+        "answerIndex": 0,
+        "explanation": "The nominally neutral Spanish government was known to co-operate with the Abwehr, the German military intelligence service.",
+        "sourceIds": [
+          "wikipedia-operation-mincemeat"
+        ]
+      }
+    },
+    {
+      "id": "around",
+      "type": "lesson",
+      "title": "Swallowed rod, line and sinker",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A Spanish fisherman found the body at about half past nine on 30 April and soldiers took it to Huelva. The British vice-consul played his part, and a series of pre-scripted cables passed between British officials in Spain and London, knowing that the Germans had broken the code and were reading them.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A Spanish autopsy was held. The doctors signed a death certificate for Major Martin for \"asphyxiation through immersion in the sea\". He was buried in Huelva with full military honours. The briefcase went to Spanish naval headquarters, and the Germans were able to see copies of its contents, before the Spanish returned the originals to the British on 11 May.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In London, forensic examination showed the eyelash was gone and the paper had been folded more than once, proving the letters had been taken out and read. On 14 May a German message, decrypted at Bletchley Park through the Ultra programme, warned that the invasion would be in the Balkans, with a feint at the Dodecanese. A British officer wired Churchill: \"Mincemeat swallowed rod, line and sinker by the right people.\"",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hitler agreed. He ordered the 1st Panzer Division to Greece, and by the end of June German strength on Sardinia had doubled to 10,000 men. Seven more German divisions moved to Greece. Sicily received no reinforcements.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "How much did it really matter?",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "Operation Mincemeat won the Allies the battle for Sicily.",
+          "fact": "The source says the full effect is not known. Sicily fell more quickly than expected, with fewer Allied losses than predicted, but historians point to other factors, including Hitler's distrust of the Italians and his obsession with the Balkans. One calls Mincemeat \"perhaps the most successful single deception operation of the entire war\", while arguing that it and Operation Barclay mattered less to the Sicily campaign than that obsession.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The Allies invaded Sicily on the night of 9 and 10 July 1943, in a large amphibious and airborne operation followed by a six-week land campaign that ended on 17 August. Even four hours after the landings began, German aircraft were still leaving Sicily to reinforce Sardinia. Hitler remained convinced for some time that the real attack was still to come in the Balkans. One historian argues that this delayed German plans elsewhere: he suspended the Kursk offensive on 13 July, partly because he assumed Sicily was a feint.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sicily fell on 17 August after 65,000 Germans delayed 400,000 American and British troops long enough for many to evacuate to the mainland. Meanwhile Mussolini was removed from power by his own government in late July.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat",
+            "wikipedia-allied-invasion-of-sicily"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it still matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Montagu, who went on to be Judge Advocate of the Fleet, was awarded the OBE in 1944. German documents found after the war showed that the false information went all the way to Hitler's headquarters, and the historian Hugh Trevor-Roper called it the best deception in the history of military deception. After a novel in 1950 used a similar plot, the security services decided to publish the story, and Montagu wrote *The Man Who Never Was* (1953) in a weekend. It sold two million copies and became a 1956 film. A second film, *Operation Mincemeat*, appeared in 2021, and the story has also been staged as a musical.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat",
+            "wikipedia-ewen-montagu"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The man at the centre was long anonymous. In 1997 the Commonwealth War Graves Commission added a line to the headstone in Huelva: \"Glyndwr Michael served as Major William Martin RM\". In 2021 a memorial to him was placed at the mortuary in Hackney, London.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The operation is a case study in how deception works: build a story the enemy already wants to believe, make it look like an accident, and let the enemy's own suspicion do the work. It also shows why details such as worn identity cards and an eyelash matter.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "It shows how a convincing false story, built from small details, can steer an enemy, and how hard it is to know afterwards exactly what it achieved.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "Secrets, codes and deception. Here are three connections.",
+      "items": [
+        {
+          "area": "war",
+          "title": "Enigma and Bletchley Park",
+          "why": "The Ultra decrypts from Bletchley Park are how the British knew the Germans had fallen for the trick.",
+          "topicId": "enigma-bletchley-park"
+        },
+        {
+          "area": "war",
+          "title": "The Navajo code talkers",
+          "why": "Another wartime secret, this time a language the enemy could not break.",
+          "topicId": "navajo-code-talkers"
+        },
+        {
+          "area": "war",
+          "title": "Dazzle camouflage",
+          "why": "Another case of deception designed to confuse an enemy, aimed at ships rather than armies.",
+          "topicId": "dazzle-camouflage"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "What was the real Allied target?",
+          "options": [
+            "Sicily",
+            "Greece",
+            "Sardinia"
+          ],
+          "answerIndex": 0,
+          "explanation": "The Allies invaded Sicily on 9 July 1943. The documents suggested Greece and Sardinia.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "prompt": "Who was the man whose body was used?",
+          "options": [
+            "Glyndwr Michael, a homeless man from Wales",
+            "A Royal Marines officer called William Martin",
+            "An MI5 clerk"
+          ],
+          "answerIndex": 0,
+          "explanation": "His identity was established in 1996. \"William Martin\" was invented.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "prompt": "True or false: historians agree that Mincemeat alone decided the Sicily campaign.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "The source says its full effect is not known, and other factors mattered too.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        },
+        {
+          "prompt": "What was the black eyelash for?",
+          "options": [
+            "To check whether the letters had been opened",
+            "To identify the body",
+            "As a signal to the submarine"
+          ],
+          "answerIndex": 0,
+          "explanation": "Its absence showed that the letters had been taken out and read.",
+          "sourceIds": [
+            "wikipedia-operation-mincemeat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "In **April 1943** the British floated a body, dressed as a Royal Marines officer, off **Spain**, with false invasion papers.",
+        "The man was **Glyndwr Michael**; **\"William Martin\"** was invented, with pocket litter to make him real.",
+        "Spanish officials let German intelligence see the letters, and **Ultra decrypts** showed the Germans believed them.",
+        "Hitler moved troops towards **Greece and Sardinia**; **Sicily** received no reinforcements.",
+        "Its true effect is **debated**: other factors, such as Hitler's Balkans fears, also mattered."
+      ],
+      "keyTerms": [
+        {
+          "term": "Deception operation",
+          "definition": "A plan to make the enemy believe something false."
+        },
+        {
+          "term": "Pocket litter",
+          "definition": "Ordinary items carried by a person, used to make a false identity convincing."
+        },
+        {
+          "term": "Abwehr",
+          "definition": "German military intelligence in the Second World War."
+        },
+        {
+          "term": "Ultra",
+          "definition": "The British codename for intelligence from decoded German messages."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This read was put together from this reference. Credits for the images are listed below it."
+    }
+  ]
+}

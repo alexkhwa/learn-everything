@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "kind": "daily-learn",
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "revision": 1,
   "edition": "global",
-  "generatedAt": "2026-12-02T19:23:14Z",
+  "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
     "method": "ai-assisted",
     "model": "claude-sonnet-5-5",

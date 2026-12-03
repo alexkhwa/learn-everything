@@ -3,7 +3,7 @@
 // repository, so a new install has something to show before it has downloaded
 // anything and works fully offline. It mirrors the repository's layout:
 // the manifest, the topic catalogue, the lesson library index, and the lesson
-// and World Today for the newest N days (default 14).
+// and World Today for the newest N days (default 20).
 //
 // Usage: node tools/sync-content.mjs [path to content repository] [--days N]
 //        (default: ../learn-everything-content-public next to this repository)
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const at = args.indexOf("--days");
-const keepDays = at >= 0 ? Number(args[at + 1]) : 14;
+const keepDays = at >= 0 ? Number(args[at + 1]) : 20;
 const repo = resolve(args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--days") || join(root, "..", "learn-everything-content-public"));
 if (!existsSync(join(repo, "manifest.json"))) { console.error(`No manifest.json in ${repo}`); process.exit(1); }
 

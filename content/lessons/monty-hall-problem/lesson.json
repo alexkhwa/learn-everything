@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-03",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-03T15:41:29Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "monty-hall-problem",
+    "title": "The Monty Hall problem",
+    "subtitle": "Why switching doors wins twice as often, and why nobody believes it",
+    "area": "mathematics",
+    "tags": [
+      "probability",
+      "mathematics",
+      "games",
+      "cognitive_biases",
+      "controversy"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "You pick one of three doors. Behind one is a car, behind the others goats. The host, who knows where the car is, opens another door to reveal a goat and asks if you'd like to switch. Should you? In 1990 a magazine columnist said yes, and around 10,000 readers wrote in to say she was wrong, nearly 1,000 of them with PhDs. She was right. Why does the correct answer feel so wrong?"
+  },
+  "related": [
+    "birthday-paradox",
+    "prisoners-dilemma",
+    "gamblers-fallacy",
+    "pascals-wager"
+  ],
+  "reviewNotes": [
+    "Facts were checked against the cited Wikipedia articles, which were opened while writing. A person should check the key claims against stronger sources (for example the cited papers and Marilyn vos Savant's own columns) before this counts as reviewed.",
+    "The 2/3 result depends on the standard assumptions about the host, which the lesson states explicitly. The real game show did not follow them, as Monty Hall himself pointed out; the lesson says so.",
+    "The study figure (13% of 228 people chose to switch) is quoted from the source's description of one study, not a general rule.",
+    "This demo lesson has no picture yet: an image still has to be chosen from Wikimedia Commons (public domain or Creative Commons only) and added with its credit."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-monty-hall-problem",
+      "title": "Monty Hall problem",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
+    },
+    {
+      "id": "wikipedia-marilyn-vos-savant",
+      "title": "Marilyn vos Savant",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Marilyn_vos_Savant"
+    },
+    {
+      "id": "wikipedia-lets-make-a-deal",
+      "title": "Let's Make a Deal",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Let%27s_Make_a_Deal"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "Three doors",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You are on a game show. In front of you are three closed doors. Behind one is a car. Behind the other two are goats. You pick a door, say number 1.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The host, who knows what is behind every door, opens another one, say number 3, and shows you a goat. Then he asks: \"Do you want to switch to door number 2?\" Is it to your advantage to switch?",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know the answer, why it surprised thousands of experts, how to convince yourself with a pack of cards, and why the real game show never worked this way.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "A puzzle with a famous name",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The puzzle is named after Monty Hall, the host of the American game show *Let's Make a Deal*, which began in 1963. The show's defining feature was that traders were offered a choice between keeping something and swapping it for something hidden, and the hidden item could be valuable or a comic \"zonk\" prize.",
+          "sourceIds": [
+            "wikipedia-lets-make-a-deal",
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The problem was first posed in letters to the journal *The American Statistician* in 1975 by the statistician Steve Selvin. It earned its fame in September 1990, when a reader named Craig Whitaker sent it to Marilyn vos Savant, who writes the \"Ask Marilyn\" column in *Parade* magazine, and who was listed in the Guinness Book of Records for the highest recorded IQ, a category it has since retired.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem",
+            "wikipedia-marilyn-vos-savant"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Her answer: switch. Under the standard assumptions, switching wins the car with probability 2/3, and staying wins only 1/3 of the time.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "keyTerm",
+          "term": "Probability",
+          "definition": "A number from 0 to 1 saying how likely something is.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "Why switching wins",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The key is to look at the first choice. When you pick a door, there is a 1/3 chance the car is behind it and a 2/3 chance it is behind one of the other two.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Then the host opens one of the other doors, always showing a goat. That does not change the 1/3 chance that your own door is right, because he would have shown you a goat either way. But the whole 2/3 chance that the car was among the other two doors now sits on the one that is left closed.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Another way to see it: you can stay with your one door, or take the other two doors, with the host kindly opening the losing one for you. Put like that, two doors are better than one.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "comparison",
+          "leftTitle": "Stay with door 1",
+          "rightTitle": "Switch to the other door",
+          "rows": [
+            {
+              "label": "Chance of the car",
+              "left": "1 in 3",
+              "right": "2 in 3"
+            },
+            {
+              "label": "When you win",
+              "left": "Only if your first guess was right",
+              "right": "Whenever your first guess was wrong"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "2/3",
+          "label": "chance of winning the car by switching, under the standard assumptions.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "The assumptions that matter",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The answer depends on how the host behaves, and the *Parade* version did not spell this out. The standard assumptions, which Savant's solution implies, are:",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The host must always open a door you did not pick. He must always reveal a goat and never the car. And he must always offer you the chance to switch. The car is also assumed to be placed at random behind one of the doors.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "1889",
+              "text": "Joseph Bertrand publishes a similar puzzle with boxes of coins"
+            },
+            {
+              "when": "1959",
+              "text": "Martin Gardner publishes the equivalent \"three prisoners\" problem"
+            },
+            {
+              "when": "1975",
+              "text": "Steve Selvin poses the problem in letters to The American Statistician"
+            },
+            {
+              "when": "Sep 1990",
+              "text": "Marilyn vos Savant answers it in Parade magazine"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Change the host's behaviour and the answer changes. If the host opened a door at random and happened to show a goat, switching and staying would be equally good. What matters is that the host knows where the car is and always avoids it.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "Why does the host opening a goat door not change the chance that your first door is right?",
+        "options": [
+          "He would have shown a goat whatever you picked, so it tells you nothing about your door",
+          "The host chooses at random",
+          "The goats move after each round",
+          "The car is always behind door 1"
+        ],
+        "answerIndex": 0,
+        "explanation": "He always opens a goat door among the two you did not pick, so his action gives information about the other doors but not about yours.",
+        "sourceIds": [
+          "wikipedia-monty-hall-problem"
+        ]
+      }
+    },
+    {
+      "id": "around",
+      "type": "lesson",
+      "title": "Ten thousand letters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Savant received thousands of letters, the vast majority of them, including many from readers with doctorates, saying she was wrong. She estimated about 10,000 letters in all, nearly 1,000 signed by PhDs, many on the letterheads of mathematics and science departments. *Parade* ran four columns on the problem, an unusual number, and the problem became known as \"Marilyn and the Goats\".",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem",
+            "wikipedia-marilyn-vos-savant"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "To explain, she suggested a shell game: put a pea under one of three shells, ask someone to put a finger on one, then lift an empty one of the other two. She also suggested trying it with three playing cards. A million doors helped, too: you pick one, the host opens all the others except door 777,777. \"You'd switch to that door pretty fast, wouldn't you?\"",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Even a very famous mathematician was not convinced at first. Paul Erdős, one of the most prolific mathematicians in history, remained unconvinced until he was shown a computer simulation.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The argument spread to other newspapers, including the *New York Times*, and the columnist Cecil Adams of *The Straight Dope* first said the odds must be 1 in 2, then agreed, after a reader wrote in, that he had been mathematically wrong.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "Why the truth feels false",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "With two doors left, each has a 50-50 chance, so it doesn't matter whether you switch.",
+          "fact": "The two doors are not equal. The door you chose started with a 1/3 chance and the host's choice did not change that. When one study asked 228 people, only 13% chose to switch.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The source suggests why. People strongly tend to think probability is divided evenly among the unknown options, whether or not it is. There are also biases at work: the endowment effect, valuing the door you already \"own\", the status quo bias, and a preference for making a mistake by doing nothing than by acting.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Pigeons, interestingly, learn quickly to always switch when they are given the problem again and again, unlike humans.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "And the real show was different. Monty Hall himself told a reporter that he controlled how the game went and played on the contestant's psychology, so the theoretical answer didn't apply to the actual show. He opened a wrong door to build excitement, but offered a known lesser prize, such as $100 in cash, not a chance to switch. As he wrote to Selvin: \"no trading boxes after the selection.\"",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it still matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You can test it yourself. Take three cards, one of them the \"car\", and play a few dozen rounds with a friend as the host. Always switching wins about two times out of three. With a whole pack of cards, the car card is with the host 51 times out of 52, and stays with the host no matter how many other cards are discarded.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The problem is a lasting example of a **veridical paradox**: the answer is so counterintuitive it can seem absurd, but it can be shown to be true. It is used to teach probability and also to show how much our intuitions about chance can mislead us, even when we are experts.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The lesson goes beyond games: new information changes the odds only if you understand how it was produced. A doctor reading a test result, a juror weighing evidence or a person reading a headline all face the same question about who was choosing what to show them.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "The Monty Hall problem shows that our gut sense of probability can be wrong, and that how information is produced matters as much as the information itself.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "Chance, choice and surprise. Here are three connections.",
+      "items": [
+        {
+          "area": "mathematics",
+          "title": "The birthday paradox",
+          "why": "Another probability result that feels wrong until you count carefully.",
+          "topicId": "birthday-paradox"
+        },
+        {
+          "area": "mathematics",
+          "title": "The gambler's fallacy",
+          "why": "Another way our intuition about chance goes astray.",
+          "topicId": "gamblers-fallacy"
+        },
+        {
+          "area": "philosophy",
+          "title": "The prisoner's dilemma",
+          "why": "A game about choices where the best-looking move is not the best one.",
+          "topicId": "prisoners-dilemma"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "Under the standard assumptions, what is the chance of winning the car by switching?",
+          "options": [
+            "2/3",
+            "1/2",
+            "1/3"
+          ],
+          "answerIndex": 0,
+          "explanation": "Switching wins 2 out of 3 times.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "prompt": "Who answered the question in Parade magazine in 1990?",
+          "options": [
+            "Marilyn vos Savant",
+            "Monty Hall",
+            "Paul Erdős"
+          ],
+          "answerIndex": 0,
+          "explanation": "Her \"Ask Marilyn\" column popularised the problem.",
+          "sourceIds": [
+            "wikipedia-marilyn-vos-savant"
+          ]
+        },
+        {
+          "prompt": "True or false: Monty Hall's real show worked exactly like the puzzle.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "Hall said he controlled the game and did not offer a swap of doors.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        },
+        {
+          "prompt": "What must the host always do under the standard assumptions?",
+          "options": [
+            "Open a door with a goat that you did not pick",
+            "Open the door you picked",
+            "Reveal the car"
+          ],
+          "answerIndex": 0,
+          "explanation": "He always opens a goat door you did not choose and offers a swap.",
+          "sourceIds": [
+            "wikipedia-monty-hall-problem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "Pick a door, the host opens a goat door, and you may **switch**. Switching wins **2/3** of the time.",
+        "It works because the host **knows** where the car is and **always** avoids it.",
+        "Marilyn vos Savant's 1990 column brought around **10,000 letters**, many saying she was wrong.",
+        "Most people think the last two doors are **50-50**, a deeply rooted intuition.",
+        "The **real show** did not offer the switch the puzzle describes."
+      ],
+      "keyTerms": [
+        {
+          "term": "Probability",
+          "definition": "A number from 0 to 1 showing how likely something is."
+        },
+        {
+          "term": "Veridical paradox",
+          "definition": "A result that seems absurd but is true."
+        },
+        {
+          "term": "Simulation",
+          "definition": "Repeating a game many times to see how often each strategy wins."
+        },
+        {
+          "term": "Status quo bias",
+          "definition": "A preference for keeping things as they are."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This read was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-02",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-03T15:41:29Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "rite-of-spring-riot",
+    "title": "The Rite of Spring premiere",
+    "subtitle": "The night in Paris when a ballet drowned out its own orchestra",
+    "area": "music",
+    "tags": [
+      "music",
+      "dance",
+      "controversy",
+      "turning_points",
+      "human_behaviour"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "On 29 May 1913, in a brand-new Paris theatre, the audience of a Stravinsky ballet started jeering from the opening bars. Fans and critics shouted at each other, the dancers could not hear the orchestra and the choreographer shouted the beat from the wings. The piece has since been called one of the most important of the century. But was it really a riot, and who was angry at what? The truth is odder than the legend."
+  },
+  "related": [
+    "cage-four-thirty-three",
+    "stradivarius",
+    "day-the-music-died",
+    "mozart-requiem"
+  ],
+  "reviewNotes": [
+    "Facts were checked against the cited Wikipedia articles, which were opened while writing; the premiere account in particular draws on several eyewitnesses who disagree, and the lesson says so. A person should check the key claims against stronger sources before this counts as reviewed.",
+    "The lesson deliberately does not repeat the unreliable anecdotes the source itself debunks (Saint-Saëns walking out, the cab ride to the Bois de Boulogne).",
+    "The source notes that the word \"riot\" did not appear until reviews of later performances in 1924. The lesson presents the label as a legend.",
+    "Images are from Wikimedia Commons, stored with the lesson with credits."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-rite-of-spring",
+      "title": "The Rite of Spring",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Rite_of_Spring"
+    },
+    {
+      "id": "wikipedia-stravinsky",
+      "title": "Igor Stravinsky",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Igor_Stravinsky"
+    },
+    {
+      "id": "wikipedia-ballets-russes",
+      "title": "Ballets Russes",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ballets_Russes"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "A noisy night in Paris",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On the evening of 29 May 1913, the Théâtre des Champs-Élysées in Paris was full and splendidly dressed. The programme finished with a new ballet by a young Russian composer, Igor Stravinsky. Before long, the audience was making so much noise that the dancers could not hear the orchestra.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It has been called a riot. The truth is a little more complicated, and a lot more interesting: the story is about music, dance, taste and a crowd that came with its mind already made up.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know what *The Rite of Spring* was, who was angry about what, how much of the \"riot\" story is true, and why this loud evening still matters to music.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "The Russians come to Paris",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In 1909 the impresario Sergei Diaghilev launched the **Ballets Russes** in Paris. His aim was to bring Russian music and art to western audiences, and then to produce new works in a distinctively twentieth-century style. He recruited the choreographer Michel Fokine, the designer Léon Bakst and the dancer Vaslav Nijinsky.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring",
+            "wikipedia-ballets-russes"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Stravinsky came to his attention after a concert in Saint Petersburg. Stravinsky had begun to study law and had private lessons in harmony and counterpoint, and was a pupil of the composer Rimsky-Korsakov. Diaghilev asked him to write for the Ballets Russes. *The Firebird* (1910) was a great public success, and *Petrushka* (1911) followed.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring",
+            "wikipedia-stravinsky"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The third project was *The Rite of Spring* (*Le Sacre du printemps*). Stravinsky worked out the idea with Nicholas Roerich, an artist and expert on folk art and ancient rituals. Its subtitle was \"Pictures of Pagan Russia\": a series of rites welcoming spring, after which a young girl is chosen as a sacrifice and dances herself to death.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "Igor Stravinsky in a portrait photograph",
+          "caption": "Igor Stravinsky, the composer of The Rite of Spring.",
+          "width": 700,
+          "height": 846,
+          "credit": {
+            "title": "Igor Stravinsky LOC 32392u.jpg",
+            "author": "George Grantham Bain Collection",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AIgor_Stravinsky_LOC_32392u.jpg",
+            "retrievedAt": "2026-12-03"
+          }
+        },
+        {
+          "type": "keyTerm",
+          "term": "Ballets Russes",
+          "definition": "A travelling Russian ballet company founded by Sergei Diaghilev in 1909, which commissioned many of the century's most daring ballets.",
+          "sourceIds": [
+            "wikipedia-ballets-russes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "A different kind of music",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Stravinsky wrote most of the score in the winter of 1911 and 1912, in a tiny, sparsely furnished room in Clarens, Switzerland, with a muted upright piano. He completed the full orchestral score on 8 March 1913.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The music broke many habits of its day. It experimented with rhythm, stress, harmony and dissonance, and used unusual metres and sudden changes. It is also rooted in folk music: the opening bassoon melody comes from an anthology of Lithuanian folk songs, and other tunes have been traced to Russian collections. Analysts see the paradox that this revolutionary piece is grounded in Russian tradition.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Nijinsky, who had caused a near-scandal with his first choreography, was asked to design the dance. His steps were not graceful. Dancers stamped and lurched, turned inwards and moved like earthbound figures. The scholar Richard Taruskin has argued that it was not the music but \"the ugly earthbound lurching and stomping\" devised by Nijinsky that did the shocking.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "29 May 1913",
+          "label": "the evening of the premiere, at the new Théâtre des Champs-Élysées in Paris.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "The evening itself",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The theatre had opened only weeks before, and its manager had paid Diaghilev 25,000 francs a performance, double the previous year. The dress rehearsal, in front of the press, went peacefully, though one critic worried that the public might react badly if they thought they were being mocked.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "At the premiere, accounts differ about when the trouble started. Some say it began in the introduction and grew when the curtain went up on the stamping dancers. Stravinsky wrote that derisive laughter at the first bars disgusted him and he left to watch from the wings. Marie Rambert, who assisted Nijinsky, recalled that it was soon impossible to hear the music on stage. Stravinsky remembered that the uproar drowned out Nijinsky, who was shouting the step numbers to the dancers.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "Summer 1911",
+              "text": "Stravinsky and Roerich fix the scenario"
+            },
+            {
+              "when": "8 Mar 1913",
+              "text": "Stravinsky completes the orchestral score"
+            },
+            {
+              "when": "29 May 1913",
+              "text": "Premiere in Paris"
+            },
+            {
+              "when": "13 Jun 1913",
+              "text": "Last of the first six Paris performances"
+            },
+            {
+              "when": "18 Feb 1914",
+              "text": "First concert performance, without the ballet"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The conductor Pierre Monteux believed the trouble began when two groups in the audience, the wealthy and fashionable and the bohemian avant-garde, started attacking each other. The anger then turned on the orchestra, and things were thrown at the players. Monteux and his orchestra played on. Around forty of the worst offenders were ejected. The unrest settled in the second part, and there were several curtain calls at the end.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "According to the source, what did many witnesses say the audience was reacting to most?",
+        "options": [
+          "The choreography, more than the music",
+          "The ticket prices",
+          "A mistake by the orchestra",
+          "The new theatre building"
+        ],
+        "answerIndex": 0,
+        "explanation": "Several people argued the demonstrations were aimed at Nijinsky's choreography rather than at the music.",
+        "sourceIds": [
+          "wikipedia-rite-of-spring"
+        ]
+      }
+    },
+    {
+      "id": "around",
+      "type": "lesson",
+      "title": "Who was really angry?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Reviews were mixed. Le Figaro's critic called the work \"a laborious and puerile barbarity\". But another critic, writing in the leading theatre magazine, thought the performance superb and the disturbances merely \"a rowdy debate\" between two ill-mannered factions.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Some critics felt the protests were aimed at the dance, not the score, and one said he saw no direct hostility to the composer. Stravinsky himself later said that the choreography was \"incomparable\" apart from a few places, and that he and Diaghilev went to a dinner afterwards in a satisfied mood.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The ballet was performed five more times in Paris, mostly calmly, and then in London. The composer Giacomo Puccini saw the second Paris night and called the music \"the work of a madman\", and noted that \"the public hissed, laughed, and applauded\".",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Nijinsky's original dances were performed only eight times. After the 1920s a new choreography by Léonide Massine replaced it, and later choreographers followed. In the 1980s, the Joffrey Ballet in Los Angeles reconstructed Nijinsky's original.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "How much of the legend is true?",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "The premiere of The Rite of Spring was a full-scale riot, with the audience furiously rejecting the music.",
+          "fact": "The disturbance was real and loud, and some people were ejected. But the source says the word \"riot\" appeared only in reviews of later performances in 1924, more than a decade later. Eyewitnesses disagree, and some of the best-known stories have been undermined: one writer who claimed someone beat on his head actually attended the second night, and Saint-Saëns was not at the premiere at all.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Part of the legend rests on stories that were told long after the event, by people who liked a good story. Stravinsky himself wrote about the evening in his autobiography in 1936, and his memory and other witnesses' did not always match. The honest summary is that there was a big, noisy argument, that it was mostly directed at the dance, and that how loud it was is hard to say.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "What is certain is what came afterwards: as a concert piece, without the ballet, the work was a success from the start. In April 1914 the composer was carried out of a Paris hall on the shoulders of admirers.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it still matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "*The Rite of Spring* is regarded as one of the first modernist works and one of the most influential pieces of music of the 20th century. The conductor Leonard Bernstein called it \"the most important piece of music of the 20th century\", and more books have been written about it than about almost any other ballet.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It influenced composers such as Edgard Varèse, who was in the audience in 1913, and Aaron Copland. It is a staple of leading orchestras and one of the most recorded works in the classical repertoire. In 1940 Walt Disney's film *Fantasia* used it for a sequence on the Earth's prehistory, which introduced it to many people who had never heard it.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The premiere also shows how a crowd's mood can shape what people hear. Many in the audience arrived expecting a beautiful ballet or a scandal, and found what they came for. Taste changes, and what shocks one generation can seem the height of tradition to the next.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "A ballet that divided a theatre in 1913 changed the sound of the century, and its story reminds us to question legends that are too neat.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "Art that shocks, and art that changes the rules. Here are three connections.",
+      "items": [
+        {
+          "area": "music",
+          "title": "Cage's 4'33\"",
+          "why": "Another piece that provoked its first audience, by asking what counts as music at all.",
+          "topicId": "cage-four-thirty-three"
+        },
+        {
+          "area": "music",
+          "title": "Stradivarius violins",
+          "why": "Another musical legend where the myth is larger than the evidence.",
+          "topicId": "stradivarius"
+        },
+        {
+          "area": "film",
+          "title": "The War of the Worlds broadcast",
+          "why": "Another famous night whose panic story was told bigger than it was.",
+          "topicId": "war-of-the-worlds-broadcast"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "Who commissioned *The Rite of Spring*?",
+          "options": [
+            "Sergei Diaghilev, for the Ballets Russes",
+            "The Paris Opera",
+            "Claude Debussy"
+          ],
+          "answerIndex": 0,
+          "explanation": "It was written for Diaghilev's Ballets Russes 1913 season.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "prompt": "Where did Stravinsky write most of the score?",
+          "options": [
+            "A tiny room in Clarens, Switzerland",
+            "A Paris concert hall",
+            "A Moscow palace"
+          ],
+          "answerIndex": 0,
+          "explanation": "He worked in a small closet-sized room with a muted upright piano.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "prompt": "True or false: the word \"riot\" was used from the very first night.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "The source says it appeared only in reviews of later performances in 1924.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        },
+        {
+          "prompt": "What happened to the music after the ballet's first run?",
+          "options": [
+            "It became a famous concert piece",
+            "It was never performed again",
+            "It was banned in France"
+          ],
+          "answerIndex": 0,
+          "explanation": "As a concert work it was a success from 1914.",
+          "sourceIds": [
+            "wikipedia-rite-of-spring"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "*The Rite of Spring* was written by **Stravinsky** for Diaghilev's **Ballets Russes**, with choreography by **Nijinsky**.",
+        "At the **premiere on 29 May 1913** the audience made so much noise that the dancers struggled to hear the orchestra.",
+        "Witnesses disagree, and many believe the anger was aimed more at the **choreography** than the music.",
+        "The word **\"riot\"** came later, and some famous anecdotes were later shown to be wrong.",
+        "As a concert piece it became one of the most influential works of the century."
+      ],
+      "keyTerms": [
+        {
+          "term": "Ballets Russes",
+          "definition": "Diaghilev's travelling company of dancers, composers and artists, active from 1909."
+        },
+        {
+          "term": "Modernism",
+          "definition": "A movement in the arts that broke with traditional forms in the early twentieth century."
+        },
+        {
+          "term": "Choreography",
+          "definition": "The design of the movements in a dance."
+        },
+        {
+          "term": "Premiere",
+          "definition": "The first public performance of a work."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This read was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

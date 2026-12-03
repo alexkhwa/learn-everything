@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-10",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-03T15:41:29Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "octopus-intelligence",
+    "title": "Octopus intelligence",
+    "subtitle": "A clever animal that evolved its mind on a completely different plan",
+    "area": "nature",
+    "tags": [
+      "animals",
+      "consciousness",
+      "oceans",
+      "biology",
+      "evolution"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "An octopus has about as many neurons as a dog, but two thirds of them are not in its head. They sit in its arms, which can taste what they touch and make some decisions on their own. Its last common ancestor with us lived more than 500 million years ago, so its intelligence evolved completely separately from ours. It unscrews jars, escapes from tanks and lives only a year or two. What does it mean to think with a body like that?"
+  },
+  "related": [
+    "crow-intelligence",
+    "mantis-shrimp",
+    "tardigrades",
+    "bee-waggle-dance"
+  ],
+  "reviewNotes": [
+    "Facts were checked against the two cited Wikipedia articles, which were opened while writing. A person should check the key claims against stronger sources (for example the cited research papers) before this counts as reviewed.",
+    "Cephalopod intelligence is described in the sources as controversial and hard to measure. The lesson says so, and avoids stronger claims (for example that octopuses \"feel\" in the way we do).",
+    "The coconut-shell claim is contested in the source, so it is described as such. Several results (observational learning, tool use) are flagged as disputed by the source.",
+    "Images are from Wikimedia Commons, stored with the lesson with credits."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-octopus",
+      "title": "Octopus",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Octopus"
+    },
+    {
+      "id": "wikipedia-peter-godfrey-smith",
+      "title": "Peter Godfrey-Smith",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Peter_Godfrey-Smith"
+    },
+    {
+      "id": "wikipedia-cephalopod-intelligence",
+      "title": "Cephalopod intelligence",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cephalopod_intelligence"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "A mind with eight arms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In many aquariums there is a story about an octopus that is found at night in a tank it does not belong in. It has climbed out of its own, crossed the floor, fed on the occupants of another tank and gone home again.",
+          "sourceIds": [
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Octopuses are molluscs, relatives of snails and clams. Yet they are widely considered the most intelligent animals without a backbone. And the way their mind is built is nothing like ours.",
+          "sourceIds": [
+            "wikipedia-cephalopod-intelligence",
+            "wikipedia-octopus"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know where an octopus keeps its neurons, what it can do that surprises scientists, why its intelligence counts as a separate invention, and why its short life is part of the puzzle.",
+          "sourceIds": [
+            "wikipedia-cephalopod-intelligence",
+            "wikipedia-octopus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "A very different body",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An octopus is a soft-bodied animal with eight arms, no skeleton and no outer shell. There are some 300 species, living from coral reefs to the deep sea. The body is soft enough to squeeze through any gap that is bigger than its hard parts, which are only the beak and, in some, a few small structures.",
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Its insides are odd too. An octopus has **three hearts**: one pumps blood around the body, and two pump blood through the gills. Its blood carries oxygen using a copper-based protein called haemocyanin, rather than the iron-based haemoglobin in ours, and that gives the blood a bluish colour.",
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "A common octopus resting on the sea floor",
+          "caption": "A common octopus (Octopus vulgaris) on the sea floor.",
+          "width": 900,
+          "height": 600,
+          "credit": {
+            "title": "Pulpo común (Octopus vulgaris), Parque natural de la Arrábida, Portugal, 2020-07-21, DD 46.jpg",
+            "author": "Diego Delso",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APulpo_com%C3%BAn_(Octopus_vulgaris)%2C_Parque_natural_de_la_Arr%C3%A1bida%2C_Portugal%2C_2020-07-21%2C_DD_46.jpg",
+            "retrievedAt": "2026-12-03"
+          }
+        },
+        {
+          "type": "bigNumber",
+          "value": "3",
+          "label": "hearts: one for the body and one for each of the two gills.",
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        },
+        {
+          "type": "keyTerm",
+          "term": "Cephalopod",
+          "definition": "A group of soft-bodied sea molluscs that includes octopuses, squid, cuttlefish and nautiluses.",
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "Neurons in the arms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An octopus has a more expansive nervous system than any other invertebrate: over 500 million neurons, about the same as a dog. But two thirds of them are not in the brain. They sit in the nerve cords of its arms.",
+          "sourceIds": [
+            "wikipedia-octopus",
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This lets the arms do some things on their own. Learning mainly happens in the brain, but the arms can make decisions independently once they have the information. An arm that has been cut off can still move and respond to touch. The suckers have chemical sensors, so the octopus can taste what it touches.",
+          "sourceIds": [
+            "wikipedia-octopus",
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The octopus also has camera-like eyes, and skin that changes colour and texture in an instant. Special cells called chromatophores hold yellow, orange, red, brown or black pigment, and the animal uses them to blend in with the background, to startle predators and, in some species, to signal.",
+          "sourceIds": [
+            "wikipedia-octopus",
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Octopuses can even take on the look of other animals. The mimic octopus combines its flexible body with colour change to resemble more dangerous animals, such as lionfish, sea snakes and eels.",
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "Puzzles, jars and escapes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Octopuses can solve puzzles that need pushing or pulling. They can unscrew the lids of containers and open the latches of boxes to get the food inside. They remember the solutions and can solve the same puzzle when it is presented in a different arrangement.",
+          "sourceIds": [
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "They are also natural escape artists. Their intelligence and soft bodies let them escape from supposedly secure tanks in public aquariums. In one German aquarium an octopus named Otto juggled hermit crabs, struck the glass with a rock and, more than once, caused a short circuit by shooting a jet of water at the lamp above his tank.",
+          "sourceIds": [
+            "wikipedia-octopus",
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "~530 million years ago",
+              "text": "The ancestors of cephalopods appear, in the Cambrian"
+            },
+            {
+              "when": "~416 million years ago",
+              "text": "The group that includes octopuses splits from the nautiloids"
+            },
+            {
+              "when": "Jurassic",
+              "text": "The first octopuses arise"
+            },
+            {
+              "when": "Today",
+              "text": "About 300 species of octopus"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In the wild, some octopuses collect discarded coconut shells, carry them off and reassemble them as a shelter, which some researchers count as tool use. Others block their den entrances with stones or shells. This reading is contested: some biologists argue the shells are just protection while carrying them.",
+          "sourceIds": [
+            "wikipedia-cephalopod-intelligence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "Where are most of an octopus's neurons?",
+        "options": [
+          "In its arms",
+          "In its head",
+          "Spread evenly through its body",
+          "In its three hearts"
+        ],
+        "answerIndex": 0,
+        "explanation": "About two thirds of its neurons are in the nerve cords of its arms.",
+        "sourceIds": [
+          "wikipedia-octopus"
+        ]
+      }
+    },
+    {
+      "id": "around",
+      "type": "lesson",
+      "title": "Eight arms, one mind",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "It is hard to say what this is like for the octopus, and scientists are careful. The extent of cephalopod intelligence is controversial and difficult to measure, partly because there is nothing that exactly matches it among animals with backbones. What is widely accepted is that octopuses have impressive spatial learning, navigation and hunting skills.",
+          "sourceIds": [
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Their sleep looks surprisingly like ours. Octopuses seem to have a quiet sleep, lasting around an hour, in which their eyes close and their skin turns pale, followed by a very short active sleep, in which the eyes and body move and breathing speeds up.",
+          "sourceIds": [
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "They have also been studied for how they learn. In one experiment, common octopuses that watched others choose one of two objects went on to pick the same object. The study concluded that octopuses can learn by watching, although other researchers dispute this.",
+          "sourceIds": [
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Octopuses are mostly solitary, though a few live in groups. Captive ones do better with stimulation: bored octopuses become lethargic.",
+          "sourceIds": [
+            "wikipedia-octopus",
+            "wikipedia-cephalopod-intelligence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "Two ways to be clever",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "Octopuses are clever because they are like us, only wetter.",
+          "fact": "The common ancestor of octopuses and humans was a simple, worm-like animal that lived more than 500 million years ago. Octopus intelligence evolved separately, on a nervous system built on a completely different plan.",
+          "sourceIds": [
+            "wikipedia-octopus",
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This is why the philosopher Peter Godfrey-Smith, an Australian philosopher of science and a diver who has watched cephalopods in the wild, compared them to hypothetical intelligent extraterrestrials. His 2016 book *Other Minds* explores how consciousness and intelligence evolved in cephalopods compared with mammals and birds. Their mammal-like intelligence evolved independently, so studying octopuses shows how minds can be built in more than one way.",
+          "sourceIds": [
+            "wikipedia-octopus",
+            "wikipedia-cephalopod-intelligence",
+            "wikipedia-peter-godfrey-smith"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "And it is a short life. Octopuses live for up to four years, and some species complete their life cycle in less than half a year. After breeding they enter a final stage of senescence: males after mating, females after laying their eggs. They stop feeding, weaken and degenerate. Removing the optic glands after spawning has been shown to extend their lives.",
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It is a puzzle that such a capable animal has so little time to use its mind, and nobody has a settled answer.",
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it still matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Because of their intelligence, cephalopods are often protected by animal testing rules that do not usually cover invertebrates. In the UK, the common octopus was the only invertebrate protected under the Animals (Scientific Procedures) Act from 1993 to 2012, and the Animal Welfare (Sentience) Act 2022 recognises cephalopods and decapods as sentient. Cephalopods are the only invertebrates covered by a 2010 EU directive on animals used for science.",
+          "sourceIds": [
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Octopuses also inspire engineers. Their arms move and sense largely on their own, and in 2015 a team in Italy built soft-bodied robots that could crawl and swim, imitating those features.",
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "And they challenge us to think about intelligence. If a mind can arise in a soft animal with eight arms and a distributed nervous system, intelligence might not need a skeleton, a skull or a family.",
+          "sourceIds": [
+            "wikipedia-octopus",
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "Octopuses show that intelligence can be built in more than one way, which changes how we think about minds and about how we treat animals.",
+          "sourceIds": [
+            "wikipedia-cephalopod-intelligence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "Clever animals appear all over the natural world. Here are three connections.",
+      "items": [
+        {
+          "area": "nature",
+          "title": "Crow intelligence",
+          "why": "Another group that evolved advanced thinking from a very different starting point, using tools and solving puzzles.",
+          "topicId": "crow-intelligence"
+        },
+        {
+          "area": "nature",
+          "title": "The bee waggle dance",
+          "why": "A tiny brain that communicates the direction and distance of food to its hive-mates.",
+          "topicId": "bee-waggle-dance"
+        },
+        {
+          "area": "philosophy",
+          "title": "The Ship of Theseus",
+          "why": "Questions about identity get odd when a mind is spread through the body, as in an octopus.",
+          "topicId": "ship-of-theseus"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "Roughly how many neurons does an octopus have?",
+          "options": [
+            "Over 500 million",
+            "About 100,000",
+            "About 86 billion"
+          ],
+          "answerIndex": 0,
+          "explanation": "Over 500 million, around the same as a dog.",
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        },
+        {
+          "prompt": "How many hearts does an octopus have?",
+          "options": [
+            "Three",
+            "One",
+            "Eight"
+          ],
+          "answerIndex": 0,
+          "explanation": "One main heart and two gill hearts.",
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        },
+        {
+          "prompt": "True or false: octopus intelligence evolved from the same ancestor as ours, so it works the same way.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "It evolved independently, on a very different nervous system.",
+          "sourceIds": [
+            "wikipedia-cephalopod-intelligence"
+          ]
+        },
+        {
+          "prompt": "What happens to most octopuses after breeding?",
+          "options": [
+            "They enter a final stage of decline and die",
+            "They live another ten years",
+            "They change sex"
+          ],
+          "answerIndex": 0,
+          "explanation": "Senescence follows mating or egg-laying, and they die soon after.",
+          "sourceIds": [
+            "wikipedia-octopus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "Octopuses are soft-bodied molluscs with **three hearts** and blue, copper-based blood.",
+        "They have over **500 million neurons**, and about **two thirds are in the arms**, which can act with some independence.",
+        "They solve puzzles, open jars and escape tanks, though the extent of their intelligence is **debated**.",
+        "Their intelligence **evolved separately** from ours, so it shows minds can be built in more than one way.",
+        "Most live only **a year or two to four years** and decline after breeding."
+      ],
+      "keyTerms": [
+        {
+          "term": "Cephalopod",
+          "definition": "A sea mollusc such as an octopus, squid, cuttlefish or nautilus."
+        },
+        {
+          "term": "Chromatophore",
+          "definition": "A skin cell containing pigment that lets an animal change colour."
+        },
+        {
+          "term": "Senescence",
+          "definition": "The breakdown of the body's function at the end of life."
+        },
+        {
+          "term": "Invertebrate",
+          "definition": "An animal without a backbone."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This read was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}

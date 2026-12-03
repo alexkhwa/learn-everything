@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "kind": "daily-learn",
+  "date": "2026-12-01",
+  "revision": 1,
+  "edition": "global",
+  "generatedAt": "2026-12-03T15:41:29Z",
+  "generator": {
+    "method": "ai-assisted",
+    "model": "claude-sonnet-5-5",
+    "reviewed": false
+  },
+  "sample": true,
+  "topic": {
+    "id": "voyager-golden-record",
+    "title": "The Voyager Golden Record",
+    "subtitle": "A message in a bottle, thrown into the cosmic ocean",
+    "area": "space",
+    "tags": [
+      "space_exploration",
+      "music",
+      "storytelling",
+      "technology",
+      "meaning_of_life"
+    ],
+    "difficulty": "beginner",
+    "estimatedMinutes": 9
+  },
+  "bite": {
+    "text": "In 1977 NASA launched two spacecraft carrying a gold-plated copper record, each with 116 pictures, the sounds of surf and whales, greetings in 55 languages and music from Bach to Chuck Berry. It was put together in about a year, on a $1,500 budget for the first six weeks. Nobody expects it to be found. So who was it really for?"
+  },
+  "related": [
+    "pale-blue-dot",
+    "laika",
+    "fermi-paradox",
+    "wow-signal"
+  ],
+  "reviewNotes": [
+    "Facts were checked against the two cited Wikipedia articles, which were opened while writing. A person should check the key claims against NASA's own pages before this counts as reviewed.",
+    "The two sources describe when Voyager 1 entered interstellar space differently (one gives 12 September 2013, the date of the announcement; the other gives 25 August 2012, the crossing). The lesson uses the crossing date and says it was announced in 2013.",
+    "The claim about the cost of a Beatles licence (a telegram demanding $50,000 per record) is disputed in the source by another team member, so it is left out. The distance figure is from the source as of November 2026 and will change.",
+    "Images are from Wikimedia Commons, stored with the lesson with credits."
+  ],
+  "sources": [
+    {
+      "id": "wikipedia-voyager-golden-record",
+      "title": "Voyager Golden Record",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Voyager_Golden_Record"
+    },
+    {
+      "id": "wikipedia-pioneer-plaque",
+      "title": "Pioneer plaque",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pioneer_plaque"
+    },
+    {
+      "id": "wikipedia-voyager-1",
+      "title": "Voyager 1",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Voyager_1"
+    }
+  ],
+  "pages": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "title": "A record for no one in particular",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In 1977, two spacecraft left Florida carrying something unusual for a science mission: a gold-plated phonograph record, with instructions for playing it taped to the cover.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The record holds sounds and pictures selected to portray the diversity of life and culture on Earth, for any intelligent alien who may find it. It is a time capsule, and it is still travelling.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "By the end",
+          "text": "You'll know what is on the Golden Record, how it was made, how it is meant to be played, and why sending it is a hopeful act more than a practical one.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene",
+      "type": "lesson",
+      "title": "From a plaque to a record",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voyager 1 and Voyager 2 were launched by NASA in 1977 to explore the outer planets. Like their predecessors Pioneer 10 and 11, which carried a simple plaque, they also carried a message for any extraterrestrial who might find them. The Pioneer plaques, placed on Pioneer 10 (1972) and Pioneer 11 (1973), showed nude figures of a man and a woman and symbols about the spacecraft's origin. Sagan, with Frank Drake, had been given only three weeks to design the first one.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record",
+            "wikipedia-voyager-1",
+            "wikipedia-pioneer-plaque"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The idea of putting information about humanity on the Voyagers came from John R. Casani, the project manager. He delegated it to the astronomer Carl Sagan, who, with colleagues Linda Salzman and Frank Drake, decided that a metal phonograph record would outlast magnetic tape in the harsh conditions of space.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The budget was modest: $1,500 for six weeks of work, though Sagan and his colleagues contributed more money themselves. The record also had to be as light as the Pioneer plaque. Choosing the contents took almost a year.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "image",
+          "url": "images/hero.jpg",
+          "alt": "The aluminium cover of the Voyager Golden Record, engraved with symbols that explain how to play it",
+          "caption": "The aluminium cover of the Voyager Golden Records, engraved with instructions for playing them.",
+          "width": 800,
+          "height": 800,
+          "credit": {
+            "title": "The Sounds of Earth Record Cover - GPN-2000-001978.jpg",
+            "author": "NASA/JPL",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThe_Sounds_of_Earth_Record_Cover_-_GPN-2000-001978.jpg",
+            "retrievedAt": "2026-12-03"
+          }
+        },
+        {
+          "type": "keyTerm",
+          "term": "Time capsule",
+          "definition": "A collection of objects or messages sealed up to be found in the future.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-1",
+      "type": "lesson",
+      "title": "What is on it",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A committee chaired by Sagan chose 116 images (one used for calibration) and many natural sounds, including surf, wind, thunder, birdsong and whales. For human voices there are spoken greetings in 55 ancient and modern languages, among them one in English from the UN Secretary-General and one from Sagan's six-year-old son.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "There are other human sounds too: footsteps, laughter and a message in Morse code, *Per aspera ad astra*, \"through hardships to the stars\". The record also carries a printed message from the US president, Jimmy Carter.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The music ranges across cultures and centuries: Bach, Mozart, Beethoven and Stravinsky, and also Louis Armstrong, Blind Willie Johnson, Chuck Berry, and pieces from China, India, Bulgaria and Azerbaijan. Including Berry's \"Johnny B. Goode\" was controversial. When the ethnomusicologist Alan Lomax objected that rock music was \"adolescent\", Sagan replied, \"There are a lot of adolescents on the planet.\"",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "bigNumber",
+          "value": "116",
+          "label": "pictures on the record, one of them used for calibration, plus 55 greetings and about an hour of music.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "story-2",
+      "type": "lesson",
+      "title": "How to play a record you have never seen",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The cover is the instruction manual. A diagram shows the record and the stylus, in the right position to play it from the outside in. Around it, in binary, is the time one rotation takes: 3.6 seconds, measured in units based on the radiation of the hydrogen atom, a quantity that is the same everywhere in the universe.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The pictures are stored as sound. Played back, they trace a picture in 512 vertical lines, rather like an old analogue television. A sample circle on the cover lets the finder check they have decoded it correctly. Colour images are stored as three pictures in sequence, one for each of red, green and blue.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The cover also carries a map of the Sun's position relative to 14 pulsars, and an electroplated sample of uranium-238, a radioactive element with a half-life of 4.468 billion years. A finder could use how much has decayed to work out how old the record is.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "when": "5 Sep 1977",
+              "text": "Voyager 1 is launched, after Voyager 2 on 20 August"
+            },
+            {
+              "when": "1990",
+              "text": "Voyager 1 passes the orbit of Pluto and takes the \"Pale Blue Dot\" photograph"
+            },
+            {
+              "when": "Aug 2012",
+              "text": "Voyager 1 crosses into interstellar space, announced in 2013"
+            },
+            {
+              "when": "~40,000 years from now",
+              "text": "Voyager 1 passes within about 1.6 to 1.8 light-years of a star called Gliese 445"
+            }
+          ],
+          "sourceIds": [
+            "wikipedia-voyager-golden-record",
+            "wikipedia-voyager-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "type": "check",
+      "title": "Check yourself",
+      "question": {
+        "prompt": "Why was the record made of gold-plated copper rather than a magnetic tape?",
+        "options": [
+          "A metal record would last longer in the conditions of space",
+          "Gold makes the sound better",
+          "NASA had no tape",
+          "Aliens prefer metal"
+        ],
+        "answerIndex": 0,
+        "explanation": "Sagan's team judged that a metal phonograph record would outlast magnetic tape in the outer space environment.",
+        "sourceIds": [
+          "wikipedia-voyager-golden-record"
+        ]
+      }
+    },
+    {
+      "id": "around",
+      "type": "lesson",
+      "title": "Behind the scenes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The team included Sagan as project director, Ann Druyan as creative director, the artist Jon Lomberg, the ethnomusicologists Robert E. Brown and Alan Lomax, Timothy Ferris as producer and a young Jimmy Iovine as sound engineer.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Some contents are personal. The record carries an hour-long recording of Ann Druyan's brainwaves, compressed into a minute of audio, made while she thought about the history of Earth, its problems and what it was like to fall in love.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "NASA, after criticism of the nude figures on the Pioneer plaque, did not allow a photograph of a naked couple. Only a silhouette was included, though a drawing of vertebrate evolution does include anatomically correct figures.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record",
+            "wikipedia-pioneer-plaque"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The record is a copper disc, 30 centimetres across, plated with nickel then gold. Etched by hand in the blank run-out groove is the inscription \"To the makers of music, all worlds, all times\". Because it was not in the original specification, the record was at first rejected, until Sagan persuaded the administrator to accept it.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "type": "lesson",
+      "title": "Who is it for?",
+      "blocks": [
+        {
+          "type": "mythFact",
+          "myth": "The Golden Record is aimed at aliens, and will be played one day.",
+          "fact": "Neither spacecraft is heading for any particular star. Voyager 1 will pass about 1.6 light-years from Gliese 445 in around 40,000 years. Sagan himself said that the record would only be found and played if advanced space-faring civilisations exist in interstellar space, and that launching it says something hopeful about life on this planet.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "So the record works in two directions. It is a message to whoever might find it, but it was also a chance for people on Earth to decide how to describe themselves in a hundred and sixteen pictures, an hour of music and a handful of greetings, and to argue about it.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It reads as a **time capsule**. The opening message, written for the other side, ends: \"We are attempting to survive our time so we may live into yours.\"",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "type": "lesson",
+      "title": "Why it still matters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Voyager 1 is now the farthest human-made object from Earth. As of November 2026 it was 173 astronomical units away, about 25.9 billion kilometres. It crossed the heliopause, the edge of the Sun's influence, and entered interstellar space on 25 August 2012, making it the first spacecraft to do so.",
+          "sourceIds": [
+            "wikipedia-voyager-1"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Both spacecraft are still working, though ageing. Four of Voyager 1's eleven instruments were operating as of 2023, and engineers have revived thrusters that had been dormant for decades. The record aboard is protected from the damage of space better than most things on Earth.",
+          "sourceIds": [
+            "wikipedia-voyager-1",
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "On Earth, the record's contents were put online in 2015, when NASA uploaded the audio to SoundCloud, and a book, *Murmurs of Earth*, described how it was made. It still raises a question every generation can answer for itself: if you could send one hour of sound and 116 pictures to the future, what would you choose?",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "blue",
+          "label": "Why it matters",
+          "text": "The Golden Record is a record of what we thought was worth saying about ourselves, in a form built to last billions of years.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connections",
+      "type": "connections",
+      "title": "Connections",
+      "intro": "Space, communication and meaning. Here are three connections.",
+      "items": [
+        {
+          "area": "space",
+          "title": "Pale Blue Dot",
+          "why": "Voyager 1 also took the famous photograph of Earth as a tiny speck, in February 1990.",
+          "topicId": "pale-blue-dot"
+        },
+        {
+          "area": "space",
+          "title": "The Fermi paradox",
+          "why": "If there is anyone out there to receive a message, why haven't we heard from them?",
+          "topicId": "fermi-paradox"
+        },
+        {
+          "area": "space",
+          "title": "Laika",
+          "why": "Another message from Earth sent into space, with a very different cost.",
+          "topicId": "laika"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "Quick quiz",
+      "questions": [
+        {
+          "prompt": "Who chaired the committee that chose the record's contents?",
+          "options": [
+            "Carl Sagan",
+            "The US president",
+            "Neil Armstrong"
+          ],
+          "answerIndex": 0,
+          "explanation": "Sagan chaired the committee that selected the contents.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "prompt": "How many languages are in the spoken greetings?",
+          "options": [
+            "55",
+            "12",
+            "116"
+          ],
+          "answerIndex": 0,
+          "explanation": "There are greetings in 55 ancient and modern languages. (116 is the number of pictures.)",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "prompt": "True or false: either spacecraft is heading towards a particular star.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answerIndex": 1,
+          "explanation": "Neither is. Voyager 1 will pass about 1.6 light-years from Gliese 445 in about 40,000 years.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        },
+        {
+          "prompt": "What does the uranium-238 on the cover allow a finder to work out?",
+          "options": [
+            "How old the record is",
+            "Where it came from",
+            "How to play it"
+          ],
+          "answerIndex": 0,
+          "explanation": "Its half-life of 4.468 billion years lets a finder date the record.",
+          "sourceIds": [
+            "wikipedia-voyager-golden-record"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Summary sheet",
+      "keyPoints": [
+        "Two identical **gold-plated copper records** were launched on **Voyager 1 and 2** in 1977.",
+        "They hold **116 images**, natural sounds, greetings in **55 languages** and music from many cultures.",
+        "The **cover** shows how to play it, using physical constants that are the same everywhere in the universe.",
+        "Neither probe is aimed at a star. Sagan said **launching it is a hopeful act**, even if it is never found.",
+        "**Voyager 1** crossed into interstellar space in 2012 and is still the farthest human-made object."
+      ],
+      "keyTerms": [
+        {
+          "term": "Voyager",
+          "definition": "A pair of NASA space probes launched in 1977 to explore the outer planets and beyond."
+        },
+        {
+          "term": "Heliopause",
+          "definition": "The boundary where the Sun's influence ends and interstellar space begins."
+        },
+        {
+          "term": "Half-life",
+          "definition": "The time it takes for half of a radioactive material to decay."
+        },
+        {
+          "term": "Time capsule",
+          "definition": "Objects or messages sealed up to be found in the future."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "sources",
+      "title": "Sources",
+      "intro": "This read was put together from these references. Credits for the images are listed below them."
+    }
+  ]
+}
