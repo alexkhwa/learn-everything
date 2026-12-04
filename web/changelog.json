@@ -11,6 +11,7 @@
         "At the top and bottom of a page, only the content moves: the sidebar and the top bar of a read stay put",
         "In the Explore carousel, cards at the ends now shrink and fade out instead of being cut off; they stay in the row and return as you scroll",
         "The first time you open a read after starting the app, a short loading screen shows a line like \"Gathering resources…\" or \"Building a mind palace…\". Reopening it in the same session skips it",
+        "A Statistics page in the sidebar: a table ranking the topics you like most, with the number of likes for each",
         "Settings has a small \"Clear my Data\" link at the bottom, with a ? that explains it: it clears your streak, articles read, liked topics, quiz scores and name, and starts you from zero. Your data is stored only on your device, never sent anywhere",
         "Loading screens last a random time, between half a second and three seconds (most often about one and a half), and the line under the spinner only appears after three quarters of a second"
       ]

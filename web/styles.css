@@ -1353,3 +1353,15 @@ html[data-splash] .splash { display: flex; }
 .help-btn:hover { color: var(--blue-text); border-color: var(--blue-text); }
 .my-data-page p { color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
 .my-data-list { margin: 0 0 14px; padding-left: 20px; color: var(--ink-2); font-size: 14.5px; line-height: 1.7; }
+
+/* ---------- Statistics page ---------- */
+.stats-page { padding-bottom: 60px; }
+.rank-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 16px; }
+.rank-table th, .rank-table td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.rank-table thead th { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.rank-table tbody th { font-weight: 650; }
+.rank-table .rank-num { width: 4.5rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rank-table .rank-likes { width: 5rem; text-align: right; font-weight: 700; color: var(--blue-text); font-variant-numeric: tabular-nums; }
+.rank-table .rank-num.top { color: var(--red-text); font-weight: 750; }
+.stats-empty { margin-top: 12px; padding: 26px 20px; border: 2px dashed var(--line); border-radius: 18px; color: var(--ink-2); }
+.stats-empty p { margin: 0 0 6px; }

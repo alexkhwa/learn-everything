@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Statistics</title>
+  <script src="settings-boot.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="splash" id="splash" role="status" aria-label="Loading Learn Everything">
+    <div class="splash-inner">
+      <div class="splash-spinner" aria-hidden="true"></div>
+      <p class="splash-line"></p>
+      <p class="splash-src"></p>
+    </div>
+  </div>
+  <div class="app-main">
+    <header class="topbar mobile-only">
+      <div class="wrap">
+        <a class="icon-btn" href="index.html" data-keep-date aria-label="Back to home" style="margin-left:-10px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+        <span class="topbar-title">Statistics</span>
+      </div>
+    </header>
+    <main class="wrap stats-page" id="app">
+      <header class="wt-header">
+        <div class="eyebrow blue">Your profile</div>
+        <h1 class="display">Statistics</h1>
+        <p class="lede">The topics you like most, ranked by number of likes.</p>
+      </header>
+      <div id="stats-body" aria-live="polite"></div>
+    </main>
+  </div>
+  <script type="module" src="statistics.js"></script>
+</body>
+</html>

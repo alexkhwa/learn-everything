@@ -24,7 +24,7 @@ const plain = process.argv.includes("--plain");
 cpSync(join(root, "web"), dist, { recursive: true, filter: (src) => plain || !/[\\/]web[\\/][^\\/]+\.js$/.test(src) });
 cpSync(join(root, "content"), join(dist, "content"), { recursive: true });
 if (!plain) {
-  const pages = ["home", "daily-learn", "world-today", "whats-new"].map((n) => join(root, "web", `${n}.js`));
+  const pages = ["home", "daily-learn", "world-today", "whats-new", "statistics"].map((n) => join(root, "web", `${n}.js`));
   await build({
     entryPoints: pages,
     outdir: dist,

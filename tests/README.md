@@ -11,4 +11,5 @@ node tests/stress-load.cjs      # 1,095 ratings, rapid clicks, 100 page loads, 4
 node tests/streak-edge.cjs      # streak across DST, year ends, leap day, gaps and a clock set backwards
 node tests/layout-and-splash.cjs  # sidebar and top bar stay fixed; loading-screen length spread; quote delay
 node tests/clear-my-data.cjs      # Settings > Clear my Data: what it clears and what it keeps
+node tests/statistics.cjs         # the Statistics page: empty state, ranking with ties, sidebar item
 ```

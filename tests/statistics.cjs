@@ -1,0 +1,16 @@
+const { chromium } = require('playwright'); const U='http://localhost:8000/'; const S=(process.argv[2] || require('os').tmpdir());
+(async()=>{ const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:1100,height:800}}); const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>{ sessionStorage.setItem('le:launched','1'); localStorage.setItem('le:source-url','http://127.0.0.1:8001/'); });
+await p.goto(U+'statistics.html'); await p.waitForTimeout(1500);
+console.log('empty state:', (await p.textContent('.stats-empty')).trim().replace(/\s+/g,' ').slice(0,80));
+await p.screenshot({path:S+'/stats-empty.png'});
+await p.evaluate(async()=>{ const m=await import('/ratings.js'); for (const [id,r] of [['octopus-intelligence','up'],['crow-intelligence','up'],['mantis-shrimp','up'],['tardigrades','up'],['rosetta-stone','up'],['monty-hall-problem','down']]) await m.rateTopic(id,r); });
+await p.reload(); await p.waitForTimeout(1500);
+const rows=await p.$$eval('.rank-table tbody tr',trs=>trs.map(t=>[...t.children].map(c=>c.textContent.trim()).join(' | ')));
+console.log(rows.length,'rows'); console.log(rows.slice(0,14).join('\n'));
+console.log('headers:', await p.$$eval('.rank-table thead th',h=>h.map(x=>x.textContent)));
+console.log('sidebar items:', await p.$$eval('.sidebar nav a',a=>a.map(x=>x.textContent.trim()+(x.getAttribute('aria-current')?'*':''))));
+await p.screenshot({path:S+'/stats-table.png'});
+await p.setViewportSize({width:390,height:800}); await p.waitForTimeout(300); await p.screenshot({path:S+'/stats-phone.png'});
+console.log('overflowX phone:', await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth), '| tabbar:', await p.$$eval('.tabbar a, .tabbar button',a=>a.map(x=>x.textContent.trim())));
+console.log('errors',errs); await b.close(); })();
