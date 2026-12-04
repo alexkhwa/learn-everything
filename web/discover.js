@@ -1,19 +1,21 @@
 // The "Explore more for you" carousel on the home page.
 //
-// It shows a selection of "bites" (short trailer cards for topics) chosen from
-// the pool using the interests profile built from ratings (see ratings.js):
-//   - most picks are drawn from the topics whose tags you've liked,
-//   - about one in five is a surprise, so the profile keeps learning,
-//   - topics you've already read or rated are left out.
-// "Refresh" draws a new selection. Until you've read or rated something there
-// is nothing to go on, so the carousel says so instead of guessing.
+// It shows "bites" (short trailer cards for topics), and the ones that have a
+// read come first, so every card you can open is up front:
+//   - the unread, unrated reads are all shown (up to MAX_CARDS), ordered by the
+//     interests profile built from ratings (see ratings.js), with some randomness
+//     and about one in five a surprise, so the profile keeps learning,
+//   - if there are fewer than MIN_CARDS of those, "coming soon" teasers for topics
+//     that have no read yet fill the end of the row (they can be rated, not opened).
+// A card opens its read when you click it. "Refresh" draws a new order.
 
 import { esc, inline } from "./common.js";
 import { loadLibrary } from "./sources.js";
 import { completedTopicIds } from "./progress.js";
 import { loadRatings, currentProfile, rateTopic, loadCatalogue } from "./ratings.js";
 
-const COUNT = 10;
+const MIN_CARDS = 10; // teasers fill the row up to this many when there are fewer reads
+const MAX_CARDS = 15;
 const SURPRISE_SHARE = 0.2;
 const SIGNAL_WEIGHT = 5; // how strongly liked tags pull a bite towards the front
 
@@ -32,7 +34,7 @@ export function biteScore(bite, profile) {
  * with some randomness, so a refresh gives a different mix), plus surprises
  * from the rest. `rng` returns a number in [0, 1).
  */
-export function pickBites({ bites, profile, excluded = new Set(), count = COUNT, surpriseShare = SURPRISE_SHARE, rng = Math.random }) {
+export function pickBites({ bites, profile, excluded = new Set(), count = MIN_CARDS, surpriseShare = SURPRISE_SHARE, rng = Math.random }) {
   const pool = bites.filter((b) => !excluded.has(b.topicId));
   if (!pool.length) return [];
   const surprises = Math.min(Math.max(1, Math.round(count * surpriseShare)), Math.max(0, pool.length - 1));
@@ -57,17 +59,29 @@ export function pickBites({ bites, profile, excluded = new Set(), count = COUNT,
   return out.slice(0, count);
 }
 
+/** The cards to show: readable reads first, then teasers only if the row is short. */
+export function buildCarousel({ bites, profile, excluded = new Set(), rng = Math.random }) {
+  const reads = bites.filter((b) => !b.preview && !excluded.has(b.topicId));
+  const picked = pickBites({ bites: reads, profile, excluded, count: MAX_CARDS, rng });
+  if (picked.length >= MIN_CARDS) return picked;
+  const teasers = pickBites({ bites: bites.filter((b) => b.preview), profile, excluded, count: MIN_CARDS - picked.length, rng });
+  return [...picked, ...teasers];
+}
+
 // ---------- Rendering ----------
 
 function renderCard(b, areaNames) {
   const area = areaNames[b.area] ?? b.area;
+  const href = `daily-learn.html?topic=${encodeURIComponent(b.topicId)}`;
   const link = !b.preview
-    ? `<a class="bite-go" href="daily-learn.html?topic=${encodeURIComponent(b.topicId)}">Read it <span aria-hidden="true">→</span></a>`
-    : `<span class="bite-soon">Preview · coming soon</span>`;
+    ? `<a class="bite-go" href="${href}" tabindex="-1" aria-hidden="true">Read it <span aria-hidden="true">→</span></a>`
+    : `<span class="bite-soon">Coming soon</span>`;
+  // For a read, the title is the link and it stretches over the whole card (see .bite-link in styles.css).
+  const title = !b.preview ? `<a class="bite-link" href="${href}">${esc(b.title)}</a>` : esc(b.title);
   return `
-    <article class="bite" data-topic="${esc(b.topicId)}">
+    <article class="bite${b.preview ? " bite-preview" : ""}" data-topic="${esc(b.topicId)}">
       <span class="bite-area">${esc(area)}</span>
-      <h3 class="bite-title">${esc(b.title)}</h3>
+      <h3 class="bite-title">${title}</h3>
       <p class="bite-text">${inline(b.text)}</p>
       <div class="bite-foot">
         ${link}
@@ -81,19 +95,12 @@ function renderCard(b, areaNames) {
 
 const EMPTY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>';
 
-function renderEmpty(kind) {
-  return kind === "nothing"
-    ? `<div class="discover-empty">
-         <span class="empty-icon">${EMPTY_ICON}</span>
-         <h3>Nothing here yet</h3>
-         <p>Get reading to explore more topics for you!</p>
-         <a class="btn-primary" href="daily-learn.html" data-keep-date>Start today's read</a>
-       </div>`
-    : `<div class="discover-empty">
-         <span class="empty-icon">${EMPTY_ICON}</span>
-         <h3>You're all caught up</h3>
-         <p>You've seen everything we have for now. New topics arrive every day.</p>
-       </div>`;
+function renderEmpty() {
+  return `<div class="discover-empty">
+    <span class="empty-icon">${EMPTY_ICON}</span>
+    <h3>You're all caught up</h3>
+    <p>You've seen everything we have for now. New topics arrive every day.</p>
+  </div>`;
 }
 
 /** Fill the carousel section. `root` holds #discover-body and #discover-refresh. */
@@ -108,20 +115,15 @@ export async function mountDiscover(root) {
   const areaNames = Object.fromEntries(Object.entries(lib.areas).map(([id, a]) => [id, a.name]));
   let touched = false; // has the reader rated a card yet in this view?
   const read = completedTopicIds();
-  const hasSignal = ratings.ratings.length > 0 || read.size > 0;
+  let shortRow = false; // fewer reads than MIN_CARDS, so teasers will help once the catalogue is loaded
 
   const draw = () => {
-    if (!hasSignal) {
-      body.innerHTML = renderEmpty("nothing");
-      root.dataset.state = "nothing";
-      refresh.hidden = true;
-      return;
-    }
     const excluded = new Set([...read, ...ratings.ratings.map((r) => r.topicId)]);
-    const picks = pickBites({ bites, profile, excluded });
+    const picks = buildCarousel({ bites, profile, excluded });
+    shortRow = picks.length < MIN_CARDS;
     root.dataset.state = picks.length ? "cards" : "caught-up";
     refresh.hidden = !picks.length;
-    body.innerHTML = picks.length ? `<div class="carousel" tabindex="0" aria-label="Topics for you">${picks.map((b) => renderCard(b, areaNames)).join("")}</div>` : renderEmpty("caught-up");
+    body.innerHTML = picks.length ? `<div class="carousel" tabindex="0" aria-label="Topics for you">${picks.map((b) => renderCard(b, areaNames)).join("")}</div>` : renderEmpty();
     body.querySelector(".carousel")?.scrollTo({ left: 0 });
     updateArrows();
   };
@@ -196,6 +198,6 @@ export async function mountDiscover(root) {
       .map((t) => ({ topicId: t.id, title: t.title, area: t.area, tags: t.tags || [], text: t.hook, preview: true }));
     for (const [id, a] of Object.entries(cat.areas)) areaNames[id] ??= a.name;
     bites = [...bites, ...previews];
-    if (!touched && hasSignal) draw();
+    if (!touched && shortRow) draw();
   }).catch(() => {});
 }

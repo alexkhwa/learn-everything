@@ -1370,3 +1370,13 @@ html[data-splash] .splash { display: flex; }
 .rank-table .rank-num.top { color: var(--red-text); font-weight: 750; }
 .stats-empty { margin-top: 12px; padding: 26px 20px; border: 2px dashed var(--line); border-radius: 18px; color: var(--ink-2); }
 .stats-empty p { margin: 0 0 6px; }
+
+/* Carousel: a read opens from anywhere on its card; teasers are dimmed and not openable. */
+.bite { position: relative; }
+.bite-link { color: inherit; text-decoration: none; }
+.bite-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.bite-link:hover { text-decoration: underline; }
+.bite:has(.bite-link):hover { border-color: var(--blue-text); }
+.bite-rate { position: relative; z-index: 1; }
+.bite-preview { border-style: dashed; background: transparent; }
+.bite-preview .bite-title, .bite-preview .bite-text { color: var(--ink-2); }
