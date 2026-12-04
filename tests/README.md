@@ -14,4 +14,5 @@ node tests/clear-my-data.cjs      # Settings > Clear my Data: what it clears and
 node tests/statistics.cjs         # the Statistics page: empty state, ranking with ties, sidebar item
 node tests/carousel-reads.cjs     # Explore: reads first, every card opens (even with old live content), teasers only fill the end
 node tests/card-tilt.cjs          # cards tilt towards the mouse, settle back, and stay still with reduced motion
+node tests/carousel-loop.cjs      # Explore row loops: next/previous never stop, order stays, ratings show on every copy
 ```

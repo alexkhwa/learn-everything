@@ -8,18 +8,18 @@ const OLD_MANIFEST = "{\"schemaVersion\": 1, \"kind\": \"manifest\", \"name\": \
       await ctx.route(REMOTE+'**', r=>r.fulfill({status:404,headers:{'Access-Control-Allow-Origin':'*'},body:'nf'})); }
     else await ctx.addInitScript(()=>localStorage.setItem('le:source-url','http://127.0.0.1:8001/'));
     const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(e.message)); if (setup) await setup(p); return {ctx,p}; }
-  const cards = (p)=>p.$$eval('.carousel .bite',els=>els.map(e=>({id:e.dataset.topic, preview:e.classList.contains('bite-preview'), link:!!e.querySelector('.bite-link')})));
+  const cards = (p)=>p.$$eval('.carousel .bite:not([data-clone])',els=>els.map(e=>({id:e.dataset.topic, preview:e.classList.contains('bite-preview'), link:!!e.querySelector('.bite-link')})));
   // 1. brand-new reader
   { const {ctx,p}=await page(); await p.goto(U); await p.waitForTimeout(3500); const c=await cards(p);
     out('1. fresh start: cards / readable / teasers', c.length+' / '+c.filter(x=>!x.preview).length+' / '+c.filter(x=>x.preview).length+'  | unique: '+new Set(c.map(x=>x.id)).size);
     out('   first card is a read:', !c[0].preview);
     // click the card body (not the title text) of the 3rd card
-    const third = (await p.$$('.carousel .bite'))[1]; const id=(await cards(p))[1].id; const box=await third.boundingBox(); await p.mouse.click(box.x+box.width/2, box.y+22);
+    const third = (await p.$$('.carousel .bite:not([data-clone])'))[1]; const id=(await cards(p))[1].id; const box=await third.boundingBox(); await p.mouse.click(box.x+box.width/2, box.y+22);
     await p.waitForTimeout(3500); out('   clicking the card body opens it:', p.url().includes('topic='+id)+'  ('+(await p.textContent('.page-title').catch(()=>'?'))+')'); await ctx.close(); }
   // 2. old live edition on GitHub: reads must still open from the bundled copies
   { const {ctx,p}=await page(null,{oldLive:true}); await p.goto(U); await p.waitForTimeout(5500); const c=await cards(p);
     out('2. old live content: readable cards', c.filter(x=>!x.preview).length+' of '+c.length);
-    const read=c.find(x=>!x.preview); await p.click('.carousel .bite[data-topic="'+read.id+'"] .bite-link'); await p.waitForTimeout(4500);
+    const read=c.find(x=>!x.preview); await p.click('.carousel .bite:not([data-clone])[data-topic="'+read.id+'"] .bite-link'); await p.waitForTimeout(4500);
     const title=await p.textContent('.page-title').catch(()=>null); const err=title?'':((await p.textContent('.load-error').catch(()=>'?'))||'').slice(0,60); out('   opening one:', p.url().includes('topic='+read.id)+'  ('+(title||'ERROR: '+err)+')'); await ctx.close(); }
   // 3. most reads already rated: teasers fill the end, never the start
   { const {ctx,p}=await page(async(p)=>{ await p.goto(U+'whats-new.html'); await p.evaluate(async()=>{ const m=await import('/ratings.js'); for (const id of ['rosetta-stone','monty-hall-problem','operation-mincemeat','ship-of-theseus','octopus-intelligence','john-snow-broad-street','voyager-golden-record']) await m.rateTopic(id,'up'); }); });

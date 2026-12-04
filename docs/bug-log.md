@@ -17,6 +17,13 @@ Newest first. Each entry: **symptom** (what you'd see), **cause**, **fix**, **gu
 
 ---
 
+### 2026-12-04 · Looping Explore row jumped back and forth at rest
+- Where: `web/discover.js` (`wrap`)
+- Symptom: found by a test sampling the row: the row sat on the boundary between the real cards and the copies, jumping a whole set every ~0.15 s (invisible, but it kept scrolling and could interrupt a swipe).
+- Cause: the cards snap 2 px before their own position (the scroll padding), so the position just inside the real cards counted as outside, and the jump to fix that landed on the other edge.
+- Fix: keep the position within half a set either side of the first real card, a window as wide as one set, so one jump always settles it.
+- Guard: `tests/carousel-loop.cjs` checks the resting row does not move.
+
 ### 2026-12-03 · `npm run publish` refused to update the `review` branch
 - Where: `tools/publish.mjs`
 - Symptom: the second publish to `review` failed with "rejected (stale info)".

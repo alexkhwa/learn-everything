@@ -12,7 +12,7 @@ const { chromium } = require('playwright'); const U='http://localhost:8000/'; co
       console.log((reduced?'reduced-motion ':'normal         ')+label.padEnd(18),'right-top:',hi.tx||'-',hi.ty||'-','| left-top:',lo.tx||'-',lo.ty||'-','| after leaving:',out.tx||'-',out.ty||'-','| transform:',out.t); };
     await test('.home-card.featured','Daily Read card'); await test('.home-cards .home-card:first-child','World Today card'); await test('.carousel .bite:first-child','first bite');
     // the faded edge cards keep their shrink (scale) as well as the tilt
-    console.log('  edge card scale property:', await p.$$eval('.carousel .bite',els=>els.slice(0,4).map(e=>e.style.scale||'1')));
+    console.log('  edge card scale property:', await p.$$eval('.carousel .bite:not([data-clone])',els=>els.slice(0,4).map(e=>e.style.scale||'1')));
     if(!reduced){ const el=await p.$('.home-card.featured'); const r=await el.boundingBox(); await p.mouse.move(r.x+r.width*0.85,r.y+r.height*0.2); await p.waitForTimeout(300); await p.screenshot({path:S+'/tilt.png',clip:{x:230,y:250,width:1070,height:330}}); }
     await ctx.close(); }
   console.log('errors',errs); await b.close(); })();

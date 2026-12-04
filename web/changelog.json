@@ -11,6 +11,7 @@
         "At the top and bottom of a page, only the content moves: the sidebar and the top bar of a read stay put",
         "In the Explore carousel, cards at the ends now shrink and fade out instead of being cut off; they stay in the row and return as you scroll",
         "The first time you open a read after starting the app, a short loading screen shows a line like \"Gathering resources…\" or \"Building a mind palace…\". Reopening it in the same session skips it",
+        "The Explore row now loops: past the last card comes the first again, and before the first comes the last, so the arrows and swiping never stop at an end. It is the same cards going round, no new ones are loaded",
         "The cards on the home page (World Today, Daily Read and Explore) tilt slightly towards the mouse, for a bit of depth. Not with a touch screen or when your system asks for reduced motion",
         "Explore now shows the reads you can open first, and a whole card opens its read when clicked. Teasers for topics without a read yet only fill the end of the row, marked Coming soon",
         "A Statistics page in the sidebar: a table ranking your topics by score (thumbs up minus thumbs down), positive numbers in green and negative in red",

@@ -8,6 +8,11 @@
 //   - if there are fewer than MIN_CARDS of those, "coming soon" teasers for topics
 //     that have no read yet fill the end of the row (they can be rated, not opened).
 // A card opens its read when you click it. "Refresh" draws a new order.
+// The row loops: past the last card comes the first again, and before the first
+// comes the last, so it never stops at either end. It is the same cards going
+// round (no new ones are loaded). To do that the row holds copies of the cards on
+// both sides; whenever scrolling settles on a copy, the row jumps, unseen, to the
+// same place among the real cards.
 
 import { esc, inline } from "./common.js";
 import { loadLibrary } from "./sources.js";
@@ -124,7 +129,7 @@ export async function mountDiscover(root) {
     root.dataset.state = picks.length ? "cards" : "caught-up";
     refresh.hidden = !picks.length;
     body.innerHTML = picks.length ? `<div class="carousel" tabindex="0" aria-label="Topics for you">${picks.map((b) => renderCard(b, areaNames)).join("")}</div>` : renderEmpty();
-    body.querySelector(".carousel")?.scrollTo({ left: 0 });
+    buildLoop();
     updateArrows();
   };
 
@@ -149,25 +154,80 @@ export async function mountDiscover(root) {
     }
   }
 
+  // ---- Looping ----
+  // The row is [copies][real cards][copies]. `loop` describes it, or is null when
+  // the cards all fit on screen (nothing to loop) or there is only one.
+  let loop = null;
+  const GAP = 14;
+
+  function jump(c, left) {
+    c.style.scrollSnapType = "none"; // so the jump is not "corrected" by snapping
+    c.scrollLeft = left;
+    requestAnimationFrame(() => { c.style.scrollSnapType = ""; });
+  }
+
+  function buildLoop() {
+    const c = carousel();
+    loop = null;
+    if (!c) return;
+    c.querySelectorAll("[data-clone]").forEach((n) => n.remove());
+    const real = [...c.children];
+    const first = real[0];
+    const set = real.length > 1 ? real.at(-1).offsetLeft + real.at(-1).offsetWidth + GAP - first.offsetLeft : 0; // width of one full set of cards
+    if (!set || set <= c.clientWidth + 4) return;
+    // Enough copies on each side to cover what can be scrolled before the row settles.
+    const reps = Math.ceil(c.clientWidth / set + 0.5);
+    const copy = (card) => {
+      const n = card.cloneNode(true);
+      n.dataset.clone = "";
+      n.setAttribute("aria-hidden", "true");
+      n.querySelectorAll("a, button").forEach((x) => x.setAttribute("tabindex", "-1")); // the real cards are the ones to tab through
+      return n;
+    };
+    const before = document.createDocumentFragment();
+    const after = document.createDocumentFragment();
+    for (let r = 0; r < reps; r++) real.forEach((card) => { before.append(copy(card)); after.append(copy(card)); });
+    c.prepend(before);
+    c.append(after);
+    loop = { set, start: first.offsetLeft };
+    jump(c, loop.start);
+  }
+
+  // Keep the position within half a set of the first real card, by moving a whole
+  // set at a time (a window as wide as one set, so a jump never needs undoing).
+  function wrap() {
+    const c = carousel();
+    if (!loop || !c) return;
+    const { set, start } = loop;
+    const low = start - set / 2;
+    const to = c.scrollLeft - set * Math.floor((c.scrollLeft - low) / set);
+    if (Math.abs(to - c.scrollLeft) > 0.5) jump(c, to);
+  }
+  let settleTimer;
+  const settleSoon = () => { clearTimeout(settleTimer); settleTimer = setTimeout(wrap, 120); };
+
   function updateArrows() {
     shadeCards();
     const c = carousel();
     const show = !!c && c.scrollWidth > c.clientWidth + 4;
     prev.hidden = next.hidden = !show;
     if (show) {
-      prev.disabled = c.scrollLeft < 8;
-      next.disabled = c.scrollLeft + c.clientWidth >= c.scrollWidth - 8;
+      // A looping row never reaches an end, so the arrows are always on.
+      prev.disabled = !loop && c.scrollLeft < 8;
+      next.disabled = !loop && c.scrollLeft + c.clientWidth >= c.scrollWidth - 8;
     }
   }
   const step = (dir) => {
     const c = carousel();
     const card = c?.querySelector(".bite");
-    if (c && card) c.scrollBy({ left: dir * (card.getBoundingClientRect().width + 14), behavior: "smooth" });
+    if (!c || !card) return;
+    wrap(); // start from the real cards, so the step can't run into the end of the copies
+    c.scrollBy({ left: dir * (card.offsetWidth + GAP), behavior: "smooth" });
   };
   prev.addEventListener("click", () => step(-1));
   next.addEventListener("click", () => step(1));
-  body.addEventListener("scroll", updateArrows, { capture: true, passive: true });
-  window.addEventListener("resize", updateArrows);
+  body.addEventListener("scroll", () => { updateArrows(); settleSoon(); }, { capture: true, passive: true });
+  window.addEventListener("resize", () => { buildLoop(); updateArrows(); });
 
   refresh.addEventListener("click", () => {
     body.classList.remove("refreshing");
@@ -184,7 +244,10 @@ export async function mountDiscover(root) {
     const card = btn.closest(".bite");
     const pressed = btn.getAttribute("aria-pressed") === "true";
     const rating = pressed ? null : btn.dataset.rating;
-    card.querySelectorAll(".thumb").forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.rating === rating)));
+    // The same card can appear more than once in a looping row: show the rating on every copy.
+    body.querySelectorAll(".bite").forEach((c) => {
+      if (c.dataset.topic === card.dataset.topic) c.querySelectorAll(".thumb").forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.rating === rating)));
+    });
     try { await rateTopic(card.dataset.topic, rating, "bite"); } catch (err) { console.error(err); }
   });
 
