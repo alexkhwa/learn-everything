@@ -115,8 +115,8 @@ jobs:
         run: |
           version=$(node -p "require('./src-tauri/tauri.conf.json').version")
           mkdir -p out
-          cp src-tauri/target/release/bundle/nsis/*-setup.exe "out/Learn Everything ${version} Setup.exe"
-          cp src-tauri/target/release/learn-everything.exe "out/Learn Everything ${version} Portable.exe"
+          cp src-tauri/target/release/bundle/nsis/*-setup.exe "out/Learn-Everything-Windows-${version}-Setup.exe"
+          cp src-tauri/target/release/learn-everything.exe "out/Learn-Everything-Windows-${version}-Portable.exe"
           ls -l out
 
       - name: Upload Windows files
@@ -127,13 +127,23 @@ jobs:
           if-no-files-found: error
           path: out/*.exe
 
+      # macOS: one .dmg that runs on both Apple Silicon and Intel Macs.
+      - name: Collect macOS files
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          mkdir -p out
+          cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg "out/Learn-Everything-Mac-${version}.dmg"
+          ls -l out
+
       - uses: actions/upload-artifact@v4
         if: runner.os != 'Windows'
         with:
           name: learn-everything-${{ runner.os }}
           if-no-files-found: error
           path: |
-            src-tauri/target/**/release/bundle/dmg/*.dmg
+            out/*.dmg
             src-tauri/target/**/release/bundle/deb/*.deb
             src-tauri/target/**/release/bundle/rpm/*.rpm
             src-tauri/target/**/release/bundle/appimage/*.AppImage
@@ -159,7 +169,7 @@ jobs:
         run: |
           mapfile -d '' files < <(find artifacts -type f \( -name '*.exe' -o -name '*.dmg' \) -print0)
           printf 'Publishing: %s\n' "${files[@]}"
-          notes="Windows: download the Setup file and run it (or the Portable file to run without installing). Mac: download the .dmg, open it and drag Learn Everything into Applications. The app is not code-signed yet, so on first launch Windows SmartScreen says More info > Run anyway, and on a Mac you right-click the app, choose Open, then Open again."
+          notes="Windows: download the file ending Windows-…-Setup.exe and run it (or Windows-…-Portable.exe to run without installing). Mac: download the file starting Learn-Everything-Mac, open it and drag Learn Everything into Applications. The app is not code-signed yet, so on first launch Windows SmartScreen says More info > Run anyway, and on a Mac you right-click the app, choose Open, then Open again."
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             gh release create "$GITHUB_REF_NAME" "${files[@]}" --title "Learn Everything $GITHUB_REF_NAME" --notes "$notes"
           else
