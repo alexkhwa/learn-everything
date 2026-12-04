@@ -89,6 +89,11 @@ jobs:
       - name: Validate content
         run: npm run validate
 
+      # Nothing personal may go into an installer: no email address, token,
+      # key, computer path or saved reader data.
+      - name: Check installer contents for personal data
+        run: npm run build:web && npm run check-dist
+
       # Every build gets its own version, 0.1.<build number>, so each one
       # can be told apart (and later updated to). The app shows it on the home
       # page, in Settings and in the sidebar, from web/version.json.

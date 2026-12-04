@@ -8,6 +8,7 @@
     "validate": "node tools/validate.mjs",
     "serve": "node tools/serve.mjs",
     "build:web": "node tools/build-web.mjs",
+    "check-dist": "node tools/check-dist.mjs",
     "tauri": "tauri",
     "app:dev": "tauri dev",
     "app:build": "tauri build",

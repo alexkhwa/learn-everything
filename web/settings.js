@@ -81,6 +81,11 @@ function buildDialog() {
           <p class="about-version" data-app-version="long">Version …</p>
           <p class="about-version" id="about-startup"></p>
         </section>
+
+        <div class="my-data">
+          <button type="button" class="link-btn" id="clear-my-data">Clear my Data</button>
+          <button type="button" class="help-btn" id="my-data-help" aria-label="What does Clear my Data do?" aria-haspopup="dialog">?</button>
+        </div>
       </div>
       <div class="settings-foot">
         <button type="button" class="btn-secondary" id="settings-reset">Reset to defaults</button>
@@ -128,6 +133,25 @@ function buildDialog() {
     form.elements.clock.value = DEFAULTS.clock;
     form.dispatchEvent(new Event("change"));
   });
+  // Clear my Data: two taps, so it can't happen by accident; "?" explains it.
+  const clearBtn = dialog.querySelector("#clear-my-data");
+  clearBtn.addEventListener("click", async () => {
+    if (!clearBtn.dataset.armed) {
+      clearBtn.dataset.armed = "1";
+      clearBtn.textContent = "Tap again to clear everything";
+      setTimeout(() => {
+        if (clearBtn.isConnected && clearBtn.dataset.armed) { delete clearBtn.dataset.armed; clearBtn.textContent = "Clear my Data"; }
+      }, 4000);
+      return;
+    }
+    delete clearBtn.dataset.armed;
+    clearBtn.disabled = true;
+    const { clearMyData } = await import("./my-data.js");
+    await clearMyData();
+    clearBtn.textContent = "Cleared";
+    setTimeout(() => location.reload(), 500);
+  });
+  dialog.querySelector("#my-data-help").addEventListener("click", async () => (await import("./my-data.js")).openMyDataHelp());
   // Clicking the dimmed area outside the window closes it.
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close();
