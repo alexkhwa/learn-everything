@@ -143,8 +143,9 @@ export async function mountDiscover(root) {
       const f = Math.max(0, Math.min(1, visible / card.offsetWidth));
       const e = f * f * f; // starts early, so a card that is only partly in view is already faint
       card.style.opacity = (0.12 + 0.88 * e).toFixed(3);
-      card.style.transform = e < 1 ? `scale(${(0.86 + 0.14 * e).toFixed(3)})` : "";
-      card.style.transformOrigin = left + card.offsetWidth / 2 < mid ? "right center" : "left center";
+      // `scale` is its own CSS property, so it combines with the mouse tilt (tilt.js), which uses `transform`.
+      card.style.scale = e < 1 ? (0.86 + 0.14 * e).toFixed(3) : "";
+      card.style.transformOrigin = e < 1 ? (left + card.offsetWidth / 2 < mid ? "right center" : "left center") : "";
     }
   }
 

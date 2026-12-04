@@ -8,6 +8,7 @@ import { loadContent, formatShortDate, localISODate, selectedDate, mountNav, sho
 import { contentStatus } from "./sources.js";
 import { startClock } from "./clock.js";
 import { mountDiscover } from "./discover.js";
+import "./tilt.js"; // cards tilt slightly towards the mouse
 import { loadProfile, liveStreak } from "./profile.js";
 import { jsonGet, jsonSet } from "./store.js";
 import { progressKey, loadProgress } from "./progress.js";

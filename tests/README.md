@@ -13,4 +13,5 @@ node tests/layout-and-splash.cjs  # sidebar and top bar stay fixed; loading-scre
 node tests/clear-my-data.cjs      # Settings > Clear my Data: what it clears and what it keeps
 node tests/statistics.cjs         # the Statistics page: empty state, ranking with ties, sidebar item
 node tests/carousel-reads.cjs     # Explore: reads first, every card opens (even with old live content), teasers only fill the end
+node tests/card-tilt.cjs          # cards tilt towards the mouse, settle back, and stay still with reduced motion
 ```
