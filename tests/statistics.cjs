@@ -4,10 +4,10 @@ await p.addInitScript(()=>{ sessionStorage.setItem('le:launched','1'); localStor
 await p.goto(U+'statistics.html'); await p.waitForTimeout(1500);
 console.log('empty state:', (await p.textContent('.stats-empty')).trim().replace(/\s+/g,' ').slice(0,80));
 await p.screenshot({path:S+'/stats-empty.png'});
-await p.evaluate(async()=>{ const m=await import('/ratings.js'); for (const [id,r] of [['octopus-intelligence','up'],['crow-intelligence','up'],['mantis-shrimp','up'],['tardigrades','up'],['rosetta-stone','up'],['monty-hall-problem','down']]) await m.rateTopic(id,r); });
+await p.evaluate(async()=>{ const m=await import('/ratings.js'); for (const [id,r] of [['octopus-intelligence','up'],['crow-intelligence','up'],['mantis-shrimp','up'],['tardigrades','up'],['rosetta-stone','up'],['monty-hall-problem','down'],['hillary-and-tenzing','down'],['crow-intelligence','down']]) await m.rateTopic(id,r); });
 await p.reload(); await p.waitForTimeout(1500);
 const rows=await p.$$eval('.rank-table tbody tr',trs=>trs.map(t=>[...t.children].map(c=>c.textContent.trim()).join(' | ')));
-console.log(rows.length,'rows'); console.log(rows.slice(0,14).join('\n'));
+console.log(rows.length,'rows'); console.log(rows.slice(0,3).join('\n')); console.log('...', rows.slice(-4).join(' / ')); console.log('colours:', JSON.stringify(await p.$$eval('.rank-score',els=>[...new Set(els.map(e=>e.className+' '+e.textContent.trim()+' '+getComputedStyle(e).color))].slice(0,12))));
 console.log('headers:', await p.$$eval('.rank-table thead th',h=>h.map(x=>x.textContent)));
 console.log('sidebar items:', await p.$$eval('.sidebar nav a',a=>a.map(x=>x.textContent.trim()+(x.getAttribute('aria-current')?'*':''))));
 await p.screenshot({path:S+'/stats-table.png'});

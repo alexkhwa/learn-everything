@@ -23,6 +23,7 @@
   --red: #e66855;
   --red-press: #c24a37;
   --red-text: #c24a37;
+  --green-text: #2f8f4e;
   --red-soft: #fdeceA;
   --on-accent: #111111;
 
@@ -58,6 +59,7 @@
     --blue-soft: #1e2940;
     --red-press: #b5473a;
     --red-text: #f08f80;
+    --green-text: #6fcf8e;
     --red-soft: #3a2220;
     --shadow: none;
     color-scheme: dark;
@@ -77,6 +79,7 @@
   --blue-soft: #1e2940;
   --red-press: #b5473a;
   --red-text: #f08f80;
+  --green-text: #6fcf8e;
   --red-soft: #3a2220;
   --shadow: none;
   color-scheme: dark;
@@ -1361,7 +1364,9 @@ html[data-splash] .splash { display: flex; }
 .rank-table thead th { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
 .rank-table tbody th { font-weight: 650; }
 .rank-table .rank-num { width: 4.5rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.rank-table .rank-likes { width: 5rem; text-align: right; font-weight: 700; color: var(--blue-text); font-variant-numeric: tabular-nums; }
+.rank-table .rank-score { width: 5rem; text-align: right; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rank-table .rank-score.pos { color: var(--green-text); }
+.rank-table .rank-score.neg { color: var(--red-text); }
 .rank-table .rank-num.top { color: var(--red-text); font-weight: 750; }
 .stats-empty { margin-top: 12px; padding: 26px 20px; border: 2px dashed var(--line); border-radius: 18px; color: var(--ink-2); }
 .stats-empty p { margin: 0 0 6px; }
