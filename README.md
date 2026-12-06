@@ -224,15 +224,7 @@ The app ships with its pages, fonts and the example days built in, so it needs n
 - `Learn-Everything-Windows-<version>-Setup.exe` installs the app for the current user (no administrator rights needed) and adds it to the Start menu
 - `Learn-Everything-Windows-<version>-Portable.exe` runs straight away without installing
 
-**Builds run only when asked** (the repository is private, so every build costs GitHub Actions minutes, macOS ten times over). To build new installers into "Latest build", push a `build-` tag:
-
-```bash
-git tag build-2026-12-06
-```
-
-```bash
-git push origin build-2026-12-06
-```
+**Builds run automatically** whenever anything that goes into the app is pushed, and the newest installers replace "Latest build". The repository is public, so this costs no GitHub Actions minutes (if it ever goes private again, see the bug log: builds would need to be on request only).
 
 To publish a permanent version as a GitHub Release instead, push a version tag:
 

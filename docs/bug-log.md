@@ -21,8 +21,8 @@ Newest first. Each entry: **symptom** (what you'd see), **cause**, **fix**, **gu
 - Where: `.github/workflows/desktop.yml`
 - Symptom: GitHub emailed that the account's Actions minutes were used up.
 - Cause: every push that touched the app started a full Windows + macOS build. The repository is private, where macOS minutes count ten times and Windows twice: 33 builds in six days came to about 1,960 of the free 2,000 minutes a month, about 1,690 of them macOS.
-- Fix: builds now run only when asked (a `build-` tag, a version tag, or Run workflow by hand). Making the repository public would also make the standard runners free.
-- Guard: the workflow's triggers have no `branches` entry; check before adding one.
+- Fix: builds ran only on request for a day; then the repository was made public (2026-12-06), where GitHub's standard runners are free, and automatic builds were turned back on.
+- Guard: if the repository ever goes private again, remove the workflow's `branches` trigger first.
 
 ### 2026-12-04 · Looping Explore row jumped back and forth at rest
 - Where: `web/discover.js` (`wrap`)

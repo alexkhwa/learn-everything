@@ -1,7 +1,7 @@
 # Builds the desktop app. When both builds pass, the installers are published
 # on the repository's Releases page as plain files (no zip): a Windows Setup
 # .exe (plus a Portable .exe) and a macOS .dmg.
-#   - a "build-" tag or a manual run replaces the rolling "Latest build" pre-release
+#   - every push, "build-" tag or manual run replaces the rolling "Latest build" pre-release
 #     (a fixed link: https://github.com/<owner>/<repo>/releases/tag/latest)
 #   - a version tag such as v0.1.0 creates a normal, permanent release
 # The files also stay on the workflow run (Actions tab -> run -> Artifacts).
@@ -9,13 +9,13 @@
 # Builds Windows and macOS. To add Linux, uncomment its entry in the matrix
 # below; nothing else needs to change.
 #
-# Runs only when asked, never on an ordinary push, to save Actions minutes
-# (this repository is private, where macOS minutes count ten times):
-#   - push a tag starting "build-" (for example build-2026-12-06): builds and
-#     replaces the rolling "Latest build" release
-#   - push a version tag such as v0.1.0: builds a permanent release
-#   - or start it by hand (Actions tab -> "Desktop builds" -> Run workflow; the
-#     button appears once this file is on the default branch)
+# Runs when:
+#   - anything that goes into the app is pushed (pages, content, app shell)
+#   - a tag starting "build-" or a version tag such as v0.1.0 is pushed
+#   - it is started by hand (Actions tab -> "Desktop builds" -> Run workflow)
+# The repository is public, so GitHub's standard runners cost no minutes. If it
+# ever goes private again, remove the `branches` trigger: private repositories
+# have a monthly allowance and macOS minutes count ten times (see docs/bug-log.md).
 
 name: Desktop builds
 
@@ -23,6 +23,15 @@ on:
   workflow_dispatch:
   push:
     tags: ["v*", "build-*"]
+    branches: ["**"]
+    paths:
+      - "src-tauri/**"
+      - "web/**"
+      - "content/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tools/build-web.mjs"
+      - ".github/workflows/desktop.yml"
 
 concurrency:
   group: desktop-${{ github.ref }}
