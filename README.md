@@ -42,6 +42,9 @@ Each day the app picks one topic and teaches it as a short sequence of pages.
 ## Planning notes
 - [`docs/topic-areas.md`](docs/topic-areas.md): every Daily Learn topic area, what it covers and example topics (reference only; not used by the app)
 - [`docs/lesson-format.md`](docs/lesson-format.md): the structure of a Daily Learn lesson (pages, length, questions, images, bites), which the daily writing task follows
+- [`docs/overnight-2026-12-07.md`](docs/overnight-2026-12-07.md): the overnight work report (7 Dec 2026)
+- [`docs/on-device-ai.md`](docs/on-device-ai.md): research on AI running on the device (summaries now, lesson writing next)
+- [`pipeline/DAILY_LEARN.md`](pipeline/DAILY_LEARN.md): the instructions for the daily lesson-writing task
 - [`docs/bug-log.md`](docs/bug-log.md): a record of larger bugs, their causes, fixes and the tests that now guard against them (not used by the app)
 - [`docs/stress-test-2026-12-01.md`](docs/stress-test-2026-12-01.md): stress test results and the fixes they led to
 
