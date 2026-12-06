@@ -376,6 +376,20 @@ for (const file of files) {
   if (errors.length) failed++;
 }
 
+// The news feed hosts the app may fetch must match web/news-sources.js (only when validating the app).
+if (process.argv.length <= 2) {
+  const { FEED_HOSTS } = await import(pathToFileURL(join(root, "web", "news-sources.js")).href);
+  const cap = readJson(join(root, "src-tauri", "capabilities", "default.json"));
+  const allowed = (cap.permissions.find((p) => p?.identifier === "http:default")?.allow || []).map((a) => new URL(a.url.replace("/*", "/")).host);
+  const missing = FEED_HOSTS.filter((h) => !allowed.includes(h));
+  const extra = allowed.filter((h) => !FEED_HOSTS.includes(h));
+  const ok = !missing.length && !extra.length;
+  console.log(`${ok ? "✓" : "✗"} news feeds: ${FEED_HOSTS.length} hosts, matching src-tauri/capabilities/default.json`);
+  if (missing.length) console.log(`    error: not allowed in the app (add to capabilities): ${missing.join(", ")}`);
+  if (extra.length) console.log(`    error: allowed in the app but not a feed (remove from capabilities): ${extra.join(", ")}`);
+  if (!ok) failed++;
+}
+
 // The loading-screen lines (only checked when validating the app's own files).
 if (process.argv.length <= 2) {
   const { QUOTES, APP_LINES, READ_LINES } = await import(pathToFileURL(join(root, "web", "loading-lines.js")).href);

@@ -6,6 +6,7 @@
 
 import { loadContent, formatShortDate, localISODate, selectedDate, mountNav, showAppVersion, ICONS } from "./common.js";
 import { contentStatus } from "./sources.js";
+import { getNews, savedNews } from "./news.js";
 import { startClock } from "./clock.js";
 import { mountDiscover } from "./discover.js";
 import "./tilt.js"; // cards tilt slightly towards the mouse
@@ -35,7 +36,20 @@ const markDay = (id, iso) => {
   $(id).textContent = iso && iso !== localISODate() ? ` · ${formatShortDate(iso)}` : "";
 };
 
-function drawWorldToday() {
+// The World Today card shows the live top story when there is one (refreshing it in
+// the background when it's old), or the built-in example briefing otherwise.
+async function drawWorldToday() {
+  const news = await savedNews();
+  const top = news?.sections?.world?.[0];
+  if (top) {
+    markDay("wt-day", null);
+    const count = Object.values(news.sections).reduce((n, list) => n + list.length, 0);
+    const desc = `Live · ${count} stories from BBC News, The New York Times, The Economist, Al Jazeera and more`;
+    text("wt-headline", top.headline);
+    text("wt-desc", desc);
+    saveSnap({ wt: { headline: top.headline, desc } });
+    return;
+  }
   return loadContent("world-today", date).then(({ doc }) => {
     markDay("wt-day", doc.date);
     const headline = doc.sections[0].headline;
@@ -80,6 +94,8 @@ window.addEventListener("le:profilechange", drawStreak);
 
 drawWorldToday();
 drawDailyLearn();
+// Gather the news when the app opens (if the saved copy is old); the card redraws when it arrives.
+getNews().catch((err) => console.warn("Couldn't gather the news:", err.message));
 mountDiscover($("discover")).catch((err) => console.error(err));
 
 const showStatus = () => contentStatus().then((s) => {
@@ -91,4 +107,5 @@ showStatus();
 
 // A background refresh found newer content: redraw the two cards and the status line.
 window.addEventListener("le:contentupdated", () => { drawWorldToday(); drawDailyLearn(); showStatus(); });
+window.addEventListener("le:newsupdated", () => drawWorldToday());
 window.addEventListener("le:contentstatus", showStatus);

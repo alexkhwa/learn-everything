@@ -1,13 +1,42 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Permissions for the main window: open http(s) links in the system browser and match the title bar to the app's theme.",
+  "description": "Permissions for the main window: open http(s) links in the system browser, match the title bar to the app's theme, and fetch the World Today news feeds (only these hosts, the same list as web/news-sources.js).",
   "windows": [
     "main"
   ],
   "permissions": [
     "core:default",
     "core:window:allow-set-theme",
-    "opener:default"
+    "opener:default",
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "url": "https://feeds.bbci.co.uk/*"
+        },
+        {
+          "url": "https://rss.nytimes.com/*"
+        },
+        {
+          "url": "https://www.economist.com/*"
+        },
+        {
+          "url": "https://www.aljazeera.com/*"
+        },
+        {
+          "url": "https://rss.dw.com/*"
+        },
+        {
+          "url": "https://www.france24.com/*"
+        },
+        {
+          "url": "https://www.cbc.ca/*"
+        },
+        {
+          "url": "https://feeds.washingtonpost.com/*"
+        }
+      ]
+    }
   ]
 }

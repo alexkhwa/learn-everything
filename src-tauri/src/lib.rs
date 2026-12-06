@@ -131,6 +131,9 @@ pub fn run() {
     let builder = tauri::Builder::default()
         // Opens source links in the user's normal web browser.
         .plugin(tauri_plugin_opener::init())
+        // Fetches the World Today news feeds. Only the hosts listed in
+        // capabilities/default.json (the same as web/news-sources.js) are allowed.
+        .plugin(tauri_plugin_http::init())
         .invoke_handler(tauri::generate_handler![
             read_ratings,
             write_ratings,

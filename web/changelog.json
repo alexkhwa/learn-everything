@@ -4,6 +4,19 @@
   "note": "Builds before 0.1.13 showed \"Version 0.1.0\" in the app; they are listed here by their build number.",
   "entries": [
     {
+      "version": "0.1.34",
+      "date": "2026-12-06",
+      "title": "Live World Today",
+      "changes": [
+        "World Today now shows live headlines, gathered by the app when it opens and when you press Refresh, in ten sections: The World Today, United States, Europe, Asia, Middle East, Africa, Economics, Technology, Science and Environment",
+        "Stories come from BBC News, The New York Times, The Economist, Al Jazeera, DW, France 24, CBC News and The Washington Post. The same story from several outlets is shown once, and the most widely covered come first",
+        "Each story has a short summary taken from the outlets' own descriptions (nothing is rewritten by AI) and says which outlets it comes from",
+        "\"Read more\" links take you to the full articles at BBC News, The New York Times, The Economist and Al Jazeera, in your browser",
+        "The news is kept for reading offline. If it can't be reached at all, the example briefing is shown with a note",
+        "World Today's stories fade in gently as you scroll, and the home card shows the live top story"
+      ]
+    },
+    {
       "version": "0.1.33",
       "date": "2026-12-06",
       "title": "Livelier reads",

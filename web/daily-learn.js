@@ -4,6 +4,7 @@ import { loadLibrary } from "./sources.js";
 import { saveQuizResult } from "./results.js";
 import { recordRead } from "./profile.js";
 import { progressKey, loadProgress, saveProgress } from "./progress.js";
+import { revealOnScroll } from "./reveal.js";
 
 carryDate();
 
@@ -384,23 +385,8 @@ function markBottomReached() {
 // page (the same page always gets the same one). Nothing is needed in the lesson file.
 const REVEAL_DIRECTIONS = ["up", "left", "up", "right"];
 const REVEAL_TARGETS = ".blocks > :not(.end-marker), .summary-card, .terms, .connections > li, .interactive, .sources-list > *, .credits";
-let revealObserver;
-
 function revealBlocks(pageEl, index) {
-  revealObserver?.disconnect();
-  const items = [...pageEl.querySelectorAll(REVEAL_TARGETS)];
-  if (!items.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const dir = REVEAL_DIRECTIONS[index % REVEAL_DIRECTIONS.length];
-  for (const el of items) el.classList.add("reveal", `from-${dir}`);
-  revealObserver = new IntersectionObserver((entries) => {
-    // Blocks that come into view together appear one after another.
-    entries.filter((e) => e.isIntersecting).forEach((e, k) => {
-      e.target.style.transitionDelay = `${Math.min(k, 4) * 70}ms`;
-      e.target.classList.add("shown");
-      revealObserver.unobserve(e.target);
-    });
-  }, { rootMargin: `0px 0px -6% 0px`, threshold: 0.08 });
-  items.forEach((el) => revealObserver.observe(el));
+  revealOnScroll([...pageEl.querySelectorAll(REVEAL_TARGETS)], REVEAL_DIRECTIONS[index % REVEAL_DIRECTIONS.length]);
 }
 
 function show(direction) {

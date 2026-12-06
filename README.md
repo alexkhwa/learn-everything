@@ -9,22 +9,17 @@ A daily app with two parts: a short briefing on world events, and a guided lesso
 - Goal: one shared codebase across all platforms where possible
 
 ## Tab 1: World Today
-A daily current-events summary, about one to two pages of reading.
+Live headlines from around the world, gathered by the app itself whenever it opens (if the saved copy is over 30 minutes old) and when you press Refresh. No server and no AI: everything happens on the device, on every platform the app runs on (Mac, Windows, and later iPhone and Android).
 
-**Sections, in order:**
-1. World geopolitical summary (1 short section)
-2. Politics: United States
-3. Politics: Europe
-4. Politics: Asia
-5. Politics: Africa
-6. Economics
-7. Technology
-8. Environment
+**Sections, in order:** The World Today, United States, Europe, Asia, Middle East, Africa, Economics, Technology, Science, Environment (5-6 stories each).
 
-**Requirements:**
-- Curated each day from a variety of reputable sources
-- Each section is a short summary written in the app's own words, not copied text
-- Every summary links to the specific articles it draws on, so the user can read the originals
+**How it works** (`web/news.js`, feeds in `web/news-sources.js`):
+- **Feeds** from established news organisations: BBC News, The New York Times, The Economist and Al Jazeera, plus DW, France 24, CBC News and The Washington Post for wider coverage. Each feed fills its sections; general world feeds are sorted into regions by the places they mention.
+- **The same story from several outlets is grouped**, and stories covered by more outlets, and more recently, come first. Videos, podcasts, TV shows, newsletters and anything over three days old are left out.
+- **Summaries use the outlets' own words:** the clearest sentence from their descriptions, plus one from another outlet if it adds something new. Nothing is rewritten or invented. Every story says which outlets it comes from.
+- **"Read more" links only go to BBC News, The New York Times, The Economist and Al Jazeera**, and open in your browser.
+- **Saved for offline:** the last copy is kept on the device. If the news has never been reached, the built-in example briefing is shown with a note.
+- **Fetching:** the app may only fetch the feed hosts in `src-tauri/capabilities/default.json` (checked against `web/news-sources.js` by `npm run validate`), through Tauri's HTTP plugin, which works on desktop and mobile. In the browser preview, `npm run serve` fetches the feeds for the page (`/__feed`, allowed feeds only).
 
 ## Tab 2: Daily Learn (core feature)
 Each day the app picks one topic and teaches it as a short sequence of pages.
@@ -129,7 +124,9 @@ Every day at 00:02 Paris time (all year, so CET in winter and CEST in summer), a
 - [x] Content repository [`alexkhwa/learn-everything-content-public`](https://github.com/alexkhwa/learn-everything-content-public), holding only content files (no code): `manifest.json`, one folder per day, and the master `topics.json`.
 - [x] App: downloads the newest day listed in the manifest, keeps a copy on the device for offline reading (last 14 days), falls back to the saved copy or the built-in demo day, and shows on the home page where the content came from and when it was updated
 - [ ] `pipeline/` in this repo: the daily prompt, a list of news feeds, and helper scripts to pick a random unused topic, read the feeds, validate the output and publish it
-- [ ] World Today from free RSS feeds (starting list: BBC, The Guardian, Al Jazeera, Deutsche Welle, NPR, France 24), summarised in the app's own words with links to the originals
+- [x] World Today live from news feeds (BBC News, The New York Times, The Economist, Al Jazeera, DW, France 24, CBC News, The Washington Post), gathered on the device, the same story grouped across outlets, summaries from the outlets' own descriptions, "Read more" links to BBC, NYT, The Economist and Al Jazeera
+- [ ] Optional on-device AI summaries (a small open model run inside the app, opt-in download)
+- [ ] "Read more" matching improvements and story ratings for World Today
 - [ ] Daily Learn lesson on a random unused topic, with real sources found on the web; the task marks the topic as used
 - [ ] A test run by hand, then the daily schedule
 

@@ -59,7 +59,7 @@ const useRemote = (ctx) => ctx.addInitScript((u) => { try { if (!localStorage.ge
     }, `${day.date}:${day.topicId}`);
     await ctx.route(RAW, r => r.abort('internetdisconnected'));
     const pages = {};
-    for (const page of ['', 'world-today.html', 'daily-learn.html', 'whats-new.html']) { await p.goto(U + page); await p.waitForTimeout(1500); pages[page || 'home'] = await p.evaluate(() => document.body.innerText.length); }
+    for (const page of ['', 'world-today.html', 'daily-learn.html', 'whats-new.html']) { await p.goto(U + page); await p.waitForTimeout(1500); if (page === 'world-today.html') await p.waitForSelector('.wt-story, .wt-section', { timeout: 20000 }).catch(() => {}); pages[page || 'home'] = await p.evaluate(() => document.body.innerText.length); }
     const lessonOk = await p.goto(U + 'daily-learn.html').then(() => p.waitForTimeout(800)).then(() => p.textContent('.page-title')).catch(() => null);
     await p.goto(U); await p.waitForTimeout(800); await p.click('.sidebar [data-open-settings]'); await p.waitForTimeout(600);
     const interests = (await p.textContent('#interests-body')).trim().slice(0, 40);

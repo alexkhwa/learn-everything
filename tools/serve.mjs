@@ -9,7 +9,8 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, extname, resolve, dirname, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { execFile } from "node:child_process";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.argv[2] || process.env.PORT || 8000);
@@ -25,6 +26,17 @@ const types = {
   ".webp": "image/webp",
 };
 
+// Node's own fetch first; curl if that fails (for example behind a proxy Node doesn't use).
+async function fetchText(u) {
+  try {
+    const r = await fetch(u, { headers: { "User-Agent": "Mozilla/5.0 (Learn Everything preview)" }, signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.text();
+  } catch {
+    return new Promise((ok, no) => execFile("curl", ["-sSfL", "-m", "10", "-A", "Mozilla/5.0 (Learn Everything preview)", u], { maxBuffer: 8 * 1024 * 1024 }, (err, out) => (err ? no(err) : ok(out))));
+  }
+}
+
 createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   const pathname = decodeURIComponent(url.pathname);
@@ -33,6 +45,21 @@ createServer(async (req, res) => {
     const version = JSON.parse(await readFile(join(root, "src-tauri", "tauri.conf.json"), "utf8")).version;
     res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" });
     res.end(JSON.stringify({ version, preview: true }));
+    return;
+  }
+  // World Today news feeds: browsers can't fetch most feeds directly (no CORS),
+  // so the preview fetches them here. Only the feeds listed in web/news-sources.js.
+  if (pathname === "/__feed") {
+    const want = url.searchParams.get("url") || "";
+    const { FEEDS } = await import(pathToFileURL(join(root, "web", "news-sources.js")).href);
+    if (!FEEDS.some((f) => f.url === want)) { res.writeHead(403).end("Not an allowed feed"); return; }
+    try {
+      const body = await fetchText(want);
+      res.writeHead(200, { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "no-store" });
+      res.end(body);
+    } catch (err) {
+      res.writeHead(502).end(String(err.message || err));
+    }
     return;
   }
   const base = pathname.startsWith("/content/") ? root : join(root, "web");

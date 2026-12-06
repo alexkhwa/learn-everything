@@ -16,6 +16,7 @@ node tests/carousel-reads.cjs     # Explore: reads first, every card opens (even
 node tests/card-tilt.cjs          # cards tilt towards the mouse, settle back, and stay still with reduced motion
 node tests/carousel-loop.cjs      # Explore row loops: next/previous never stop, order stays, ratings show on every copy
 node tests/lesson-reveal.cjs      # reads: blocks fade in one direction per page, bold words in colour, none with reduced motion
+node tests/news.cjs               # World Today live news against made-up feeds: grouping, summaries, read-more outlets, saved copy, offline
 ```
 
 `card-tilt.cjs` and `carousel-loop.cjs` also run in WebKit, the engine of the Mac app (`BROWSER=webkit`, after installing Playwright's WebKit build and its system libraries into a folder of your choice with `PLAYWRIGHT_BROWSERS_PATH`).

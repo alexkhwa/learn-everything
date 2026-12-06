@@ -1,81 +1,199 @@
+// World Today: live headlines gathered on this device from the news feeds
+// (news.js), with the outlets' own summaries and "Read more" links. If the news
+// can't be reached and nothing is saved yet, the built-in example briefing is shown.
+
 import { loadContent, formatDate, esc, renderBlocks, renderSourceItem, sampleBanner, showError, carryDate, mountNav } from "./common.js";
+import { formatTime } from "./prefs.js";
+import { savedNews, refreshNews, SECTIONS } from "./news.js";
+import { revealOnScroll } from "./reveal.js";
+import { pageReady } from "./splash.js";
 
 mountNav("world-today");
 const app = document.getElementById("app");
+const FRESH_MS = 30 * 60 * 1000;
 
-try {
-  const { doc, base } = await loadContent("world-today");
-  const byId = new Map(doc.sources.map((s) => [s.id, s]));
-  document.getElementById("meta").textContent = `${doc.readingTimeMinutes ?? 5} min read`;
+const ago = (t) => {
+  if (!t) return "";
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 60) return m <= 1 ? "just now" : `${m} minutes ago`;
+  const h = Math.round(m / 60);
+  return h < 24 ? `${h} hour${h === 1 ? "" : "s"} ago` : `${Math.round(h / 24)} day${h < 48 ? "" : "s"} ago`;
+};
 
-  const sections = doc.sections.map((sec, i) => {
-    const anchor = (id) => `src-${sec.id}-${id}`;
-    // Citations are numbered by their position in the section's own source list.
-    const citeFor = (id) => {
-      const n = sec.sourceIds.indexOf(id) + 1;
-      const s = byId.get(id);
-      return n && s ? { n, href: `#${anchor(id)}`, title: `${s.publisher}: ${s.title}` } : null;
-    };
-    const sources = sec.sourceIds.map((id) => byId.get(id)).filter(Boolean);
-    const publishers = new Set(sources.map((s) => s.publisher)).size;
-    return `
-      <section class="wt-section${i === 0 ? " lead" : ""}" id="${esc(sec.id)}" aria-labelledby="h-${esc(sec.id)}">
-        <div class="eyebrow">${i === 0 ? "Top story · " : ""}${esc(sec.title)}</div>
-        <h2 class="wt-headline" id="h-${esc(sec.id)}">${esc(sec.headline)}</h2>
-        <div class="blocks">${renderBlocks(sec.blocks, { citeFor, base })}</div>
-        <details class="wt-sources">
-          <summary>
-            Read the originals
-            <span class="count">· ${sources.length} articles, ${publishers} publishers</span>
-            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-          </summary>
-          <ol>${sources.map((s) => renderSourceItem(s, { anchor: anchor(s.id) })).join("")}</ol>
-        </details>
-      </section>`;
-  });
+// Highlight the section being read in the desktop index.
+function spyOnSections(ids) {
+  const indexLinks = new Map([...app.querySelectorAll(".wt-index a")].map((a) => [a.hash.slice(1), a]));
+  const visible = new Set();
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
+    const current = ids.find((id) => visible.has(id));
+    if (current) indexLinks.forEach((a, id) => a.classList.toggle("active", id === current));
+  }, { rootMargin: "-10% 0px -60% 0px" });
+  app.querySelectorAll(".wt-section").forEach((el) => spy.observe(el));
+}
 
+// ---------- Live news ----------
+
+function renderStory(s) {
+  const more = s.readMore.length
+    ? `<p class="wt-more"><span>Read more:</span> ${s.readMore.map((r) => `<a href="${esc(r.link)}" target="_blank" rel="noopener" title="${esc(r.title)}">${esc(r.name)}</a>`).join(" · ")}</p>`
+    : "";
+  return `
+    <article class="wt-story">
+      <h3 class="wt-story-title">${esc(s.headline)}</h3>
+      ${s.summary ? `<p class="wt-story-text">${esc(s.summary)}</p>` : ""}
+      <p class="wt-story-meta">From ${esc(s.from.join(", "))}${s.time ? ` · ${esc(ago(s.time))}` : ""}</p>
+      ${more}
+    </article>`;
+}
+
+function renderLive(doc, { refreshing = false, note = "" } = {}) {
+  const y = window.scrollY;
+  const sections = SECTIONS.filter((s) => doc.sections[s.id]?.length);
+  const updated = new Date(doc.fetchedAt);
+  const count = sections.reduce((n, s) => n + doc.sections[s.id].length, 0);
+  document.getElementById("meta").textContent = `${count} stories`;
   app.innerHTML = `
     <div class="wt-layout">
       <nav class="wt-index" aria-label="Sections">
         <div class="eyebrow">In this briefing</div>
-        <ol>${doc.sections.map((s) => `<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`).join("")}</ol>
+        <ol>${sections.map((s) => `<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`).join("")}</ol>
       </nav>
       <div>
         <header class="wt-header">
-          <div class="eyebrow blue">${esc(formatDate(doc.date))} · ${doc.readingTimeMinutes ?? 5} min read</div>
+          <div class="eyebrow blue">Live · ${esc(formatDate(updated.toISOString().slice(0, 10)))}</div>
           <h1 class="display">The world today</h1>
-          <p class="lede">${doc.sections.length} short summaries, written in our own words. Every one links to the articles it draws on.</p>
-          ${sampleBanner(doc, "These stories and sources are invented to show the format. They are not real news.")}
+          <p class="lede">Headlines from BBC News, The New York Times, The Economist, Al Jazeera and other news organisations, gathered on this device. Summaries use the outlets' own descriptions.</p>
+          <div class="wt-live">
+            <span class="wt-live-status" id="live-status">${refreshing ? "Checking for new headlines…" : `Updated ${esc(formatTime(updated))}`}${note ? ` · ${esc(note)}` : ""}</span>
+            <button type="button" class="btn-secondary wt-refresh" id="news-refresh"${refreshing ? " disabled" : ""}>Refresh</button>
+          </div>
           <nav class="wt-jump" aria-label="Sections">
-            ${doc.sections.map((s) => `<a href="#${esc(s.id)}">${esc(s.title)}</a>`).join("")}
+            ${sections.map((s) => `<a href="#${esc(s.id)}">${esc(s.title)}</a>`).join("")}
           </nav>
         </header>
-        ${sections.join("")}
+        ${sections.map((s, i) => `
+          <section class="wt-section${i === 0 ? " lead" : ""}" id="${esc(s.id)}" aria-labelledby="h-${esc(s.id)}">
+            <h2 class="eyebrow wt-section-title" id="h-${esc(s.id)}">${esc(s.title)}</h2>
+            ${doc.sections[s.id].map(renderStory).join("")}
+          </section>`).join("")}
         <div class="wt-end">
-          <p>That's today's briefing.</p>
+          <p>That's the news for now.</p>
           <a class="btn-primary" href="daily-learn.html" data-keep-date>Start today's read →</a>
         </div>
       </div>
     </div>`;
   carryDate();
+  window.scrollTo({ top: y, behavior: "instant" });
+  app.querySelector("#news-refresh").addEventListener("click", () => update({ force: true }));
+  spyOnSections(sections.map((s) => s.id));
+  revealOnScroll([...app.querySelectorAll(".wt-story")], "soft");
+}
 
-  // Clicking a citation opens the source list and highlights the article.
-  app.addEventListener("click", (e) => {
-    const a = e.target.closest(".cite a");
-    if (!a) return;
-    document.querySelector(a.getAttribute("href"))?.closest("details")?.setAttribute("open", "");
-  });
+function renderGathering() {
+  app.innerHTML = `<div class="wrap wt-gathering" role="status"><div class="splash-spinner" aria-hidden="true"></div><p>Gathering today's headlines…</p></div>`;
+}
 
-  // Highlight the section being read in the desktop index.
-  const indexLinks = new Map([...app.querySelectorAll(".wt-index a")].map((a) => [a.hash.slice(1), a]));
-  const visible = new Set();
-  const spy = new IntersectionObserver((entries) => {
-    for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
-    const current = doc.sections.find((s) => visible.has(s.id))?.id;
-    if (!current) return;
-    indexLinks.forEach((a, id) => a.classList.toggle("active", id === current));
-  }, { rootMargin: "-10% 0px -60% 0px" });
-  app.querySelectorAll(".wt-section").forEach((el) => spy.observe(el));
-} catch (err) {
-  showError(app, err);
+let current = null;
+async function update({ force = false } = {}) {
+  if (current) renderLive(current, { refreshing: true });
+  try {
+    current = await refreshNews();
+    renderLive(current);
+  } catch (err) {
+    console.warn("Couldn't refresh the news:", err.message);
+    if (current) renderLive(current, { note: "couldn't reach the news just now" });
+    else await showCurated("We couldn't reach the news just now, so this is the example briefing. Check your connection and try again.");
+  }
+}
+
+// While gathering for the first time, show what has arrived so far.
+window.addEventListener("le:newsprogress", (e) => { if (!current) renderLive(e.detail, { refreshing: true }); });
+
+// ---------- Start ----------
+
+const saved = await savedNews();
+if (saved) {
+  current = saved;
+  renderLive(saved, { refreshing: Date.now() - Date.parse(saved.fetchedAt) > FRESH_MS });
+  pageReady();
+  if (Date.now() - Date.parse(saved.fetchedAt) > FRESH_MS) update();
+} else {
+  renderGathering();
+  pageReady();
+  await update();
+}
+
+// ---------- The built-in example briefing (offline fallback) ----------
+
+async function showCurated(message) {
+  try {
+    const { doc, base } = await loadContent("world-today");
+    // (shown when the live news has never been reached)
+    const byId = new Map(doc.sources.map((s) => [s.id, s]));
+    document.getElementById("meta").textContent = `${doc.readingTimeMinutes ?? 5} min read`;
+
+    const sections = doc.sections.map((sec, i) => {
+      const anchor = (id) => `src-${sec.id}-${id}`;
+      // Citations are numbered by their position in the section's own source list.
+      const citeFor = (id) => {
+        const n = sec.sourceIds.indexOf(id) + 1;
+        const s = byId.get(id);
+        return n && s ? { n, href: `#${anchor(id)}`, title: `${s.publisher}: ${s.title}` } : null;
+      };
+      const sources = sec.sourceIds.map((id) => byId.get(id)).filter(Boolean);
+      const publishers = new Set(sources.map((s) => s.publisher)).size;
+      return `
+        <section class="wt-section${i === 0 ? " lead" : ""}" id="${esc(sec.id)}" aria-labelledby="h-${esc(sec.id)}">
+          <div class="eyebrow">${i === 0 ? "Top story · " : ""}${esc(sec.title)}</div>
+          <h2 class="wt-headline" id="h-${esc(sec.id)}">${esc(sec.headline)}</h2>
+          <div class="blocks">${renderBlocks(sec.blocks, { citeFor, base })}</div>
+          <details class="wt-sources">
+            <summary>
+              Read the originals
+              <span class="count">· ${sources.length} articles, ${publishers} publishers</span>
+              <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <ol>${sources.map((s) => renderSourceItem(s, { anchor: anchor(s.id) })).join("")}</ol>
+          </details>
+        </section>`;
+    });
+
+    app.innerHTML = `
+      <div class="wt-layout">
+        <nav class="wt-index" aria-label="Sections">
+          <div class="eyebrow">In this briefing</div>
+          <ol>${doc.sections.map((s) => `<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`).join("")}</ol>
+        </nav>
+        <div>
+          <header class="wt-header">
+            <div class="eyebrow blue">${esc(formatDate(doc.date))} · ${doc.readingTimeMinutes ?? 5} min read</div>
+            <h1 class="display">The world today</h1>
+            <p class="lede">${doc.sections.length} short summaries, written in our own words. Every one links to the articles it draws on.</p>
+            ${message ? `<p class="sample-banner"><strong>Offline.</strong> ${esc(message)}</p>` : ""}
+            ${sampleBanner(doc, "These stories and sources are invented to show the format. They are not real news.")}
+            <nav class="wt-jump" aria-label="Sections">
+              ${doc.sections.map((s) => `<a href="#${esc(s.id)}">${esc(s.title)}</a>`).join("")}
+            </nav>
+          </header>
+          ${sections.join("")}
+          <div class="wt-end">
+            <p>That's today's briefing.</p>
+            <a class="btn-primary" href="daily-learn.html" data-keep-date>Start today's read →</a>
+          </div>
+        </div>
+      </div>`;
+    carryDate();
+
+    // Clicking a citation opens the source list and highlights the article.
+    app.addEventListener("click", (e) => {
+      const a = e.target.closest(".cite a");
+      if (!a) return;
+      document.querySelector(a.getAttribute("href"))?.closest("details")?.setAttribute("open", "");
+    });
+
+    spyOnSections(doc.sections.map((s) => s.id));
+  } catch (err) {
+    showError(app, err);
+  }
 }
