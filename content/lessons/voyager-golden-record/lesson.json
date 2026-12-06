@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-01",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -449,7 +449,7 @@
         "Two identical **gold-plated copper records** were launched on **Voyager 1 and 2** in 1977.",
         "They hold **116 images**, natural sounds, greetings in **55 languages** and music from many cultures.",
         "The **cover** shows how to play it, using physical constants that are the same everywhere in the universe.",
-        "Neither probe is aimed at a star. Sagan said **launching it is a hopeful act**, even if it is never found.",
+        "Neither probe is aimed at a star. Sagan said **launching it is a hopeful act**{green}, even if it is never found.",
         "**Voyager 1** crossed into interstellar space in 2012 and is still the farthest human-made object."
       ],
       "keyTerms": [

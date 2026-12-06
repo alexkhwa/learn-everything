@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-13",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -452,7 +452,7 @@
       "keyPoints": [
         "A **langar** is a free communal meal and kitchen found in every Sikh gurdwara.",
         "**Guru Nanak** made it part of Sikhism around 1500, and **Guru Amar Das** made it a prominent institution: everyone eats together.",
-        "Everyone sits in rows on the floor and eats the same vegetarian food, as a statement of **equality**.",
+        "Everyone sits in rows on the floor and eats the same vegetarian food, as a statement of **equality**{green}.",
         "The **Golden Temple** in Amritsar serves over 100,000 meals a day, run by volunteers through **sewa**.",
         "It is open to everyone, paid for by donations, and an example of practical community care."
       ],

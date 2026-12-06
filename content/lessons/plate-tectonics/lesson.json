@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-11-30",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-02T10:00:00Z",
   "generator": {
@@ -180,7 +180,7 @@
         },
         {
           "type": "paragraph",
-          "text": "In the early 1960s the geologist Harry Hess suggested that molten rock rises at the ridge, hardens into new sea floor and pushes the older floor outwards on both sides. The ocean floor was moving like a very slow conveyor belt. This is called **seafloor spreading**.",
+          "text": "In the early 1960s the geologist Harry Hess suggested that molten rock rises at the ridge, hardens into new sea floor and pushes the older floor outwards on both sides. The ocean floor was moving like a very slow conveyor belt. This is called **seafloor spreading**{green}.",
           "sourceIds": [
             "wikipedia-plate-tectonics",
             "britannica-plate-tectonics"
@@ -454,7 +454,7 @@
         "The Earth's rigid outer shell, the **lithosphere**, is cracked into seven or eight large plates and many smaller ones.",
         "The plates ride on the softer **asthenosphere** and move a few centimetres a year, about as fast as fingernails grow.",
         "**Wegener** proposed drifting continents in 1912 and was rejected because he couldn't explain how they moved.",
-        "**Seafloor spreading** and magnetic stripes in the 1960s supplied the proof.",
+        "**Seafloor spreading**{green} and magnetic stripes in the 1960s supplied the proof.",
         "Plates pull apart, push together or slide past each other, and most earthquakes and volcanoes happen at those edges.",
         "The same movements shape tsunami warnings, mountains, the monsoon, mineral wealth and possibly life itself."
       ],

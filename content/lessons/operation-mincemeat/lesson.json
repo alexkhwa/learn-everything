@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-14",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -449,7 +449,7 @@
       "keyPoints": [
         "In **April 1943** the British floated a body, dressed as a Royal Marines officer, off **Spain**, with false invasion papers.",
         "The man was **Glyndwr Michael**; **\"William Martin\"** was invented, with pocket litter to make him real.",
-        "Spanish officials let German intelligence see the letters, and **Ultra decrypts** showed the Germans believed them.",
+        "Spanish officials let German intelligence see the letters, and **Ultra decrypts**{green} showed the Germans believed them.",
         "Hitler moved troops towards **Greece and Sardinia**; **Sicily** received no reinforcements.",
         "Its true effect is **debated**: other factors, such as Hitler's Balkans fears, also mattered."
       ],

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-09",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -294,7 +294,7 @@
         {
           "type": "mythFact",
           "myth": "The bridge collapsed because the wind matched its natural rhythm: resonance.",
-          "fact": "That is the explanation in many textbooks, but the official investigation, which included the aerodynamicist Theodore von Kármán, did not find it likely, and later physicists and engineers have rejected it. The failure is described as **aeroelastic flutter**: wind feeding energy into a twisting motion, which then grew without limit.",
+          "fact": "That is the explanation in many textbooks, but the official investigation, which included the aerodynamicist Theodore von Kármán, did not find it likely, and later physicists and engineers have rejected it. The failure is described as **aeroelastic flutter**{red}: wind feeding energy into a twisting motion, which then grew without limit.",
           "sourceIds": [
             "wikipedia-tacoma-narrows-bridge-1940"
           ]
@@ -445,8 +445,8 @@
         "The Tacoma Narrows Bridge opened on **1 July 1940** and collapsed on **7 November 1940**.",
         "It used **slim eight-foot plate girders** to save money, and moved so much in the wind that it was nicknamed **Galloping Gertie**.",
         "In **40 mph winds** it began to twist, and the deck tore apart.",
-        "The cause is described as **aeroelastic flutter**, not simply resonance.",
-        "Afterwards, **aerodynamics and wind tunnel tests** became part of bridge design."
+        "The cause is described as **aeroelastic flutter**{red}, not simply resonance.",
+        "Afterwards, **aerodynamics and wind tunnel tests**{green} became part of bridge design."
       ],
       "keyTerms": [
         {

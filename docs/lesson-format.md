@@ -50,6 +50,22 @@ Paragraph, heading, callout, list, keyTerm and quote, plus:
 
 Text may use `**bold**` and `*italic*` only. The app skips block types it doesn't recognise.
 
+### Bold and colour
+Bold marks the words a reader should take away, and the app shows them in colour. A colour tag straight after the closing `**` picks the colour; without one, bold is blue.
+
+| Write | Shows as | Use it for |
+|---|---|---|
+| `**plate tectonics**` | bold, **blue** | key terms, names and ideas (the default) |
+| `**the handle was removed**{red}` | bold, **red** | myths, mistakes, dangers, losses, the thing that went wrong |
+| `**not guilty**{green}` | bold, **green** | outcomes, breakthroughs, solutions, the thing that worked |
+
+- Only `{blue}`, `{red}` and `{green}`, and only right after a bold phrase (**checked**: anything else, a stray tag or an unclosed `**` is an error).
+- Use colour sparingly: a few bold phrases per page, and one or two red or green per lesson, so the colours keep their meaning.
+- Works the same in the summary sheet, callouts and every other text field.
+
+### Animation (nothing to write)
+The app fades each block in as it scrolls into view, from just below or from the side, one direction per page. Lesson files need nothing for this: keep blocks short and in reading order, and the animation follows.
+
 ## Sources and citations
 - **3-6 real sources** the writer actually opened (checked: fewer than 3 is an error; more than 6 a warning).
 - **Every paragraph cites at least one source** by id (**checked**). Quotes are short and attributed. Disputed or legendary claims are labelled as such in the text, never stated as fact.
@@ -58,7 +74,8 @@ Text may use `**bold**` and `*italic*` only. The app skips block types it doesn'
 - Allowed licences only: public domain, CC0, CC BY and CC BY-SA. No non-commercial, no-derivatives or "fair use" files (**checked** by the schema's licence pattern).
 - Every image has alt text and a `credit`: file title, author, licence and its link, the Commons page, and the date retrieved (**checked**).
 - Images are **stored with the lesson** in `images/` (never loaded from Wikimedia live), resized so each is at most **200 KB** (**checked**), so offline reading works.
-- One hero image plus up to three more; none if nothing suitable turns up.
+- **Aim for 3-5 pictures:** one on the intro page (the first thing a reader sees), then one on most story pages, each next to the paragraph it illustrates and with a caption saying what it shows and why it matters. Pictures make a lesson far more engaging.
+- Only real, freely licensed images: if nothing suitable turns up on the Commons, fewer pictures, or none, is fine. Never invent or generate images to fill the gap; at most one simple diagram may be drawn when the idea really needs one (for example a probability puzzle).
 - The writer notes in `reviewNotes` why each image was chosen. The first weeks of lessons should be spot-checked by a person.
 
 ## The bite

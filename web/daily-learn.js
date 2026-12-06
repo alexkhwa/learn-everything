@@ -378,12 +378,38 @@ function markBottomReached() {
   updateAction();
 }
 
+// ---------- Fade-in as you scroll ----------
+// Each block fades in as it comes into view, from just below or from one side.
+// A page uses one direction throughout, and the direction varies from page to
+// page (the same page always gets the same one). Nothing is needed in the lesson file.
+const REVEAL_DIRECTIONS = ["up", "left", "up", "right"];
+const REVEAL_TARGETS = ".blocks > :not(.end-marker), .summary-card, .terms, .connections > li, .interactive, .sources-list > *, .credits";
+let revealObserver;
+
+function revealBlocks(pageEl, index) {
+  revealObserver?.disconnect();
+  const items = [...pageEl.querySelectorAll(REVEAL_TARGETS)];
+  if (!items.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const dir = REVEAL_DIRECTIONS[index % REVEAL_DIRECTIONS.length];
+  for (const el of items) el.classList.add("reveal", `from-${dir}`);
+  revealObserver = new IntersectionObserver((entries) => {
+    // Blocks that come into view together appear one after another.
+    entries.filter((e) => e.isIntersecting).forEach((e, k) => {
+      e.target.style.transitionDelay = `${Math.min(k, 4) * 70}ms`;
+      e.target.classList.add("shown");
+      revealObserver.unobserve(e.target);
+    });
+  }, { rootMargin: `0px 0px -6% 0px`, threshold: 0.08 });
+  items.forEach((el) => revealObserver.observe(el));
+}
+
 function show(direction) {
   observer?.disconnect();
   if (!finished && isInteractive(doc.pages[state.current])) delete qView[doc.pages[state.current].id];
   stage.innerHTML = finished ? renderDone() : renderPage(doc.pages[state.current], state.current);
   const el = stage.firstElementChild;
   el.classList.add("dl-page");
+  if (!finished) revealBlocks(el, state.current);
   if (direction) el.classList.add(direction > 0 ? "enter-fwd" : "enter-back");
   window.scrollTo({ top: 0, behavior: "instant" });
   document.title = finished ? `Finished · ${doc.topic.title}` : `${doc.pages[state.current].title} · ${doc.topic.title}`;

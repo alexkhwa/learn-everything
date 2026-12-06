@@ -4,6 +4,29 @@
   "note": "Builds before 0.1.13 showed \"Version 0.1.0\" in the app; they are listed here by their build number.",
   "entries": [
     {
+      "version": "0.1.33",
+      "date": "2026-12-06",
+      "title": "Livelier reads",
+      "changes": [
+        "Paragraphs, pictures and boxes in a read now fade in as you scroll to them: from just below on some pages, from the side on others. Each page keeps the same style every time you visit. Off when your system asks for reduced motion",
+        "Important words in bold are now in colour: blue for key ideas, red for myths, dangers and losses, green for outcomes and breakthroughs",
+        "The 15 example reads were updated to use the new colours"
+      ]
+    },
+    {
+      "version": "0.1.32",
+      "date": "2026-12-04",
+      "title": "Statistics, Clear my Data and a livelier Explore",
+      "changes": [
+        "The Explore row now loops: past the last card comes the first again, and before the first comes the last, so the arrows and swiping never stop at an end. It is the same cards going round, no new ones are loaded",
+        "The cards on the home page (World Today, Daily Read and Explore) tilt slightly towards the mouse, with a soft light that follows the cursor, for a bit of depth. Not with a touch screen or when your system asks for reduced motion",
+        "The Explore row no longer shows a scrollbar, so going round the loop is seamless",
+        "Explore now shows the reads you can open first, and a whole card opens its read when clicked. Teasers for topics without a read yet only fill the end of the row, marked Coming soon",
+        "A Statistics page in the sidebar: a table ranking your topics by score (thumbs up minus thumbs down), positive numbers in green and negative in red",
+        "Settings has a small \"Clear my Data\" link at the bottom, with a ? that explains it: it clears your streak, articles read, liked topics, quiz scores and name, and starts you from zero. Your data is stored only on your device, never sent anywhere"
+      ]
+    },
+    {
       "version": "0.1.22",
       "date": "2026-12-03",
       "title": "Smoother scrolling and carousel, a loading screen for reads",
@@ -11,12 +34,6 @@
         "At the top and bottom of a page, only the content moves: the sidebar and the top bar of a read stay put",
         "In the Explore carousel, cards at the ends now shrink and fade out instead of being cut off; they stay in the row and return as you scroll",
         "The first time you open a read after starting the app, a short loading screen shows a line like \"Gathering resources…\" or \"Building a mind palace…\". Reopening it in the same session skips it",
-        "The Explore row now loops: past the last card comes the first again, and before the first comes the last, so the arrows and swiping never stop at an end. It is the same cards going round, no new ones are loaded",
-        "The cards on the home page (World Today, Daily Read and Explore) tilt slightly towards the mouse, with a soft light that follows the cursor, for a bit of depth. Not with a touch screen or when your system asks for reduced motion",
-        "The Explore row no longer shows a scrollbar, so going round the loop is seamless",
-        "Explore now shows the reads you can open first, and a whole card opens its read when clicked. Teasers for topics without a read yet only fill the end of the row, marked Coming soon",
-        "A Statistics page in the sidebar: a table ranking your topics by score (thumbs up minus thumbs down), positive numbers in green and negative in red",
-        "Settings has a small \"Clear my Data\" link at the bottom, with a ? that explains it: it clears your streak, articles read, liked topics, quiz scores and name, and starts you from zero. Your data is stored only on your device, never sent anywhere",
         "Loading screens last a random time, between half a second and three seconds (most often about one and a half), and the line under the spinner only appears after three quarters of a second"
       ]
     },

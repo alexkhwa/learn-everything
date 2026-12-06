@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-10",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -463,7 +463,7 @@
         "They have over **500 million neurons**, and about **two thirds are in the arms**, which can act with some independence.",
         "They solve puzzles, open jars and escape tanks, though the extent of their intelligence is **debated**.",
         "Their intelligence **evolved separately** from ours, so it shows minds can be built in more than one way.",
-        "Most live only **a year or two to four years** and decline after breeding."
+        "Most live only **a year or two to four years**{red} and decline after breeding."
       ],
       "keyTerms": [
         {

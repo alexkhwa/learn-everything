@@ -1396,3 +1396,17 @@ html[data-splash] .splash { display: flex; }
   .home-card, .bite { transform: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
   .home-card:hover { transform: none; }
 }
+
+/* ---------- Fade-in as you scroll (Daily Read; see revealBlocks in daily-learn.js) ---------- */
+.reveal { opacity: 0; transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal.from-up { transform: translateY(16px); }
+.reveal.from-left { transform: translateX(-24px); }
+.reveal.from-right { transform: translateX(24px); }
+.reveal.shown { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- Coloured emphasis (**bold** and **bold**{red} in lesson text) ---------- */
+.dl-page strong.em { font-weight: 700; }
+.dl-page strong.em-blue { color: var(--blue-text); }
+.dl-page strong.em-red { color: var(--red-text); }
+.dl-page strong.em-green { color: var(--green-text); }

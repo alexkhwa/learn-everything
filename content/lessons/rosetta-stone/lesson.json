@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-11",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -449,7 +449,7 @@
         "The **Rosetta Stone** is part of a **196 BC** decree for King Ptolemy V, carved in **hieroglyphs, Demotic and Greek**.",
         "French soldiers found it in **July 1799**; the British took it in **1801** and it has been in the **British Museum** since 1802.",
         "Scholars read the **Greek** first and compared it with the Egyptian versions.",
-        "**Thomas Young** spotted royal names; **Champollion** worked out how hieroglyphs combine sound and meaning signs in **1822**.",
+        "**Thomas Young** spotted royal names; **Champollion** worked out how hieroglyphs combine sound and meaning signs in **1822**{green}.",
         "Egypt has asked for the stone to be **returned**, and the British Museum has so far kept it."
       ],
       "keyTerms": [

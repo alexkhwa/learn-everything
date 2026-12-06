@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-05",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -288,7 +288,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The legal victory came from a separate lawsuit, **Browder v. Gayle**, brought by four Black women, including Claudette Colvin, who had been arrested months before Rosa Parks. The Supreme Court upheld its ruling in November 1956. The order reached Montgomery on 20 December, the boycott was called off that day, and the buses were desegregated the next morning.",
+          "text": "The legal victory came from a separate lawsuit, **Browder v. Gayle**{green}, brought by four Black women, including Claudette Colvin, who had been arrested months before Rosa Parks. The Supreme Court upheld its ruling in November 1956. The order reached Montgomery on 20 December, the boycott was called off that day, and the buses were desegregated the next morning.",
           "sourceIds": [
             "wikipedia-browder",
             "wikipedia-montgomery"
@@ -477,7 +477,7 @@
         "In 1955 Montgomery's buses were segregated, and Black riders, about three-quarters of passengers, were treated as second class.",
         "Rosa Parks's arrest on **1 December 1955** set off a boycott that **began four days later** and lasted **381 days**.",
         "The **Women's Political Council** and the **Montgomery Improvement Association**, led by Martin Luther King Jr., organised carpools, meetings and fundraising.",
-        "The legal win came through **Browder v. Gayle**, brought by four women including Claudette Colvin.",
+        "The legal win came through **Browder v. Gayle**{green}, brought by four women including Claudette Colvin.",
         "The protest showed that peaceful, well-organised pressure, backed by the courts, could change the law, and it shaped the civil rights movement that followed."
       ],
       "keyTerms": [

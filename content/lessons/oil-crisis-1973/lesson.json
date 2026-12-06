@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-12",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -330,7 +330,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The result was **stagflation**: prices rising while economies stalled and unemployment grew, something economists had thought could not happen together.",
+          "text": "The result was **stagflation**{red}: prices rising while economies stalled and unemployment grew, something economists had thought could not happen together.",
           "sourceIds": [
             "wikipedia-1973-oil-crisis"
           ]
@@ -467,8 +467,8 @@
       "keyPoints": [
         "By 1973 rich economies ran on cheap imported oil, much of it from **OPEC** members.",
         "The **Yom Kippur War** in October 1973 led Arab producers to cut production and ban sales to the United States and others.",
-        "Prices rose about **fourfold**, with queues, speed limits and rationing in many countries.",
-        "The shock landed on an economy already strained, and produced **stagflation**: rising prices with falling growth.",
+        "Prices rose about **fourfold**{red}, with queues, speed limits and rationing in many countries.",
+        "The shock landed on an economy already strained, and produced **stagflation**{red}: rising prices with falling growth.",
         "It led to the **IEA**, the US strategic reserve and a long push for efficiency and new energy sources."
       ],
       "keyTerms": [

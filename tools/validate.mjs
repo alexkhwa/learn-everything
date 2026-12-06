@@ -224,6 +224,25 @@ function semanticChecks(doc, file) {
     }
   }
 
+  // Coloured emphasis: **phrase**{red}. Only the app's colours, and only right after a bold phrase.
+  if (doc.kind === "daily-learn" || doc.kind === "world-today") {
+    const COLOURS = ["blue", "red", "green"];
+    const texts = [];
+    (function walk(v, where) {
+      if (typeof v === "string") texts.push([v, where]);
+      else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${where}/${i}`));
+      else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (!["url", "id", "sourceIds", "topicId"].includes(k)) walk(x, `${where}/${k}`);
+    })(doc.pages || doc.sections, "");
+    for (const [t, where] of texts) {
+      for (const m of t.matchAll(/\*\*[^*]+\*\*\{([^}]*)\}/g)) {
+        if (!COLOURS.includes(m[1])) errors.push(`${where}: unknown colour "{${m[1]}}" (use ${COLOURS.map((c) => `{${c}}`).join(", ")})`);
+      }
+      const stray = t.replace(/\*\*[^*]+\*\*\{[^}]*\}/g, "").match(/\{(blue|red|green)\}/);
+      if (stray) errors.push(`${where}: "{${stray[1]}}" must come straight after a **bold** phrase`);
+      if ((t.match(/\*\*/g) || []).length % 2) errors.push(`${where}: a **bold** phrase is not closed`);
+    }
+  }
+
   if (doc.kind === "daily-learn") {
     const folder = /(?:^|\/)lessons\/([^/]+)\/lesson\.json$/.exec(file.split("\\").join("/"))?.[1];
     if (folder && folder !== doc.topic.id) errors.push(`this lesson is for "${doc.topic.id}" but sits in the folder "${folder}"`);

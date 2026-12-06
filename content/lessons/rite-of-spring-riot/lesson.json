@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-02",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -450,7 +450,7 @@
         "*The Rite of Spring* was written by **Stravinsky** for Diaghilev's **Ballets Russes**, with choreography by **Nijinsky**.",
         "At the **premiere on 29 May 1913** the audience made so much noise that the dancers struggled to hear the orchestra.",
         "Witnesses disagree, and many believe the anger was aimed more at the **choreography** than the music.",
-        "The word **\"riot\"** came later, and some famous anecdotes were later shown to be wrong.",
+        "The word **\"riot\"**{red} came later, and some famous anecdotes were later shown to be wrong.",
         "As a concert piece it became one of the most influential works of the century."
       ],
       "keyTerms": [

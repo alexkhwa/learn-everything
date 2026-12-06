@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-04",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -107,7 +107,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Cholera had come before. The outbreaks of 1832 and 1849 together killed 14,137 people in London. The explanation most doctors accepted was **miasma theory**: that diseases came from \"bad air\", poisonous particles rising from rotting matter. William Farr, who ran the national statistics of births and deaths, thought the miasma rose from the soil around the Thames.",
+          "text": "Cholera had come before. The outbreaks of 1832 and 1849 together killed 14,137 people in London. The explanation most doctors accepted was **miasma theory**{red}: that diseases came from \"bad air\", poisonous particles rising from rotting matter. William Farr, who ran the national statistics of births and deaths, thought the miasma rose from the soil around the Thames.",
           "sourceIds": [
             "wikipedia-1854-broad-street",
             "wikipedia-miasma-theory"
@@ -276,7 +276,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Snow described it as an experiment ready-made: some 300,000 people, rich and poor, were split into two groups without their choice and often without their knowledge, one drinking water with London's sewage in it and the other not. Historians call this a **natural experiment**.",
+          "text": "Snow described it as an experiment ready-made: some 300,000 people, rich and poor, were split into two groups without their choice and often without their knowledge, one drinking water with London's sewage in it and the other not. Historians call this a **natural experiment**{green}.",
           "sourceIds": [
             "wikipedia-1854-broad-street"
           ]
@@ -334,7 +334,7 @@
         },
         {
           "type": "paragraph",
-          "text": "His study is regarded as a founding event of **epidemiology**, the study of how disease spreads through populations. It showed that you can find the cause of an outbreak by counting who got sick and where, even before you know what the germ is. Maps, comparison groups and careful questions are still the basic tools.",
+          "text": "His study is regarded as a founding event of **epidemiology**{green}, the study of how disease spreads through populations. It showed that you can find the cause of an outbreak by counting who got sick and where, even before you know what the germ is. Maps, comparison groups and careful questions are still the basic tools.",
           "sourceIds": [
             "wikipedia-1854-broad-street",
             "wikipedia-john-snow"
@@ -448,11 +448,11 @@
       "type": "summary",
       "title": "Summary sheet",
       "keyPoints": [
-        "In 1854 cholera killed **420 people** in a few streets of Soho, in an age when most doctors blamed **bad air**.",
+        "In 1854 cholera killed **420 people** in a few streets of Soho, in an age when most doctors blamed **bad air**{red}.",
         "**John Snow** talked to residents and mapped deaths, which clustered around the **Broad Street pump**.",
         "The **pump handle** was removed, but the outbreak was probably already fading, so that is not the proof it is often made out to be.",
-        "His stronger evidence was a **natural experiment**: customers of two water companies had very different death rates.",
-        "Officials resisted at first, but his method became the foundation of **epidemiology** and of safe water and sewers."
+        "His stronger evidence was a **natural experiment**{green}: customers of two water companies had very different death rates.",
+        "Officials resisted at first, but his method became the foundation of **epidemiology**{green} and of safe water and sewers."
       ],
       "keyTerms": [
         {

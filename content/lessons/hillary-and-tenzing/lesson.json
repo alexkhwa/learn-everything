@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-08",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -486,7 +486,7 @@
       "keyPoints": [
         "Everest is about **8,850 m** high, and eight expeditions failed before 1953.",
         "The 1953 British expedition, led by **John Hunt**, had over 400 people.",
-        "**Edmund Hillary** and **Tenzing Norgay** reached the summit at about 11:30 on **29 May 1953**.",
+        "**Edmund Hillary** and **Tenzing Norgay** reached the summit at about 11:30 on **29 May 1953**{green}.",
         "They called it a shared success, and Tenzing later wrote that Hillary stepped on top first.",
         "The climb became a symbol of teamwork, and raised questions about who carries the risk on the mountain."
       ],

@@ -51,10 +51,17 @@ export function formatShortDate(iso) {
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
 
-/** The schema allows only **bold** and *italic*. Everything else is escaped. */
+/** Colours a bold phrase can take: **phrase**{red}. Without a tag it is "blue". */
+export const EMPHASIS_COLOURS = ["blue", "red", "green"];
+
+/**
+ * The schema allows only **bold** (optionally coloured: **bold**{red}) and
+ * *italic*. Everything else is escaped. Bold phrases get a colour class; the
+ * Daily Read pages show it (see "Coloured emphasis" in styles.css).
+ */
 export function inline(text) {
   return esc(text)
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*\*(.+?)\*\*(?:\{(blue|red|green)\})?/g, (_, words, colour) => `<strong class="em em-${colour || "blue"}">${words}</strong>`)
     .replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, "$1<em>$2</em>");
 }
 
