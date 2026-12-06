@@ -1,5 +1,5 @@
 // The Explore row loops: next/previous never stop, the same cards go round, ratings show on every copy.
-const { chromium } = require('playwright'); const U='http://localhost:8000/';
+const pw = require('playwright'); const chromium = pw[process.env.BROWSER || 'chromium']; const U='http://localhost:8000/';
 (async()=>{ const b=await chromium.launch(); const errs=[]; const out=(k,v)=>console.log(k.padEnd(56), v);
   for (const width of [1300, 700]) {
     const ctx=await b.newContext({viewport:{width,height:900}}); await ctx.addInitScript(()=>{ sessionStorage.setItem('le:launched','1'); localStorage.setItem('le:source-url','http://127.0.0.1:8001/'); });

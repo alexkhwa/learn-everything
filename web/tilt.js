@@ -1,35 +1,41 @@
 // A slight 3D tilt towards the mouse on the cards (home cards and the Explore
-// bites), for a little depth. Only with a mouse or trackpad, and not for people
-// who asked their system for less motion. The tilt is applied through the CSS
-// variables --tx and --ty (see "Card tilt" in styles.css).
+// bites), with a soft light that follows the cursor, for a little depth. Only with
+// a mouse or trackpad (not touch), and not for people who asked their system for
+// less motion ("Reduce motion" on a Mac). Applied through the CSS variables
+// --tx, --ty (tilt) and --mx, --my (light): see "Card tilt" in styles.css.
 
-const MAX_DEG = 4;   // the most a card tilts, in degrees
+const MAX_DEG = 7;   // the most a card tilts, in degrees, at its edges
 const CARDS = ".home-card, .bite";
 
-const fine = matchMedia("(hover: hover) and (pointer: fine)");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 function reset(card) {
   card.classList.add("tilt-out");
-  card.style.removeProperty("--tx");
-  card.style.removeProperty("--ty");
+  card.classList.remove("tilting");
+  for (const v of ["--tx", "--ty", "--mx", "--my"]) card.style.removeProperty(v);
 }
 
-document.addEventListener("pointermove", (e) => {
-  if (e.pointerType !== "mouse" || !fine.matches || calm.matches) return;
+// Mouse events rather than pointer events, and no matchMedia("(hover: hover)")
+// check: the desktop app's web view on a Mac handles these most reliably. A tap on
+// a touch screen also sends a mouse event, which is skipped where the browser says so.
+document.addEventListener("mousemove", (e) => {
+  if (calm.matches || e.sourceCapabilities?.firesTouchEvents) return;
   const card = e.target.closest?.(CARDS);
   if (!card) return;
   const r = card.getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width - 0.5;   // -0.5 (left) to 0.5 (right)
   const y = (e.clientY - r.top) / r.height - 0.5;   // -0.5 (top) to 0.5 (bottom)
   card.classList.remove("tilt-out");
+  card.classList.add("tilting");
+  card.style.setProperty("--mx", `${((x + 0.5) * 100).toFixed(1)}%`);
+  card.style.setProperty("--my", `${((y + 0.5) * 100).toFixed(1)}%`);
   card.style.setProperty("--ty", `${(x * 2 * MAX_DEG).toFixed(2)}deg`);
   card.style.setProperty("--tx", `${(-y * 2 * MAX_DEG).toFixed(2)}deg`);
 });
 
 // Leaving a card (or the window) lets it settle back, more slowly than it tilted.
-document.addEventListener("pointerout", (e) => {
+document.addEventListener("mouseout", (e) => {
   const card = e.target.closest?.(CARDS);
   if (card && !card.contains(e.relatedTarget)) reset(card);
 });
-document.documentElement.addEventListener("pointerleave", () => document.querySelectorAll(`${CARDS}`).forEach(reset));
+document.documentElement.addEventListener("mouseleave", () => document.querySelectorAll(`${CARDS}`).forEach(reset));

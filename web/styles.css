@@ -1245,8 +1245,8 @@ a.version-link:hover { color: var(--blue-text); }
 @media (prefers-reduced-motion: reduce) { .discover-body.refreshing .carousel { animation: none; } }
 
 .carousel {
-  display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 14px; margin: 0 -2px;
-  scroll-snap-type: x mandatory; scrollbar-width: thin; scroll-padding-left: 2px;
+  display: flex; gap: 14px; overflow-x: auto; padding: 12px 2px 16px; margin: -8px -2px 0; /* room for a lifted, tilted card */
+  scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding-left: 2px; /* no scrollbar: the row loops, so it would only show the jumps */
   position: relative; overscroll-behavior-x: contain;
 }
 .carousel:focus-visible { outline-offset: 0; }
@@ -1381,9 +1381,15 @@ html[data-splash] .splash { display: flex; }
 .bite-preview .bite-title, .bite-preview .bite-text { color: var(--ink-2); }
 
 /* ---------- Card tilt (see tilt.js) ---------- */
+.carousel::-webkit-scrollbar { display: none; }
 .home-card, .bite {
-  transform: perspective(900px) translateY(var(--lift, 0px)) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transform: perspective(800px) translateY(var(--lift, 0px)) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
   transition: transform 0.12s ease-out, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.bite:hover { --lift: -3px; box-shadow: var(--shadow); }
+/* A soft light that follows the cursor across a tilted card. */
+.home-card.tilting, .bite.tilting {
+  background-image: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 60%);
 }
 .home-card.tilt-out, .bite.tilt-out { transition: transform 0.5s ease-out, border-color 0.15s ease, box-shadow 0.15s ease; }
 @media (prefers-reduced-motion: reduce) {
