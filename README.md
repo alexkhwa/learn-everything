@@ -219,11 +219,22 @@ The app's pages in `web/` are plain HTML, CSS and JavaScript with no build step.
 ### Desktop app
 The app ships with its pages, fonts and the example days built in, so it needs no server or internet connection.
 
-**Getting the Windows app:** every build in GitHub Actions produces two files, under **Artifacts** on the run's page in the repository's Actions tab:
-- `Learn Everything <version> Setup.exe` installs the app for the current user (no administrator rights needed) and adds it to the Start menu
-- `Learn Everything <version> Portable.exe` runs straight away without installing
+**Getting the app:** the installers are on the repository's Releases page, as plain files: https://github.com/alexkhwa/learn-everything/releases/tag/latest
+- `Learn-Everything-Mac-<version>.dmg`: open it and drag the app into Applications (Apple Silicon and Intel)
+- `Learn-Everything-Windows-<version>-Setup.exe` installs the app for the current user (no administrator rights needed) and adds it to the Start menu
+- `Learn-Everything-Windows-<version>-Portable.exe` runs straight away without installing
 
-Builds run automatically whenever anything that goes into the app changes. To publish a version as a GitHub Release with both files attached, push a tag:
+**Builds run only when asked** (the repository is private, so every build costs GitHub Actions minutes, macOS ten times over). To build new installers into "Latest build", push a `build-` tag:
+
+```bash
+git tag build-2026-12-06
+```
+
+```bash
+git push origin build-2026-12-06
+```
+
+To publish a permanent version as a GitHub Release instead, push a version tag:
 
 ```bash
 git tag v0.1.0

@@ -1,7 +1,7 @@
 # Builds the desktop app. When both builds pass, the installers are published
 # on the repository's Releases page as plain files (no zip): a Windows Setup
 # .exe (plus a Portable .exe) and a macOS .dmg.
-#   - every push or manual run replaces the rolling "Latest build" pre-release
+#   - a "build-" tag or a manual run replaces the rolling "Latest build" pre-release
 #     (a fixed link: https://github.com/<owner>/<repo>/releases/tag/latest)
 #   - a version tag such as v0.1.0 creates a normal, permanent release
 # The files also stay on the workflow run (Actions tab -> run -> Artifacts).
@@ -9,27 +9,20 @@
 # Builds Windows and macOS. To add Linux, uncomment its entry in the matrix
 # below; nothing else needs to change.
 #
-# Runs when:
-#   - started by hand (Actions tab -> "Desktop builds" -> Run workflow; the
+# Runs only when asked, never on an ordinary push, to save Actions minutes
+# (this repository is private, where macOS minutes count ten times):
+#   - push a tag starting "build-" (for example build-2026-12-06): builds and
+#     replaces the rolling "Latest build" release
+#   - push a version tag such as v0.1.0: builds a permanent release
+#   - or start it by hand (Actions tab -> "Desktop builds" -> Run workflow; the
 #     button appears once this file is on the default branch)
-#   - a version tag such as v0.1.0 is pushed
-#   - anything that goes into the app changes (pages, content, app shell)
 
 name: Desktop builds
 
 on:
   workflow_dispatch:
   push:
-    tags: ["v*"]
-    branches: ["**"]
-    paths:
-      - "src-tauri/**"
-      - "web/**"
-      - "content/**"
-      - "package.json"
-      - "package-lock.json"
-      - "tools/build-web.mjs"
-      - ".github/workflows/desktop.yml"
+    tags: ["v*", "build-*"]
 
 concurrency:
   group: desktop-${{ github.ref }}
