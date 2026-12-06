@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-02",
-  "revision": 2,
+  "revision": 3,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -39,7 +39,8 @@
     "Facts were checked against the cited Wikipedia articles, which were opened while writing; the premiere account in particular draws on several eyewitnesses who disagree, and the lesson says so. A person should check the key claims against stronger sources before this counts as reviewed.",
     "The lesson deliberately does not repeat the unreliable anecdotes the source itself debunks (Saint-Saëns walking out, the cab ride to the Bois de Boulogne).",
     "The source notes that the word \"riot\" did not appear until reviews of later performances in 1924. The lesson presents the label as a legend.",
-    "Images are from Wikimedia Commons, stored with the lesson with credits."
+    "Images are from Wikimedia Commons, stored with the lesson with credits.",
+    "Some pictures are loaded from Wikimedia Commons when the page is shown (not stored in the repository); each has its credit and licence."
   ],
   "sources": [
     {
@@ -73,6 +74,22 @@
           "sourceIds": [
             "wikipedia-rite-of-spring"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Th%C3%A9%C3%A2tre_des_Champs-%C3%89lys%C3%A9es%2C_21_April_2013.jpg/960px-Th%C3%A9%C3%A2tre_des_Champs-%C3%89lys%C3%A9es%2C_21_April_2013.jpg",
+          "alt": "The front of the Théâtre des Champs-Élysées in Paris",
+          "caption": "The Théâtre des Champs-Élysées in Paris, where the ballet was first performed.",
+          "width": 800,
+          "height": 539,
+          "credit": {
+            "title": "Théâtre des Champs-Élysées, 21 April 2013.jpg",
+            "author": "Coldcreation",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATh%C3%A9%C3%A2tre_des_Champs-%C3%89lys%C3%A9es%2C_21_April_2013.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",
@@ -171,6 +188,22 @@
           "sourceIds": [
             "wikipedia-rite-of-spring"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Vaslav_Nijinsky_Le_Spectre_de_la_Rose_portrait.jpg",
+          "alt": "Portrait photograph of the dancer Vaslav Nijinsky in costume",
+          "caption": "Vaslav Nijinsky, who choreographed the ballet, in 1911.",
+          "width": 800,
+          "height": 1062,
+          "credit": {
+            "title": "Vaslav Nijinsky Le Spectre de la Rose portrait.jpg",
+            "author": "August Bert.",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AVaslav_Nijinsky_Le_Spectre_de_la_Rose_portrait.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "bigNumber",

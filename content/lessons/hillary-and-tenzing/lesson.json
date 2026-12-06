@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-08",
-  "revision": 2,
+  "revision": 3,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -38,7 +38,8 @@
   "reviewNotes": [
     "Facts and figures were checked against the cited sources, which were opened while writing. Most are Wikipedia articles, because other reference sites could not be read automatically; a person should still check the key claims against stronger sources before this counts as reviewed.",
     "The expedition totalled over 400 people, including 362 porters, 20 Sherpa guides and 10,000 pounds (about 4,500 kg) of baggage. The height is given as 'about 8,850 m' because published figures differ by survey (8,848 m is the long-standing figure).",
-    "Who stepped onto the summit first: both men said it was a shared achievement, and Tenzing later wrote that Hillary stepped on top first. The text says so rather than picking a story. The two images are CC BY-SA 3.0 and CC BY 4.0 files from the Commons; their credits are listed on the sources page."
+    "Who stepped onto the summit first: both men said it was a shared achievement, and Tenzing later wrote that Hillary stepped on top first. The text says so rather than picking a story. The two images are CC BY-SA 3.0 and CC BY 4.0 files from the Commons; their credits are listed on the sources page.",
+    "Some pictures are loaded from Wikimedia Commons when the page is shown (not stored in the repository); each has its credit and licence."
   ],
   "sources": [
     {
@@ -186,6 +187,22 @@
             "wikipedia-1953-expedition",
             "wikipedia-tenzing-norgay"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Khumbu_Icefall_from_Kala_Patther.jpg/960px-Khumbu_Icefall_from_Kala_Patther.jpg",
+          "alt": "The Khumbu Icefall, a jumbled river of ice blocks below Everest",
+          "caption": "The Khumbu Icefall, the dangerous maze of ice the climbers had to cross.",
+          "width": 800,
+          "height": 600,
+          "credit": {
+            "title": "Khumbu Icefall from Kala Patther.jpg",
+            "author": "Goutam1962",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AKhumbu_Icefall_from_Kala_Patther.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         }
       ]
     },

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-09",
-  "revision": 2,
+  "revision": 3,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -38,7 +38,8 @@
   "reviewNotes": [
     "Facts were checked against the cited Wikipedia articles, which were opened while writing. A person should check the key claims against stronger sources (for example the Federal Works Agency report and the cited physics papers) before this counts as reviewed.",
     "The lesson says the textbook \"resonance\" explanation is disputed and that the sources prefer aeroelastic flutter (wind-driven amplification of torsional oscillation). The source itself says the debate is partly about definitions, and the lesson reflects that.",
-    "The lesson states that the only casualty was a dog, as in the source; people were injured fleeing or attempting a rescue. Image: a frame or photograph of the bridge from the Commons (public domain) chosen for the lesson."
+    "The lesson states that the only casualty was a dog, as in the source; people were injured fleeing or attempting a rescue. Image: a frame or photograph of the bridge from the Commons (public domain) chosen for the lesson.",
+    "Some pictures are loaded from Wikimedia Commons when the page is shown (not stored in the repository); each has its credit and licence."
   ],
   "sources": [
     {
@@ -334,6 +335,22 @@
           "sourceIds": [
             "wikipedia-tacoma-narrows-bridge-1940"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Tacoma_Narrows_Bridge_1993%2C_HAER_WA-99-16.jpg/960px-Tacoma_Narrows_Bridge_1993%2C_HAER_WA-99-16.jpg",
+          "alt": "The replacement Tacoma Narrows suspension bridge, with deep trusses under the road",
+          "caption": "The replacement bridge, opened in 1950 with deep stiffening trusses (photographed in 1993).",
+          "width": 800,
+          "height": 642,
+          "credit": {
+            "title": "Tacoma Narrows Bridge 1993, HAER WA-99-16.jpg",
+            "author": "Jet Lowe",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATacoma_Narrows_Bridge_1993%2C_HAER_WA-99-16.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",

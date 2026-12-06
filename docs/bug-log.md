@@ -17,6 +17,20 @@ Newest first. Each entry: **symptom** (what you'd see), **cause**, **fix**, **gu
 
 ---
 
+### 2026-12-07 · Wikimedia moved its picture copies to a new address
+- Where: `tools/commons-image.mjs` (`link`), `tools/validate.mjs`
+- Symptom: linking a Commons picture failed with "Unexpected image address".
+- Cause: Commons now gives its scaled copies on thumb.wikimedia.org (with tracking parameters), not upload.wikimedia.org.
+- Fix: accept both hosts and drop the parameters; the validator allows exactly these two hosts.
+- Guard: the validator's image check; a picture that fails to load in the app is hidden, not shown broken.
+
+### 2026-12-07 · World Today stories stayed invisible after "Show more"
+- Where: `web/reveal.js`
+- Symptom: after opening "Show more", stories further down the page never appeared (left at zero opacity).
+- Cause: each fade-in call disconnected the one shared observer, so stories waiting to appear were never revealed.
+- Fix: each call has its own observer; pages disconnect theirs when they redraw.
+- Guard: the World Today check that every section's stories are visible after "Show more".
+
 ### 2026-12-06 · GitHub Actions minutes used up by automatic builds
 - Where: `.github/workflows/desktop.yml`
 - Symptom: GitHub emailed that the account's Actions minutes were used up.

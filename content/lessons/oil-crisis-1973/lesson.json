@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-12",
-  "revision": 2,
+  "revision": 3,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -38,7 +38,8 @@
   "reviewNotes": [
     "Facts and figures were checked against the cited sources, which were opened while writing. Most are Wikipedia articles, because other reference sites could not be read automatically; a person should still check the key claims against stronger sources before this counts as reviewed.",
     "Prices: the Gulf producers raised the posted price from about $3 to $5.12 on 16 October 1973, and by early 1974 oil cost nearly $12 a barrel, roughly four times the earlier price. The embargo was lifted in March 1974 (18 March in one account).",
-    "The image is a public-domain photograph by David Falconer from the US National Archives' DOCUMERICA project (file \"No gas 1974\" on the Commons). It was chosen because it shows the shortage and the news of rationing in one frame."
+    "The image is a public-domain photograph by David Falconer from the US National Archives' DOCUMERICA project (file \"No gas 1974\" on the Commons). It was chosen because it shows the shortage and the news of rationing in one frame.",
+    "Some pictures are loaded from Wikimedia Commons when the page is shown (not stored in the repository); each has its credit and licence."
   ],
   "sources": [
     {
@@ -78,6 +79,22 @@
           "sourceIds": [
             "wikipedia-1973-oil-crisis"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Autoloze_zondag_%281973%29.jpg/960px-Autoloze_zondag_%281973%29.jpg",
+          "alt": "An empty motorway in the Netherlands during a car-free Sunday in November 1973",
+          "caption": "An empty Dutch motorway on a car-free Sunday, 4 November 1973, during the oil embargo.",
+          "width": 800,
+          "height": 450,
+          "credit": {
+            "title": "Autoloze zondag (1973).jpg",
+            "author": "Rob Mieremet / Anefo",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAutoloze_zondag_(1973).jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",

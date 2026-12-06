@@ -488,7 +488,7 @@
           "const": "image"
         },
         "url": {
-          "description": "A path relative to the day's folder (for example images/ridge.jpg). The file is stored in the content repository, resized to at most 200 KB.",
+          "description": "Either a path relative to the lesson's folder (for example images/ridge.jpg; the file is stored in the content repository, at most 200 KB) or the address of Wikimedia Commons' own scaled copy (on upload.wikimedia.org or thumb.wikimedia.org; the app loads it when the page is shown, so nothing is stored in the repository; made with tools/commons-image.mjs link).",
           "type": "string",
           "minLength": 1
         },

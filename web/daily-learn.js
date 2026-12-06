@@ -385,8 +385,10 @@ function markBottomReached() {
 // page (the same page always gets the same one). Nothing is needed in the lesson file.
 const REVEAL_DIRECTIONS = ["up", "left", "up", "right"];
 const REVEAL_TARGETS = ".blocks > :not(.end-marker), .summary-card, .terms, .connections > li, .interactive, .sources-list > *, .credits";
+let pageReveal = null;
 function revealBlocks(pageEl, index) {
-  revealOnScroll([...pageEl.querySelectorAll(REVEAL_TARGETS)], REVEAL_DIRECTIONS[index % REVEAL_DIRECTIONS.length]);
+  pageReveal?.disconnect();
+  pageReveal = revealOnScroll([...pageEl.querySelectorAll(REVEAL_TARGETS)], REVEAL_DIRECTIONS[index % REVEAL_DIRECTIONS.length]);
 }
 
 function show(direction) {

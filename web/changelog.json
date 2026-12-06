@@ -4,6 +4,20 @@
   "note": "Builds before 0.1.13 showed \"Version 0.1.0\" in the app; they are listed here by their build number.",
   "entries": [
     {
+      "version": "0.1.36",
+      "date": "2026-12-07",
+      "title": "Faster start, tidier news, more pictures",
+      "changes": [
+        "No more artificial loading time: the loading screen goes as soon as the app is ready, and reads open straight away",
+        "World Today: each story appears only once, each section shows three stories with \"Show more\" for the rest, and there is a new Finance section (markets, banks and companies) next to Economics",
+        "World Today: stories from BBC News and The New York Times show the outlet's photo, loaded from its site",
+        "World Today: the row of section names fades at the edges instead of cutting off",
+        "The phone tab bar keeps all five tabs on one line",
+        "Example reads have more pictures, loaded from Wikimedia Commons when you open the page",
+        "Experimental: switch on \"Summaries written on this device\" in Settings, and World Today summaries are written by a small AI model running inside the app (a one-off download of about 290 MB; nothing is sent to an AI service)"
+      ]
+    },
+    {
       "version": "0.1.34",
       "date": "2026-12-06",
       "title": "Live World Today",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-04",
-  "revision": 2,
+  "revision": 3,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -39,7 +39,8 @@
     "Facts were checked against the cited Wikipedia articles, which were opened while writing; other reference sites could not be read automatically. A person should check the key claims against stronger sources (for example Snow's own 1855 book) before this counts as reviewed.",
     "Numbers: 420 deaths in the Broad Street outbreak (127 in the first three days; more than 300 by 10 September); about 3,000 deaths across the wider 1854 epidemic; 14,137 deaths in the 1832 and 1849 outbreaks; households of the Southwark and Vauxhall company had a death rate 14 times higher than those of the Lambeth company at Seething Wells.",
     "The popular claim that removing the pump handle ended the outbreak is explicitly doubted in the sources (Snow himself said the outbreak was already declining), so the lesson says so.",
-    "Images are from Wikimedia Commons, stored with the lesson with credits."
+    "Images are from Wikimedia Commons, stored with the lesson with credits.",
+    "Some pictures are loaded from Wikimedia Commons when the page is shown (not stored in the repository); each has its credit and licence."
   ],
   "sources": [
     {
@@ -158,6 +159,22 @@
           "sourceIds": [
             "wikipedia-john-snow"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/John_Snow.jpg/960px-John_Snow.jpg",
+          "alt": "Portrait photograph of Dr John Snow",
+          "caption": "Dr John Snow (1813 to 1858).",
+          "width": 800,
+          "height": 1176,
+          "credit": {
+            "title": "John Snow.jpg",
+            "author": "Unknown",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJohn_Snow.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",
@@ -347,6 +364,22 @@
             "wikipedia-1854-broad-street",
             "wikipedia-john-snow"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/John_Snow_memorial_and_pub.jpg/960px-John_Snow_memorial_and_pub.jpg",
+          "alt": "The replica Broad Street pump outside the John Snow pub on Broadwick Street, Soho",
+          "caption": "The replica pump and the John Snow pub on Broadwick Street, Soho, once Broad Street.",
+          "width": 800,
+          "height": 1067,
+          "credit": {
+            "title": "John Snow memorial and pub.jpg",
+            "author": "Justinc",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJohn_Snow_memorial_and_pub.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "callout",

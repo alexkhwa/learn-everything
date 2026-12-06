@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-05",
-  "revision": 2,
+  "revision": 3,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -38,7 +38,8 @@
   "reviewNotes": [
     "Facts and figures were checked against the cited sources, which were opened while writing. Most are Wikipedia articles, because other reference sites could not be read automatically; a person should still check the key claims against stronger sources before this counts as reviewed.",
     "The boycott is usually given as 381 days (5 December 1955 to 20 December 1956); one source counts 382. Parks later said her refusal was not planned in advance, and the lesson says she had been prepared by years of activism, not that the arrest was staged.",
-    "The image is a public-domain Associated Press photograph of Rosa Parks being fingerprinted on 22 February 1956, after about 90 people were indicted over the boycott. It was chosen because it is dated and well documented."
+    "The image is a public-domain Associated Press photograph of Rosa Parks being fingerprinted on 22 February 1956, after about 90 people were indicted over the boycott. It was chosen because it is dated and well documented.",
+    "Some pictures are loaded from Wikimedia Commons when the page is shown (not stored in the repository); each has its credit and licence."
   ],
   "sources": [
     {
@@ -79,6 +80,22 @@
             "wikipedia-montgomery",
             "king-institute-montgomery"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Rosa_Parks_Bus.jpg/960px-Rosa_Parks_Bus.jpg",
+          "alt": "The Montgomery bus on which Rosa Parks was arrested, on display in a museum",
+          "caption": "The bus on which Rosa Parks was arrested, now at the Henry Ford Museum in Michigan.",
+          "width": 800,
+          "height": 522,
+          "credit": {
+            "title": "Rosa Parks Bus.jpg",
+            "author": "Rmhermen",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARosa_Parks_Bus.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",

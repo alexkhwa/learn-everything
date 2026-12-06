@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-11",
-  "revision": 2,
+  "revision": 3,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -39,7 +39,8 @@
     "Facts were checked against the cited Wikipedia articles, which were opened while writing. A person should check the key claims against stronger sources (for example the British Museum's own pages and Champollion's 1822 letter) before this counts as reviewed.",
     "The lesson says the decree was largely about honouring the young king and confirming the priests' favour. It avoids describing the decree's contents in more detail than the source gives.",
     "Egypt's requests for the stone's return (2003 and 2022) are mentioned as claims made by Egyptian officials; the lesson does not take a side.",
-    "Images are from Wikimedia Commons, stored with the lesson with credits."
+    "Images are from Wikimedia Commons, stored with the lesson with credits.",
+    "Some pictures are loaded from Wikimedia Commons when the page is shown (not stored in the repository); each has its credit and licence."
   ],
   "sources": [
     {
@@ -273,12 +274,44 @@
           ]
         },
         {
+          "type": "image",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Thomas_Young_%28scientist%29.jpg",
+          "alt": "Portrait of the British scientist Thomas Young",
+          "caption": "Thomas Young, who found the name Ptolemaios in the hieroglyphs.",
+          "width": 800,
+          "height": 1014,
+          "credit": {
+            "title": "Thomas Young (scientist).jpg",
+            "author": "After Thomas Lawrence",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThomas_Young_(scientist).jpg",
+            "retrievedAt": "2026-12-06"
+          }
+        },
+        {
           "type": "paragraph",
           "text": "Jean-François Champollion, a French scholar born in 1790, had loved languages since he was a child and read Coptic, Greek, Latin, Hebrew and Arabic. Coptic, the last stage of the Egyptian language, was his key. In 1822, comparing the names Ptolemaios and Kleopatra on another monument, the Philae obelisk, he quickly built a table of phonetic hieroglyphs. He finished on 14 September and announced it publicly on 27 September.",
           "sourceIds": [
             "wikipedia-rosetta-stone",
             "wikipedia-champollion"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Jean-Fran%C3%A7ois_Champollion%2C_by_L%C3%A9on_Cogniet.jpg/960px-Jean-Fran%C3%A7ois_Champollion%2C_by_L%C3%A9on_Cogniet.jpg",
+          "alt": "Painted portrait of Jean-François Champollion",
+          "caption": "Jean-François Champollion, who worked out how the hieroglyphs work (portrait by Léon Cogniet).",
+          "width": 800,
+          "height": 982,
+          "credit": {
+            "title": "Jean-François Champollion, by Léon Cogniet.jpg",
+            "author": "Léon Cogniet",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJean-Fran%C3%A7ois_Champollion%2C_by_L%C3%A9on_Cogniet.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",

@@ -16,7 +16,7 @@ const CACHE_KEY = "news.json";
 const FRESH_MS = 30 * 60 * 1000;
 const MAX_AGE_HOURS = 72;      // older stories are left out (some feeds are archives)
 const FEED_TIMEOUT_MS = 9000;
-const PER_SECTION = 5;
+const PER_SECTION = 6;         // 3 shown, the rest behind "Show more"
 const PER_SECTION_LEAD = 6;    // The World Today
 const CONCURRENCY = 8;
 
@@ -75,9 +75,11 @@ export function parseFeed(xml, feed) {
     if (!link) link = [...el.children].find((x) => x.localName === "link")?.getAttribute("href") || "";
     const when = Date.parse(childText(el, ["pubDate", "dc:date", "date", "updated", "published"]));
     const categories = [...el.children].filter((x) => x.localName === "category").map((x) => (x.textContent || x.getAttribute("term") || "").trim());
+    const image = imageOf(el);
     return {
       title: cleanTitle(textOf(childText(el, ["title"]))),
       categories,
+      image,
       link: link.trim(),
       text: textOf(childText(el, ["description", "summary", "content"])).slice(0, 600),
       time: Number.isFinite(when) ? when : null,
@@ -85,6 +87,24 @@ export function parseFeed(xml, feed) {
       feed: feed.url,
     };
   }).filter((it) => it.title && /^https?:\/\//.test(it.link) && !notNews(it));
+}
+
+// The story's picture, if the feed has one (BBC: media:thumbnail; NYT: media:content).
+// Only pictures from the outlets' own image servers; they are loaded by the app
+// when shown, never stored in the repository.
+const IMAGE_HOSTS = /^https:\/\/(ichef\.bbci\.co\.uk|static01\.nyt\.com)\//;
+function imageOf(el) {
+  const media = [...el.children].filter((x) => /^(thumbnail|content)$/.test(x.localName) && x.getAttribute("url"))
+    .filter((x) => !x.getAttribute("medium") || x.getAttribute("medium") === "image");
+  const enclosure = [...el.children].find((x) => x.localName === "enclosure" && /^image\//.test(x.getAttribute("type") || ""));
+  const url = (media.sort((a, b) => (Number(b.getAttribute("width")) || 0) - (Number(a.getAttribute("width")) || 0))[0]?.getAttribute("url")) || enclosure?.getAttribute("url") || "";
+  return IMAGE_HOSTS.test(url) ? url : null;
+}
+
+/** A version of a feed picture about `width` pixels wide, where the outlet supports it. */
+export function sizedImage(url, width) {
+  if (!url) return null;
+  return url.replace(/(ichef\.bbci\.co\.uk\/ace\/standard\/)\d+\//, `$1${width >= 600 ? 800 : 480}/`);
 }
 
 // "Live Updates: Talks resume" -> "Talks resume".
@@ -103,7 +123,8 @@ const PLACES = {
   africa: ["africa", "african", "nigeria", "nigerian", "kenya", "kenyan", "ethiopia", "ethiopian", "eritrea", "djibouti", "sudan", "sudanese", "south sudan", "somalia", "somali", "congo", "drc", "ghana", "uganda", "tanzania", "rwanda", "burundi", "sahel", "mali", "burkina faso", "niger", "chad", "cameroon", "senegal", "gambia", "gambian", "guinea", "sierra leone", "liberia", "ivory coast", "cote d'ivoire", "benin", "togo", "mauritania", "zimbabwe", "zambia", "malawi", "mozambique", "angola", "namibia", "botswana", "lesotho", "eswatini", "madagascar", "libya", "tunisia", "algeria", "morocco", "egypt", "egyptian", "cairo"],
 };
 const SUBJECTS = {
-  economics: ["economy", "economic", "economies", "inflation", "interest rates?", "central bank", "recession", "gdp", "markets?", "stocks?", "shares", "trade", "tariffs?", "exports?", "imports?", "budget", "debt", "jobs", "unemployment", "wages", "prices", "oil prices?"],
+  economics: ["economy", "economic", "economies", "economists?", "inflation", "interest rates?", "central bank", "federal reserve", "recession", "gdp", "growth", "trade", "tariffs?", "exports?", "imports?", "budget", "deficit", "debt", "jobs", "unemployment", "wages", "prices", "cost of living", "oil prices?", "taxe?s?"],
+  finance: ["markets?", "stocks?", "shares", "investors?", "investment", "banks?", "banking", "bankers?", "bonds?", "wall street", "ftse", "dow", "nasdaq", "s&p", "earnings", "profits?", "revenue", "deals?", "mergers?", "takeovers?", "acquisitions?", "ipo", "crypto", "bitcoin", "funds?", "hedge funds?", "private equity", "companies", "company", "firms?", "chief executive", "boss", "billionaires?", "valuation"],
   technology: ["technology", "tech", "ai", "artificial intelligence", "chatbots?", "software", "chips?", "semiconductors?", "smartphones?", "apple", "google", "microsoft", "meta", "amazon", "nvidia", "openai", "cyber", "hackers?", "robots?", "internet", "social media"],
   science: ["science", "scientists?", "research", "researchers", "study", "space", "nasa", "astronomers?", "telescope", "moon", "mars", "physics", "biology", "fossils?", "dinosaurs?", "genes?", "vaccines?", "medicine", "medical"],
   environment: ["climate", "climate change", "emissions", "carbon", "global warming", "warming", "environment", "environmental", "pollution", "floods?", "flooding", "drought", "wildfires?", "heatwave", "heat wave", "hurricanes?", "storms?", "cyclone", "biodiversity", "species", "wildlife", "deforestation", "renewable", "solar", "wind power", "plastic"],
@@ -187,11 +208,15 @@ function toStory(group) {
     const it = items.find((x) => x.outlet === o);
     if (it) readMore.push({ outlet: o, name: OUTLETS[o].name, link: it.link, title: it.title });
   }
+  const image = primary.image || items.find((x) => x.image)?.image || null;
   return {
     headline: primary.title,
+    image,
+    imageFrom: image ? OUTLETS[(primary.image ? primary : items.find((x) => x.image)).outlet]?.name : null,
     summary: summary.text,
     from: [...new Set([primary.outlet, ...summary.outlets])].map((o) => OUTLETS[o]?.name || o),
     readMore,
+    texts: [...new Set(items.map((x) => x.text).filter(Boolean))].slice(0, 4), // for on-device summaries (ai.js)
     outlets: [...new Set(items.map((x) => x.outlet))].length,
     time: Math.max(...items.map((x) => x.time || 0)) || null,
   };
@@ -207,11 +232,21 @@ export function buildSections(items, now = Date.now()) {
   const fresh = items.filter((it) => !it.time || now - it.time <= MAX_AGE_HOURS * 3600000);
   const bySection = Object.fromEntries(SECTIONS.map((s) => [s.id, []]));
   for (const it of fresh) for (const s of it.sections) bySection[s]?.push(it);
+  // Each story appears once: sections are filled in order, and a story already
+  // shown higher up (it shares an article with one) is skipped further down.
   const out = {};
+  const shown = new Set();
   for (const s of SECTIONS) {
     const list = bySection[s.id].sort((a, b) => (b.time || 0) - (a.time || 0));
-    const stories = cluster(list).map(toStory).sort((a, b) => score(b, now) - score(a, now));
-    out[s.id] = stories.slice(0, s.id === "world" ? PER_SECTION_LEAD : PER_SECTION);
+    const stories = cluster(list).map((g) => ({ g, story: toStory(g) })).sort((a, b) => score(b.story, now) - score(a.story, now));
+    const keep = [];
+    for (const { g, story } of stories) {
+      if (g.items.some((it) => shown.has(it.link))) continue;
+      keep.push(story);
+      g.items.forEach((it) => shown.add(it.link));
+      if (keep.length >= (s.id === "world" ? PER_SECTION_LEAD : PER_SECTION)) break;
+    }
+    out[s.id] = keep;
   }
   return out;
 }

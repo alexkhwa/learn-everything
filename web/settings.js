@@ -75,6 +75,12 @@ function buildDialog() {
           <div id="interests-body"><p class="interests-empty">Loading…</p></div>
         </section>
 
+        <section class="interests" aria-labelledby="ai-title">
+          <h3 class="interests-title" id="ai-title">Experimental</h3>
+          <label class="ai-toggle"><input type="checkbox" id="ai-summaries"> <span><strong>Summaries written on this device</strong><br>World Today stories get a short summary written by a small AI model that runs inside the app. Nothing is sent to an AI service. The first time, it downloads the model (<span id="ai-size"></span>), then works offline. Summaries can contain mistakes, so they are labelled.</span></label>
+          <p class="interests-where" id="ai-status" role="status"></p>
+        </section>
+
         <section class="about" aria-labelledby="about-title">
           <h3 class="interests-title" id="about-title">About</h3>
           <p class="about-name">Learn Everything</p>
@@ -96,7 +102,7 @@ function buildDialog() {
   showAppVersion(dialog);
   try {
     const st = JSON.parse(sessionStorage.getItem("le:startup") || "null");
-    if (st) dialog.querySelector("#about-startup").textContent = `This launch: first screen ready after ${st.contentMs} ms (the loading screen stays on for a short, random moment).`;
+    if (st) dialog.querySelector("#about-startup").textContent = `This launch: first screen ready after ${st.contentMs} ms.`;
   } catch {}
 
   const form = dialog.querySelector("form");
@@ -133,6 +139,31 @@ function buildDialog() {
     form.elements.clock.value = DEFAULTS.clock;
     form.dispatchEvent(new Event("change"));
   });
+  // Experimental on-device summaries (ai.js, loaded only when used).
+  const aiBox = dialog.querySelector("#ai-summaries");
+  const aiStatus = dialog.querySelector("#ai-status");
+  import("./ai.js").then(async (ai) => {
+    dialog.querySelector("#ai-size").textContent = ai.MODEL_SIZE;
+    aiBox.checked = ai.aiEnabled();
+    const prepare = async () => {
+      aiStatus.textContent = "Getting the model ready…";
+      try {
+        await ai.loadModel((f) => { aiStatus.textContent = `Downloading the model… ${Math.round(f * 100)}%`; });
+        aiStatus.textContent = "On: World Today summaries are written on this device.";
+      } catch (err) {
+        console.error(err);
+        aiStatus.textContent = "Couldn't download the model. Check your connection and try again.";
+        aiBox.checked = false;
+        ai.setAiEnabled(false);
+      }
+    };
+    if (aiBox.checked) aiStatus.textContent = "On: World Today summaries are written on this device.";
+    aiBox.addEventListener("change", () => {
+      ai.setAiEnabled(aiBox.checked);
+      if (aiBox.checked) prepare(); else aiStatus.textContent = "Off.";
+    });
+  }).catch(() => { aiBox.disabled = true; });
+
   // Clear my Data: two taps, so it can't happen by accident; "?" explains it.
   const clearBtn = dialog.querySelector("#clear-my-data");
   clearBtn.addEventListener("click", async () => {

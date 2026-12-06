@@ -4,7 +4,7 @@
 
 import { loadContent, formatDate, esc, renderBlocks, renderSourceItem, sampleBanner, showError, carryDate, mountNav } from "./common.js";
 import { formatTime } from "./prefs.js";
-import { savedNews, refreshNews, SECTIONS } from "./news.js";
+import { savedNews, refreshNews, sizedImage, SECTIONS } from "./news.js";
 import { revealOnScroll } from "./reveal.js";
 import { pageReady } from "./splash.js";
 
@@ -34,12 +34,23 @@ function spyOnSections(ids) {
 
 // ---------- Live news ----------
 
-function renderStory(s) {
+const SHOWN = 3; // stories per section before "Show more"
+let liveReveal = null;
+
+// The outlet's own picture, loaded from its site when shown (never stored). A
+// picture that fails to load is simply removed.
+function picture(s, big) {
+  if (!s.image) return "";
+  return `<figure class="wt-photo${big ? " big" : ""}"><img src="${esc(sizedImage(s.image, big ? 800 : 480))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>Photo: ${esc(s.imageFrom || "")}</figcaption></figure>`;
+}
+
+function renderStory(s, big = false) {
   const more = s.readMore.length
     ? `<p class="wt-more"><span>Read more:</span> ${s.readMore.map((r) => `<a href="${esc(r.link)}" target="_blank" rel="noopener" title="${esc(r.title)}">${esc(r.name)}</a>`).join(" · ")}</p>`
     : "";
   return `
-    <article class="wt-story">
+    <article class="wt-story${s.image ? (big ? " has-photo big" : " has-photo") : ""}">
+      ${picture(s, big)}
       <h3 class="wt-story-title">${esc(s.headline)}</h3>
       ${s.summary ? `<p class="wt-story-text">${esc(s.summary)}</p>` : ""}
       <p class="wt-story-meta">From ${esc(s.from.join(", "))}${s.time ? ` · ${esc(ago(s.time))}` : ""}</p>
@@ -75,7 +86,10 @@ function renderLive(doc, { refreshing = false, note = "" } = {}) {
         ${sections.map((s, i) => `
           <section class="wt-section${i === 0 ? " lead" : ""}" id="${esc(s.id)}" aria-labelledby="h-${esc(s.id)}">
             <h2 class="eyebrow wt-section-title" id="h-${esc(s.id)}">${esc(s.title)}</h2>
-            ${doc.sections[s.id].map(renderStory).join("")}
+            ${doc.sections[s.id].slice(0, SHOWN).map((st, k) => renderStory(st, k === 0)).join("")}
+            ${doc.sections[s.id].length > SHOWN ? `
+              <div class="wt-extra" id="more-${esc(s.id)}" hidden>${doc.sections[s.id].slice(SHOWN).map((st) => renderStory(st)).join("")}</div>
+              <button type="button" class="wt-show-more" aria-expanded="false" aria-controls="more-${esc(s.id)}">Show ${doc.sections[s.id].length - SHOWN} more</button>` : ""}
           </section>`).join("")}
         <div class="wt-end">
           <p>That's the news for now.</p>
@@ -86,8 +100,19 @@ function renderLive(doc, { refreshing = false, note = "" } = {}) {
   carryDate();
   window.scrollTo({ top: y, behavior: "instant" });
   app.querySelector("#news-refresh").addEventListener("click", () => update({ force: true }));
+  app.querySelectorAll(".wt-show-more").forEach((btn) => btn.addEventListener("click", () => {
+    const extra = document.getElementById(btn.getAttribute("aria-controls"));
+    const open = extra.hidden;
+    extra.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Show fewer" : `Show ${extra.children.length} more`;
+    if (open) revealOnScroll([...extra.querySelectorAll(".wt-story")], "soft");
+    else btn.closest(".wt-section").scrollIntoView({ block: "start", behavior: "smooth" });
+  }));
   spyOnSections(sections.map((s) => s.id));
-  revealOnScroll([...app.querySelectorAll(".wt-story")], "soft");
+  liveReveal?.disconnect();
+  liveReveal = revealOnScroll([...app.querySelectorAll(".wt-section > .wt-story")], "soft");
+  aiSummaries().catch(() => {});
 }
 
 function renderGathering() {
@@ -109,6 +134,35 @@ async function update({ force = false } = {}) {
 
 // While gathering for the first time, show what has arrived so far.
 window.addEventListener("le:newsprogress", (e) => { if (!current) renderLive(e.detail, { refreshing: true }); });
+
+// ---------- Experimental: summaries written on this device (ai.js) ----------
+// When switched on in Settings, each story's summary is rewritten by the
+// on-device model as it comes into view, and labelled. Runs one at a time.
+let aiQueue = Promise.resolve();
+async function aiSummaries() {
+  const ai = await import("./ai.js");
+  if (!ai.aiEnabled() || !current) return;
+  const stories = SECTIONS.flatMap((s) => (current.sections[s.id] || []).map((st, i) => ({ st, el: app.querySelectorAll(`#${CSS.escape(s.id)} .wt-story`)[i] })));
+  const watch = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      watch.unobserve(e.target);
+      const { st } = stories.find((x) => x.el === e.target) || {};
+      if (!st?.texts?.length) continue;
+      aiQueue = aiQueue.then(async () => {
+        const text = `${st.headline}. ${st.texts.join(" ")}`;
+        const summary = await ai.writeSummary(text).catch((err) => (console.warn("On-device summary failed:", err.message), ""));
+        const p = e.target.querySelector(".wt-story-text");
+        if (summary && p && e.target.isConnected) {
+          p.textContent = summary;
+          if (!e.target.querySelector(".wt-ai")) p.insertAdjacentHTML("afterend", `<p class="wt-ai" title="Written by a small AI model on this device from the outlets' descriptions. It can make mistakes: check the sources.">Summary written on this device</p>`);
+        }
+      });
+    }
+  }, { rootMargin: "200px 0px" });
+  stories.forEach((x) => x.el && watch.observe(x.el));
+}
+window.addEventListener("le:aichange", () => current && renderLive(current));
 
 // ---------- Start ----------
 

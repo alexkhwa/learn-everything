@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-01",
-  "revision": 2,
+  "revision": 3,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -39,7 +39,8 @@
     "Facts were checked against the two cited Wikipedia articles, which were opened while writing. A person should check the key claims against NASA's own pages before this counts as reviewed.",
     "The two sources describe when Voyager 1 entered interstellar space differently (one gives 12 September 2013, the date of the announcement; the other gives 25 August 2012, the crossing). The lesson uses the crossing date and says it was announced in 2013.",
     "The claim about the cost of a Beatles licence (a telegram demanding $50,000 per record) is disputed in the source by another team member, so it is left out. The distance figure is from the source as of November 2026 and will change.",
-    "Images are from Wikimedia Commons, stored with the lesson with credits."
+    "Images are from Wikimedia Commons, stored with the lesson with credits.",
+    "Some pictures are loaded from Wikimedia Commons when the page is shown (not stored in the repository); each has its credit and licence."
   ],
   "sources": [
     {
@@ -73,6 +74,22 @@
           "sourceIds": [
             "wikipedia-voyager-golden-record"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Voyager_testing_at_JPL.jpg/960px-Voyager_testing_at_JPL.jpg",
+          "alt": "A Voyager spacecraft being tested in a laboratory",
+          "caption": "A Voyager spacecraft being tested at NASA's Jet Propulsion Laboratory in 1976.",
+          "width": 800,
+          "height": 800,
+          "credit": {
+            "title": "Voyager testing at JPL.jpg",
+            "author": "JOHN GREGOIRE, NASA/JPL",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AVoyager_testing_at_JPL.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",
@@ -112,6 +129,22 @@
           "sourceIds": [
             "wikipedia-voyager-golden-record"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Carl_Sagan_Planetary_Society.JPG",
+          "alt": "Photograph of the astronomer Carl Sagan",
+          "caption": "Carl Sagan, who led the team that chose the record's contents.",
+          "width": 800,
+          "height": 1093,
+          "credit": {
+            "title": "Carl Sagan Planetary Society.JPG",
+            "author": "NASA/JPL",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACarl_Sagan_Planetary_Society.JPG",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",
@@ -345,6 +378,22 @@
           "sourceIds": [
             "wikipedia-voyager-golden-record"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Pale_Blue_Dot.png",
+          "alt": "A dark photograph with a tiny pale dot that is the Earth",
+          "caption": "The Pale Blue Dot: the Earth as a tiny speck, photographed by Voyager 1 in February 1990.",
+          "width": 800,
+          "height": 1084,
+          "credit": {
+            "title": "Pale Blue Dot.png",
+            "author": "Voyager 1",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APale_Blue_Dot.png",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "callout",

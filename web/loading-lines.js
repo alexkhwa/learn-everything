@@ -71,38 +71,6 @@ export const APP_LINES = [
   "Start where you are. Learn from there.",
 ];
 
-// Shown for a moment when a read is opened for the first time since the app
-// was started (see settings-boot.js and splash.js).
-export const READ_LINES = [
-  "Gathering resources…",
-  "Building a mind palace…",
-  "Consulting the archives…",
-  "Unrolling the maps…",
-  "Sharpening the quills…",
-  "Cross-checking the sources…",
-  "Dusting off the encyclopaedia…",
-  "Finding the good bits…",
-  "Arranging the facts in a sensible order…",
-  "Lighting the reading lamp…",
-  "Warming up the neurons…",
-  "Pulling on a thread…",
-  "Clearing a space on the desk…",
-  "Fetching the footnotes…",
-  "Looking up the dates…",
-  "Untangling cause and effect…",
-  "Locating the plot twist…",
-  "Borrowing the long view…",
-  "Polishing the key points…",
-  "Checking this is true before telling you…",
-  "Setting out the chairs…",
-  "Rehearsing the story…",
-  "Turning to the right page…",
-  "Putting the kettle on…",
-];
-
-/** One random line for opening a read. */
-export const pickReadLine = (rng = Math.random) => ({ text: READ_LINES[Math.floor(rng() * READ_LINES.length)] });
-
 /** One random line: { text, by?, source? }. */
 export function pickLoadingLine(rng = Math.random) {
   const pool = rng() < 0.5 ? QUOTES : APP_LINES;

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-06",
-  "revision": 2,
+  "revision": 3,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -38,7 +38,8 @@
   "reviewNotes": [
     "Facts and figures were checked against the cited sources, which were opened while writing. Most are Wikipedia articles, because other reference sites could not be read automatically; a person should still check the key claims against stronger sources before this counts as reviewed.",
     "The trial took place over six days between 20 October and 2 November 1960; the jury deliberated for about three hours and was unanimous. The defence called 35 witnesses and the prosecution two. Sales figures were not found in the sources, so none are given.",
-    "The image is a public-domain passport photograph of D. H. Lawrence from the Commons. It was chosen because the novel is the subject and the trial produced no usable free photographs."
+    "The image is a public-domain passport photograph of D. H. Lawrence from the Commons. It was chosen because the novel is the subject and the trial produced no usable free photographs.",
+    "Some pictures are loaded from Wikimedia Commons when the page is shown (not stored in the repository); each has its credit and licence."
   ],
   "sources": [
     {
@@ -73,6 +74,22 @@
             "wikipedia-lady-chatterleys-lover",
             "wikipedia-chatterley-trial"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Old_Bailey_with_roof_of_Central_Criminal_Court.jpg/960px-Old_Bailey_with_roof_of_Central_Criminal_Court.jpg",
+          "alt": "The Old Bailey, London's Central Criminal Court, seen from the street",
+          "caption": "The Old Bailey, London's Central Criminal Court, where the trial was held.",
+          "width": 800,
+          "height": 600,
+          "credit": {
+            "title": "Old Bailey with roof of Central Criminal Court.jpg",
+            "author": "VirtuallyLondonBecky",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AOld_Bailey_with_roof_of_Central_Criminal_Court.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",
@@ -221,6 +238,22 @@
           "sourceIds": [
             "wikipedia-chatterley-trial"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/LadyChatterleyTrialSketchByHansSchmoller.png",
+          "alt": "A hand-drawn plan of the courtroom during the Lady Chatterley trial",
+          "caption": "A plan of the courtroom drawn during the trial by Hans Schmoller, who worked for Penguin Books.",
+          "width": 800,
+          "height": 1052,
+          "credit": {
+            "title": "LadyChatterleyTrialSketchByHansSchmoller.png",
+            "author": "Seb Schmoller",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALadyChatterleyTrialSketchByHansSchmoller.png",
+            "retrievedAt": "2026-12-06"
+          }
         }
       ]
     },
@@ -235,6 +268,22 @@
           "sourceIds": [
             "wikipedia-chatterley-trial"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/E._M._Forster_von_Dora_Carrington%2C_1924-25.jpg",
+          "alt": "Painted portrait of the novelist E. M. Forster",
+          "caption": "The novelist E. M. Forster, one of the witnesses for the defence (portrait by Dora Carrington, 1924 to 1925).",
+          "width": 800,
+          "height": 1000,
+          "credit": {
+            "title": "E. M. Forster von Dora Carrington, 1924-25.jpg",
+            "author": "Dora Carrington (1893–1932)",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AE._M._Forster_von_Dora_Carrington%2C_1924-25.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "quote",

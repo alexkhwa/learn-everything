@@ -1,9 +1,5 @@
 const { chromium } = require('playwright'); const U='http://localhost:8000/'; const S=(process.argv[2] || require('os').tmpdir());
 (async()=>{ const b=await chromium.launch(); const errs=[];
-// distribution of hold time
-const ctx0=await b.newContext(); const p0=await ctx0.newPage(); await p0.goto(U+'whats-new.html'); await p0.waitForTimeout(500);
-const d=await p0.evaluate(async()=>{ const m=await import('/splash.js'); const xs=Array.from({length:20000},()=>m.holdTime()); xs.sort((a,b)=>a-b); const q=f=>Math.round(xs[Math.floor(f*xs.length)]); const bins=[0,0,0,0,0]; xs.forEach(x=>bins[Math.min(4,Math.floor((x-500)/500))]++); return {min:Math.round(xs[0]),p10:q(.1),p50:q(.5),p90:q(.9),max:Math.round(xs.at(-1)),mean:Math.round(xs.reduce((a,b)=>a+b)/xs.length),bins:bins.map(n=>Math.round(n/200)+'%')}; });
-console.log('hold time ms', JSON.stringify(d));
 for (const [w,h] of [[1280,800],[390,800]]) {
   const ctx=await b.newContext({viewport:{width:w,height:h}}); const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(e.message));
   await p.addInitScript(()=>{sessionStorage.setItem('le:launched','1'); sessionStorage.setItem('le:prepared','["today@"]');});
@@ -17,10 +13,8 @@ for (const [w,h] of [[1280,800],[390,800]]) {
   }
   await ctx.close();
 }
-// splash: quote timing
-const ctx=await b.newContext({viewport:{width:1280,height:800}}); const p=await ctx.newPage();
-await p.addInitScript(()=>{ Math.random = (()=>{ const r=Math.random; return ()=>0.99; })(); });  // longest hold
-await p.goto(U); const t0=Date.now(); const seen={};
-for (const ms of [200,600,900,1500]) { await p.waitForTimeout(ms - (Date.now()-t0)); seen[ms]=await p.evaluate(()=>({splash:!!document.getElementById('splash'), quote: getComputedStyle(document.querySelector('.splash-line')).opacity, cls: document.getElementById('splash').className})); }
-console.log('quote timing (opacity of line) at', JSON.stringify(seen));
+// splash: no artificial wait — it goes as soon as the first screen is ready
+const ctx=await b.newContext({viewport:{width:1280,height:800}}); const p=await ctx.newPage(); const t0=Date.now();
+await p.goto(U); await p.waitForFunction(()=>!document.getElementById('splash'), null, {timeout:8000}).catch(()=>{});
+console.log('loading screen gone after', Date.now()-t0, 'ms (no minimum hold)');
 console.log('errors', errs); await b.close(); })();

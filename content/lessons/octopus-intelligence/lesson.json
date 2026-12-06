@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-10",
-  "revision": 2,
+  "revision": 3,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -39,7 +39,8 @@
     "Facts were checked against the two cited Wikipedia articles, which were opened while writing. A person should check the key claims against stronger sources (for example the cited research papers) before this counts as reviewed.",
     "Cephalopod intelligence is described in the sources as controversial and hard to measure. The lesson says so, and avoids stronger claims (for example that octopuses \"feel\" in the way we do).",
     "The coconut-shell claim is contested in the source, so it is described as such. Several results (observational learning, tool use) are flagged as disputed by the source.",
-    "Images are from Wikimedia Commons, stored with the lesson with credits."
+    "Images are from Wikimedia Commons, stored with the lesson with credits.",
+    "Some pictures are loaded from Wikimedia Commons when the page is shown (not stored in the repository); each has its credit and licence."
   ],
   "sources": [
     {
@@ -177,11 +178,43 @@
           ]
         },
         {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Chromatophores_Bimac-_Markey.jpg/960px-Chromatophores_Bimac-_Markey.jpg",
+          "alt": "Close-up of an octopus's skin showing dots of colour",
+          "caption": "Close-up of the colour cells, chromatophores, in an octopus's skin.",
+          "width": 800,
+          "height": 800,
+          "credit": {
+            "title": "Chromatophores Bimac- Markey.jpg",
+            "author": "Julia Markey",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AChromatophores_Bimac-_Markey.jpg",
+            "retrievedAt": "2026-12-06"
+          }
+        },
+        {
           "type": "paragraph",
           "text": "Octopuses can even take on the look of other animals. The mimic octopus combines its flexible body with colour change to resemble more dangerous animals, such as lionfish, sea snakes and eels.",
           "sourceIds": [
             "wikipedia-octopus"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Mimic_octopus_%28Thaumoctopus_mimicus%29_%2841607220955%29.jpg/960px-Mimic_octopus_%28Thaumoctopus_mimicus%29_%2841607220955%29.jpg",
+          "alt": "A striped mimic octopus on sand",
+          "caption": "A mimic octopus in Indonesia.",
+          "width": 800,
+          "height": 600,
+          "credit": {
+            "title": "Mimic octopus (Thaumoctopus mimicus) (41607220955).jpg",
+            "author": "Rickard Zerpe",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMimic_octopus_(Thaumoctopus_mimicus)_(41607220955).jpg",
+            "retrievedAt": "2026-12-06"
+          }
         }
       ]
     },
@@ -235,6 +268,22 @@
           "sourceIds": [
             "wikipedia-cephalopod-intelligence"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Coconut_octopus_%28Amphioctopus_marginatus%29_%2845031078485%29.jpg/960px-Coconut_octopus_%28Amphioctopus_marginatus%29_%2845031078485%29.jpg",
+          "alt": "A small octopus sheltering in a seashell on the sea floor",
+          "caption": "A veined, or coconut, octopus using a shell as shelter, in the Philippines.",
+          "width": 800,
+          "height": 600,
+          "credit": {
+            "title": "Coconut octopus (Amphioctopus marginatus) (45031078485).jpg",
+            "author": "Rickard Zerpe",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACoconut_octopus_(Amphioctopus_marginatus)_(45031078485).jpg",
+            "retrievedAt": "2026-12-06"
+          }
         }
       ]
     },

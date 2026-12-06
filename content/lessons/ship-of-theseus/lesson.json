@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "daily-learn",
   "date": "2026-12-07",
-  "revision": 1,
+  "revision": 2,
   "edition": "global",
   "generatedAt": "2026-12-03T15:41:29Z",
   "generator": {
@@ -39,7 +39,8 @@
     "Facts were checked against the two cited Wikipedia articles, which were opened while writing. Philosophy sources are better than Wikipedia (for example the Stanford Encyclopedia of Philosophy and Plutarch's own text); a person should check the key claims against them before this counts as reviewed.",
     "The lesson presents several proposed answers as positions, not as settled results. It avoids saying any answer is correct.",
     "The USS Constitution figure (\"as little as eight percent\" original) is quoted as the museum's estimate as reported by the source.",
-    "Images are from Wikimedia Commons, stored with the lesson with credits."
+    "Images are from Wikimedia Commons, stored with the lesson with credits.",
+    "Some pictures are loaded from Wikimedia Commons when the page is shown (not stored in the repository); each has its credit and licence."
   ],
   "sources": [
     {
@@ -73,6 +74,22 @@
           "sourceIds": [
             "wikipedia-ship-of-theseus"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Theseus_Minotaur_BM_Vase_E84.jpg/960px-Theseus_Minotaur_BM_Vase_E84.jpg",
+          "alt": "Ancient Greek painted cup showing Theseus dragging the Minotaur",
+          "caption": "Theseus and the Minotaur, on an ancient Greek cup in the British Museum.",
+          "width": 800,
+          "height": 800,
+          "credit": {
+            "title": "Theseus Minotaur BM Vase E84.jpg",
+            "author": "Unknown artistUnknown artist",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ATheseus_Minotaur_BM_Vase_E84.jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",
@@ -157,6 +174,22 @@
           "sourceIds": [
             "wikipedia-ship-of-theseus"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Thomas_Hobbes_%28portrait%29.jpg/960px-Thomas_Hobbes_%28portrait%29.jpg",
+          "alt": "Painted portrait of the philosopher Thomas Hobbes",
+          "caption": "Thomas Hobbes, who added the second ship.",
+          "width": 800,
+          "height": 843,
+          "credit": {
+            "title": "Thomas Hobbes (portrait).jpg",
+            "author": "John Michael Wright",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AThomas_Hobbes_(portrait).jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",
@@ -278,6 +311,22 @@
           "sourceIds": [
             "wikipedia-ship-of-theseus"
           ]
+        },
+        {
+          "type": "image",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Ise_Grand_Shrine%2C_Mie_Prefecture%3B_November_2016_%2802%29.jpg/960px-Ise_Grand_Shrine%2C_Mie_Prefecture%3B_November_2016_%2802%29.jpg",
+          "alt": "Wooden buildings of the Ise Grand Shrine in Japan",
+          "caption": "The Ise Grand Shrine in Japan, rebuilt with new wood every twenty years.",
+          "width": 800,
+          "height": 533,
+          "credit": {
+            "title": "Ise Grand Shrine, Mie Prefecture; November 2016 (02).jpg",
+            "author": "雷太",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AIse_Grand_Shrine%2C_Mie_Prefecture%3B_November_2016_(02).jpg",
+            "retrievedAt": "2026-12-06"
+          }
         },
         {
           "type": "paragraph",

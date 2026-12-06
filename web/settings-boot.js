@@ -16,19 +16,5 @@
       sessionStorage.setItem("le:launched", "1");
       root.setAttribute("data-splash", "");
     }
-    // A read opened for the first time since the app started gets its own
-    // short loading screen ("Gathering resources..."), once per read per launch.
-    if (/daily-learn(\.html)?$/.test(location.pathname)) {
-      var q = new URLSearchParams(location.search);
-      var key = (q.get("topic") || "today") + "@" + (q.get("date") || "");
-      var seen = JSON.parse(sessionStorage.getItem("le:prepared") || "[]");
-      if (seen.indexOf(key) < 0) {
-        seen.push(key);
-        sessionStorage.setItem("le:prepared", JSON.stringify(seen));
-        root.setAttribute("data-splash", "read");
-      } else if (root.getAttribute("data-splash") === "") {
-        root.setAttribute("data-splash", "read");
-      }
-    }
   } catch (e) {}
 })();

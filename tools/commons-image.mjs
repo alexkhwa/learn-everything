@@ -37,6 +37,9 @@ async function fetchRetry(url, binary = false) {
   }
   throw new Error(`Gave up after repeated rate limiting: ${url}`);
 }
+// Credits in the form the lesson schema expects ("CC0 1.0", https links).
+const tidyLicence = (l) => (/^cc0$/i.test(l) ? "CC0 1.0" : /^public domain/i.test(l) ? "Public domain" : l);
+const tidyUrl = (u) => (u ? u.replace(/^http:\/\//, "https://") : "");
 const strip = (h) => String(h ?? "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/\s+/g, " ").trim();
 
 async function info(title, width) {
@@ -92,13 +95,30 @@ if (cmd === "search") {
   const credit = {
     title: arg.replace(/^File:/, ""),
     author: i.artist || "Unknown",
-    license: i.licence,
-    licenseUrl: i.licenceUrl || "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    license: tidyLicence(i.licence),
+    licenseUrl: tidyUrl(i.licenceUrl) || "https://commons.wikimedia.org/wiki/Commons:Licensing",
     sourceUrl: i.page.canonicalurl || `https://commons.wikimedia.org/wiki/${encodeURIComponent(arg.replace(/ /g, "_"))}`,
     retrievedAt: new Date().toISOString().slice(0, 10),
   };
   console.log(JSON.stringify({ saved: dest, bytes: statSync(dest).size, width: dim[0], height: dim[1], credit, description: i.desc }, null, 2));
+} else if (cmd === "link") {
+  // No download: prints the address of Commons' own scaled copy (on
+  // upload.wikimedia.org) and the credit, for a lesson that loads the picture
+  // when it is shown instead of storing it in the content repository.
+  const i = await info(arg, Number(opt("--width", "800")));
+  if (!ok(i.licence)) throw new Error(`Licence not allowed: ${i.licence}`);
+  const url = (i.ii.thumburl || i.ii.url).split("?")[0]; // without Wikimedia's tracking parameters
+  if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//.test(url)) throw new Error(`Unexpected image address: ${url}`);
+  const credit = {
+    title: arg.replace(/^File:/, ""),
+    author: i.artist || "Unknown",
+    license: tidyLicence(i.licence),
+    licenseUrl: tidyUrl(i.licenceUrl) || "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    sourceUrl: i.page.canonicalurl || `https://commons.wikimedia.org/wiki/${encodeURIComponent(arg.replace(/ /g, "_"))}`,
+    retrievedAt: new Date().toISOString().slice(0, 10),
+  };
+  console.log(JSON.stringify({ url, width: i.ii.thumbwidth || i.ii.width, height: i.ii.thumbheight || i.ii.height, credit, description: i.desc }, null, 2));
 } else {
-  console.error('Usage: commons-image.mjs search "<words>" | get "File:Name.jpg" --out <folder> [--name x.jpg] [--width 800]');
+  console.error('Usage: commons-image.mjs search "<words>" | get "File:Name.jpg" --out <folder> [--name x.jpg] [--width 800] | link "File:Name.jpg" [--width 800]');
   process.exit(1);
 }

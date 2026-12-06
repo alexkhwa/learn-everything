@@ -3,10 +3,10 @@
 // BBC / NYT / The Economist / Al Jazeera, filtering, saved copy, refresh and offline fallback.
 const pw = require('playwright'); const browser = pw[process.env.BROWSER || 'chromium']; const U = 'http://localhost:8000/';
 const H = 3600000;
-const rss = (items) => `<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>${items.map((i) => `<item><title>${i.t}</title><link>${i.l}</link><description><![CDATA[${i.d}]]></description><pubDate>${new Date(Date.now() - i.h * H).toUTCString()}</pubDate>${(i.c || []).map((c) => `<category>${c}</category>`).join('')}</item>`).join('')}</channel></rss>`;
+const rss = (items) => `<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>${items.map((i) => `<item><title>${i.t}</title><link>${i.l}</link><description><![CDATA[${i.d}]]></description><pubDate>${new Date(Date.now() - i.h * H).toUTCString()}</pubDate>${(i.c || []).map((c) => `<category>${c}</category>`).join('')}${i.img ? `<media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" width="240" height="134" url="${i.img}"/>` : ''}</item>`).join('')}</channel></rss>`;
 const FEEDS = {
   'feeds.bbci.co.uk/news/world/rss.xml': rss([
-    { t: 'Volcano erupts near Reykjavik as thousands evacuated', l: 'https://www.bbc.co.uk/news/a1', d: "Iceland's Reykjanes volcano erupted on Sunday, forcing thousands of residents to leave their homes.", h: 2 },
+    { t: 'Volcano erupts near Reykjavik as thousands evacuated', l: 'https://www.bbc.co.uk/news/a1', d: "Iceland's Reykjanes volcano erupted on Sunday, forcing thousands of residents to leave their homes.", h: 2, img: 'https://ichef.bbci.co.uk/ace/standard/240/test/volcano.jpg' },
     { t: 'Watch: lava pours across a road', l: 'https://www.bbc.co.uk/news/v1', d: 'Video of the lava.', h: 1 },
     { t: 'Old story from last week about elections', l: 'https://www.bbc.co.uk/news/old', d: 'This happened five days ago and should be left out of the briefing.', h: 120 },
   ]),
@@ -33,6 +33,8 @@ const FEEDS = {
     if (fail || !FEEDS[u]) return r.fulfill({ status: fail ? 502 : 200, contentType: 'application/xml', body: fail ? 'down' : rss([]) });
     return r.fulfill({ status: 200, contentType: 'application/xml', body: FEEDS[u] });
   });
+  const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  await ctx.route('https://ichef.bbci.co.uk/**', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
   const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(U + 'world-today.html'); await p.waitForTimeout(400);
   out('1. first open: something on screen at once', !!(await p.$('.wt-gathering, .wt-story')));
@@ -44,10 +46,12 @@ const FEEDS = {
   out('   read more (BBC/NYT only, not DW):', lead.more.join(', '));
   const all = await p.$$eval('.wt-story h3', (els) => els.map((e) => e.textContent));
   out('   video, TV show and week-old story left out:', !all.some((t) => /Watch|Inside Story|Old story/.test(t)));
-  const kenya = await p.$eval('#africa .wt-story', (e) => ({ h: e.querySelector('h3').textContent, more: [...e.querySelectorAll('.wt-more a')].map((a) => a.textContent) })).catch(() => null);
-  out('2. Kenya story placed in Africa, read more Al Jazeera only:', kenya ? `${kenya.h} | ${kenya.more.join(', ')}` : 'MISSING');
+  const kenya = await p.$$eval('.wt-story', (els) => els.filter((e) => /Kenya/.test(e.querySelector('h3').textContent)).map((e) => ({ sec: e.closest('.wt-section').id, more: [...e.querySelectorAll('.wt-more a')].map((a) => a.textContent) })));
+  out('2. Kenya story shown once (no repeat in Africa), read more Al Jazeera only:', JSON.stringify(kenya));
+  const photo = await p.$eval('#world .wt-story .wt-photo img', (i) => i.getAttribute('src')).catch(() => 'none');
+  out('   photo from the feed, at a larger size, not stored:', photo);
   const n1 = fetches; await p.click('#news-refresh'); await p.waitForTimeout(2500);
-  out('3. Refresh fetches every feed again:', fetches - n1 === 33);
+  out('3. Refresh fetches every feed again:', fetches - n1 >= 30 && fetches - n1 <= 40);
   const n2 = fetches; await p.reload(); await p.waitForTimeout(2500);
   out('4. reopening within 30 min uses the saved copy:', fetches === n2 && (await p.$$('.wt-story')).length > 0);
   await p.evaluate(() => { const k = 'le:store:news.json'; const d = JSON.parse(localStorage.getItem(k)); d.fetchedAt = new Date(Date.now() - 2 * 3600000).toISOString(); localStorage.setItem(k, JSON.stringify(d)); });

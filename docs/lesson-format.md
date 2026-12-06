@@ -73,7 +73,8 @@ The app fades each block in as it scrolls into view, from just below or from the
 ## Images (Wikimedia Commons, with credits)
 - Allowed licences only: public domain, CC0, CC BY and CC BY-SA. No non-commercial, no-derivatives or "fair use" files (**checked** by the schema's licence pattern).
 - Every image has alt text and a `credit`: file title, author, licence and its link, the Commons page, and the date retrieved (**checked**).
-- Images are **stored with the lesson** in `images/` (never loaded from Wikimedia live), resized so each is at most **200 KB** (**checked**), so offline reading works.
+- **Link, don't download (preferred):** run `node tools/commons-image.mjs link "File:Name.jpg" --width 800` and use the `url` (Wikimedia Commons' own scaled copy, on upload.wikimedia.org or thumb.wikimedia.org), `width`, `height` and `credit` it prints. The app loads the picture when the page is shown, so nothing is added to the repository; without a connection the picture is simply left out (**checked**: only those two hosts, no extra parameters).
+- Or store the image with the lesson in `images/`, resized so it is at most **200 KB** (**checked**), for a picture that must work offline.
 - **Aim for 3-5 pictures:** one on the intro page (the first thing a reader sees), then one on most story pages, each next to the paragraph it illustrates and with a caption saying what it shows and why it matters. Pictures make a lesson far more engaging.
 - Only real, freely licensed images: if nothing suitable turns up on the Commons, fewer pictures, or none, is fine. Never invent or generate images to fill the gap; at most one simple diagram may be drawn when the idea really needs one (for example a probability puzzle).
 - The writer notes in `reviewNotes` why each image was chosen. The first weeks of lessons should be spot-checked by a person.
