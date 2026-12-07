@@ -18,6 +18,7 @@ node tests/carousel-loop.cjs      # Explore row loops: next/previous never stop,
 node tests/lesson-reveal.cjs      # reads: blocks fade in one direction per page, bold words in colour, none with reduced motion
 node tests/news.cjs               # World Today live news against made-up feeds: grouping, summaries, read-more outlets, saved copy, offline
 node tests/offline.cjs            # reads saved for offline: topped up, open offline with pictures, finished/forgotten reads replaced, download button, storage limit
+node tests/daily-rotation.cjs      # a new daily read every day: old one-day live edition, the built-in schedule, after the schedule runs out
 node tests/ai-summaries.cjs       # optional: downloads the ~290 MB model; on-device World Today summaries, labelled, cached
 ```
 

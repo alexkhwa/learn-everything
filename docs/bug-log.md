@@ -7,6 +7,13 @@ Newest first. Each entry: **symptom** (what you'd see), **cause**, **fix**, **gu
 ## Entry template
 
 ```
+### 2026-12-07 · The daily read was always Plate Tectonics
+- Where: `web/sources.js`, `content/manifest.json`, the content repository's `main` branch
+- Symptom: every time the app opened, the daily read was Plate Tectonics, never the read scheduled for that day.
+- Cause: the published content on GitHub (`main` of the content repository) still lists a single day, 30 Nov (the other 14 are waiting on its `review` branch). The app uses the downloaded schedule over the built-in one, and with no day after 30 Nov it showed the newest day it had: 30 Nov. Even with all days published, the schedule ends on 14 Dec, and the app would then show the 14 Dec read forever.
+- Fix: the built-in schedule fills dates the downloaded one doesn't cover; a day nothing schedules gets an unfinished library read, chosen once for that date and remembered.
+- Guard: `tests/daily-rotation.cjs` (checked to fail on the old code). `tests/carousel-reads.cjs` "old live content" now really serves the old manifest: Playwright uses the route added last first, so the catch-all 404 had been answering the manifest request too.
+
 ### YYYY-MM-DD · Short title
 - Where: file(s) or area
 - Symptom:

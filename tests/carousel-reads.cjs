@@ -4,8 +4,8 @@ const OLD_MANIFEST = "{\"schemaVersion\": 1, \"kind\": \"manifest\", \"name\": \
 (async()=>{ const b=await chromium.launch(); const errs=[]; const out=(k,v)=>console.log(k.padEnd(52), v);
   async function page(setup, opts={}) { const ctx=await b.newContext({viewport:{width:1300,height:900}}); await ctx.addInitScript(()=>{ if(!sessionStorage.getItem('s')){ sessionStorage.setItem('s','1'); sessionStorage.setItem('le:launched','1'); } });
     if (opts.oldLive) { await ctx.addInitScript((u)=>localStorage.setItem('le:source-url',u), REMOTE);
-      await ctx.route(REMOTE+'manifest.json', r=>r.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:OLD_MANIFEST}));
-      await ctx.route(REMOTE+'**', r=>r.fulfill({status:404,headers:{'Access-Control-Allow-Origin':'*'},body:'nf'})); }
+      await ctx.route(REMOTE+'**', r=>r.fulfill({status:404,headers:{'Access-Control-Allow-Origin':'*'},body:'nf'}));
+      await ctx.route(REMOTE+'manifest.json', r=>r.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:OLD_MANIFEST})); }
     else await ctx.addInitScript(()=>localStorage.setItem('le:source-url','http://127.0.0.1:8001/'));
     const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(e.message)); if (setup) await setup(p); return {ctx,p}; }
   const cards = (p)=>p.$$eval('.carousel .bite:not([data-clone])',els=>els.map(e=>({id:e.dataset.topic, preview:e.classList.contains('bite-preview'), link:!!e.querySelector('.bite-link')})));

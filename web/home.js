@@ -61,8 +61,8 @@ async function drawWorldToday() {
 }
 
 function drawDailyLearn() {
-  return loadContent("daily-learn", date).then(({ doc }) => {
-    markDay("dl-day", doc.date);
+  return loadContent("daily-learn", date).then(({ doc, date: day }) => {
+    markDay("dl-day", day);
     const title = doc.topic.title;
     const desc = `${doc.topic.subtitle ? doc.topic.subtitle + " \u00b7 " : ""}${doc.pages.length} pages \u00b7 ${doc.topic.estimatedMinutes} min`;
     text("dl-title", title);

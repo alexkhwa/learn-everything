@@ -17,7 +17,7 @@
 // Nothing waits for the network except the very first launch, and then only
 // for a few seconds.
 
-import { readStore, writeStore, removeStore } from "./store.js";
+import { readStore, writeStore, removeStore, jsonGet, jsonSet } from "./store.js";
 
 const SHARED_SOURCE = {
   id: "shared",
@@ -323,14 +323,90 @@ export async function loadLessonByTopic(topicId) {
   throw new Error("This lesson isn't available yet.");
 }
 
+// ---------- The daily schedule ----------
+// Each day has one daily read. A day the manifest schedules gets that read.
+// The built-in schedule fills dates the downloaded one doesn't cover (so an
+// app with newer starter reads isn't held back by an older published
+// schedule). A day nothing schedules -- a gap, or after the schedule runs
+// out -- gets a read from the library the reader hasn't finished, chosen once
+// and remembered for that date (browser storage `le:daily-picks`), so it stays
+// the same all day and a new one comes the next day.
+
+const PICKS_KEY = "le:daily-picks";
+const KEEP_PICKS = 60; // dates of chosen reads remembered
+
+const isoDate = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+const byDate = (a, b) => a.date.localeCompare(b.date);
+
+/** Scheduled daily reads, soonest first: { date, topicId, path, from } (from: the manifest info its path is relative to). */
+async function scheduledReads(info) {
+  const own = info.manifest.days.filter((d) => d.dailyLearn && d.topicId).map((d) => ({ date: d.date, topicId: d.topicId, path: d.dailyLearn, from: info }));
+  if (info.origin === "bundled") return own.sort(byDate);
+  const b = await bundled().catch(() => null);
+  if (!b) return own.sort(byDate);
+  const dates = new Set(own.map((d) => d.date));
+  const topics = new Set(own.map((d) => d.topicId));
+  const fill = b.manifest.days.filter((d) => d.dailyLearn && d.topicId && !dates.has(d.date) && !topics.has(d.topicId))
+    .map((d) => ({ date: d.date, topicId: d.topicId, path: d.dailyLearn, from: b }));
+  return [...own, ...fill].sort(byDate);
+}
+
+// A small, stable number from a string (picks vary by date but repeat for the same date).
+const hash = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+
+/**
+ * Choose the read for a date nothing schedules: a library read that isn't
+ * finished, isn't coming up on a later scheduled day and wasn't picked
+ * recently, preferring a different area from the day before. When every read
+ * is finished, the one picked longest ago comes round again.
+ */
+function chooseRead(date, lib, ahead, picks) {
+  const finished = new Set(jsonGet("le:profile")?.read ?? []);
+  const pickedOn = new Map(Object.entries(picks).filter(([d]) => d !== date).map(([d, t]) => [t, d]));
+  const notAhead = lib.filter((e) => !ahead.has(e.topicId));
+  const pool = notAhead.length ? notAhead : lib;
+  let candidates = pool.filter((e) => !finished.has(e.topicId) && !pickedOn.has(e.topicId));
+  if (!candidates.length) candidates = pool.filter((e) => !finished.has(e.topicId));
+  if (!candidates.length) {
+    // Everything is finished: the reads picked longest ago (or never) come round first.
+    const when = (e) => pickedOn.get(e.topicId) ?? "";
+    const oldest = pool.map(when).sort()[0];
+    candidates = pool.filter((e) => when(e) === oldest);
+  }
+  const yesterday = lib.find((e) => e.topicId === picks[isoDate(new Date(new Date(`${date}T12:00:00`).getTime() - 86400000))]);
+  const varied = candidates.filter((e) => !yesterday || e.area !== yesterday.area);
+  const list = varied.length ? varied : candidates;
+  return list[hash(date) % list.length];
+}
+
+/** The read for a date (today by default): { date, topicId, path, from, revision?, today }. */
+async function dailyRead(info, date = isoDate()) {
+  const days = await scheduledReads(info);
+  const exact = days.find((d) => d.date === date);
+  if (exact) return { ...exact, today: true };
+  const lib = (await loadLibrary()).entries.filter((e) => e.lessonPath);
+  if (lib.length) {
+    const picks = jsonGet(PICKS_KEY, {}) || {};
+    let e = lib.find((x) => x.topicId === picks[date]);
+    if (!e) {
+      const ahead = new Set(days.filter((d) => d.date > date).map((d) => d.topicId));
+      e = chooseRead(date, lib, ahead, picks);
+      picks[date] = e.topicId;
+      jsonSet(PICKS_KEY, Object.fromEntries(Object.entries(picks).sort(([a], [b]) => b.localeCompare(a)).slice(0, KEEP_PICKS)));
+    }
+    return { date, topicId: e.topicId, path: e.lessonPath, revision: e.revision, from: info, today: true, chosen: true };
+  }
+  // No library: the newest scheduled read before this date, or the first.
+  const before = [...days].reverse().find((d) => d.date <= date) || days[0];
+  return before ? { ...before, today: true } : null;
+}
+
 /** Topic ids of the daily reads for today and the next scheduled days (soonest first). */
 export async function upcomingDailyTopics(n = 3) {
   const info = await getManifest();
-  const t = new Date();
-  const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
-  const days = [...info.manifest.days].filter((d) => d.dailyLearn && d.topicId).sort((a, b) => a.date.localeCompare(b.date));
-  const current = [...days].reverse().find((d) => d.date <= today); // today's read (or the newest before today)
-  const ahead = days.filter((d) => d.date > today);
+  const today = isoDate();
+  const current = await dailyRead(info, today);
+  const ahead = (await scheduledReads(info)).filter((d) => d.date > today && d.topicId !== current?.topicId);
   return [...(current ? [current] : []), ...ahead].slice(0, n).map((d) => ({ topicId: d.topicId, date: d.date, today: d === current }));
 }
 
@@ -346,10 +422,19 @@ const FIELD = { "world-today": "worldToday", "daily-learn": "dailyLearn" };
 export async function loadDay(kind, date = null) {
   const info = await getManifest();
   const days = info.manifest.days;
+  const todayISO = isoDate();
+
+  if (kind === "daily-learn") {
+    // Today's read (or the one for the date asked for); see "The daily schedule".
+    const read = await dailyRead(info, date || todayISO);
+    if (!read) throw new Error(`No daily-learn content for ${date || todayISO}`);
+    const lib = (await loadLibrary()).entries.find((e) => e.topicId === read.topicId);
+    const r = await loadLessonFile({ topicId: read.topicId, path: read.path, revision: read.revision ?? lib?.revision }, read.from);
+    return { ...r, date: read.date };
+  }
+
   // No date asked for: today's entry, or the newest one up to today (so a
   // schedule that runs ahead, like the demo's, shows one day at a time).
-  const today = new Date();
-  const todayISO = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
   const upTo = (iso) => [...days].reverse().find((d) => d.date <= iso);
   let entry = days.find((d) => d.date === date) || (upTo(date || todayISO) || days[0]);
   // A day may have a lesson but no World Today (or the other way round):
@@ -357,11 +442,6 @@ export async function loadDay(kind, date = null) {
   if (!entry[FIELD[kind]]) entry = [...days].reverse().find((d) => d[FIELD[kind]]) || entry;
   const path = entry[FIELD[kind]];
   if (!path) throw new Error(`No ${kind} content for ${entry.date}`);
-
-  if (kind === "daily-learn") {
-    const lib = (await loadLibrary()).entries.find((e) => e.topicId === entry.topicId);
-    return loadLessonFile({ topicId: entry.topicId || `day-${entry.date}`, path, revision: lib?.revision }, info);
-  }
 
   // World Today for a date never changes, so a saved copy is final.
   const key = `day-${entry.date}-world-today.json`;
