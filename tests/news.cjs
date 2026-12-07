@@ -53,8 +53,11 @@ const FEEDS = {
   const n1 = fetches; await p.click('#news-refresh'); await p.waitForTimeout(2500);
   out('3. Refresh fetches every feed again:', fetches - n1 >= 30 && fetches - n1 <= 40);
   const n2 = fetches; await p.reload(); await p.waitForTimeout(2500);
-  out('4. reopening within 30 min uses the saved copy:', fetches === n2 && (await p.$$('.wt-story')).length > 0);
-  await p.evaluate(() => { const k = 'le:store:news.json'; const d = JSON.parse(localStorage.getItem(k)); d.fetchedAt = new Date(Date.now() - 2 * 3600000).toISOString(); localStorage.setItem(k, JSON.stringify(d)); });
+  out('4. reopening within 4 hours uses the saved copy:', fetches === n2 && (await p.$$('.wt-story')).length > 0);
+  await p.evaluate(() => { const k = 'le:store:news.json'; const d = JSON.parse(localStorage.getItem(k)); d.fetchedAt = new Date(Date.now() - 3.5 * 3600000).toISOString(); localStorage.setItem(k, JSON.stringify(d)); });
+  const n2b = fetches; await p.reload(); await p.waitForTimeout(2500);
+  out('   a copy 3.5 hours old is still used as it is:', fetches === n2b);
+  await p.evaluate(() => { const k = 'le:store:news.json'; const d = JSON.parse(localStorage.getItem(k)); d.fetchedAt = new Date(Date.now() - 4.5 * 3600000).toISOString(); localStorage.setItem(k, JSON.stringify(d)); });
   const n3 = fetches; await p.reload(); await p.waitForTimeout(300); const instant = (await p.$$('.wt-story')).length; await p.waitForTimeout(2500);
   out('   an old copy shows at once, then updates in the background:', instant > 0 && fetches > n3);
   await p.goto(U); await p.waitForTimeout(2500);

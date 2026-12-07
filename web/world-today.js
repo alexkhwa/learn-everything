@@ -4,13 +4,12 @@
 
 import { loadContent, formatDate, esc, renderBlocks, renderSourceItem, sampleBanner, showError, carryDate, mountNav } from "./common.js";
 import { formatTime } from "./prefs.js";
-import { savedNews, refreshNews, sizedImage, SECTIONS } from "./news.js";
+import { savedNews, refreshNews, sizedImage, SECTIONS, isStale, keepNewsFresh } from "./news.js";
 import { revealOnScroll } from "./reveal.js";
 import { pageReady } from "./splash.js";
 
 mountNav("world-today");
 const app = document.getElementById("app");
-const FRESH_MS = 30 * 60 * 1000;
 
 const ago = (t) => {
   if (!t) return "";
@@ -169,9 +168,9 @@ window.addEventListener("le:aichange", () => current && renderLive(current));
 const saved = await savedNews();
 if (saved) {
   current = saved;
-  renderLive(saved, { refreshing: Date.now() - Date.parse(saved.fetchedAt) > FRESH_MS });
+  renderLive(saved, { refreshing: isStale(saved) });
   pageReady();
-  if (Date.now() - Date.parse(saved.fetchedAt) > FRESH_MS) update();
+  if (isStale(saved)) update();
 } else {
   renderGathering();
   pageReady();
@@ -251,3 +250,18 @@ async function showCurated(message) {
     showError(app, err);
   }
 }
+
+// Gather the news again every 4 hours while this page stays open, quietly: the
+// new stories go on screen at once only when the reader is at the top of the
+// page; further down, the status line says they are in (Refresh shows them).
+keepNewsFresh(async () => {
+  try {
+    const doc = await refreshNews();
+    current = doc;
+    if (window.scrollY < 200) return renderLive(doc);
+    const status = app.querySelector("#live-status");
+    if (status) status.textContent = "New headlines are in · press Refresh to see them";
+  } catch (err) {
+    console.warn("Couldn't refresh the news:", err.message);
+  }
+});

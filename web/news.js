@@ -7,13 +7,14 @@
 //   - Summaries are put together from the outlets' own descriptions (no AI, no
 //     new words): the clearest sentence, plus one from another outlet if it adds
 //     something. "Read more" links only point to READ_MORE outlets.
-//   - Refreshed when the app opens (if the copy is over 30 minutes old) and on Refresh.
+//   - Refreshed when the app opens (if the copy is over 4 hours old), every 4 hours
+//     while the app stays open, and on Refresh.
 
 import { FEEDS, OUTLETS, SECTIONS, READ_MORE } from "./news-sources.js";
 import { readStore, writeStore } from "./store.js";
 
 const CACHE_KEY = "news.json";
-const FRESH_MS = 30 * 60 * 1000;
+export const FRESH_MS = 4 * 60 * 60 * 1000; // the news is gathered again once the saved copy is this old
 const MAX_AGE_HOURS = 72;      // older stories are left out (some feeds are archives)
 const FEED_TIMEOUT_MS = 9000;
 const PER_SECTION = 6;         // 3 shown, the rest behind "Show more"
@@ -295,13 +296,33 @@ export async function savedNews() {
 /** Saved copy at once (if any); refreshes in the background when it is stale. */
 export async function getNews({ force = false } = {}) {
   const saved = await savedNews();
-  const stale = !saved || Date.now() - Date.parse(saved.fetchedAt) > FRESH_MS;
+  const stale = isStale(saved);
   if (force || stale) {
     const job = refreshNews();
     if (!saved || force) return job;
     job.catch((err) => console.warn("Couldn't refresh the news:", err.message));
   }
   return saved;
+}
+
+/** True when there is no saved copy or it is older than FRESH_MS. */
+export const isStale = (doc, now = Date.now()) => !doc || now - Date.parse(doc.fetchedAt) > FRESH_MS;
+
+/**
+ * While a page stays open, call `refresh` whenever the saved copy goes stale:
+ * checked every few minutes and when the window comes back into view (a
+ * computer waking from sleep). Nothing runs while a refresh is in progress.
+ */
+export function keepNewsFresh(refresh, everyMs = 5 * 60 * 1000, retryMs = 30 * 60 * 1000) {
+  let lastTry = Date.now(); // the page's own start-up already gathered (or tried to)
+  const check = async () => {
+    if (document.hidden || inFlight || Date.now() - lastTry < retryMs) return; // offline: try again every 30 min, not every check
+    if (!isStale(await savedNews())) return;
+    lastTry = Date.now();
+    refresh();
+  };
+  setInterval(check, everyMs);
+  document.addEventListener("visibilitychange", check);
 }
 
 export { SECTIONS, OUTLETS };

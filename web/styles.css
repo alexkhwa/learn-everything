@@ -455,6 +455,7 @@ button { font: inherit; color: inherit; }
 .home-card.featured:hover { border-color: var(--blue-press); }
 .home-card.featured .card-icon { background: rgba(255, 255, 255, 0.35); color: var(--on-accent); }
 .home-card.featured .eyebrow,
+.home-card.featured .dl-next,
 .home-card.featured p { color: rgba(17, 17, 17, 0.75); }
 .home-card h2 { font-family: var(--reading); font-size: calc(27px * var(--text-scale)); line-height: 1.2; margin: 6px 0 8px; letter-spacing: -0.01em; }
 .home-card p { margin: 0; color: var(--ink-2); }
@@ -1502,3 +1503,8 @@ html[data-splash] .splash { display: flex; }
 .bite[style*="--h"] .bite-area { background: hsl(var(--h) 40% 92%); color: hsl(var(--h) 38% 34%); }
 :root[data-theme="dark"] .bite[style*="--h"] .bite-area { background: hsl(var(--h) 22% 22%); color: hsl(var(--h) 40% 74%); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bite[style*="--h"] .bite-area { background: hsl(var(--h) 22% 22%); color: hsl(var(--h) 40% 74%); } }
+
+/* ---------- Daily Read card: countdown to the next read ---------- */
+.dl-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-top: auto; padding-top: 20px; }
+.dl-foot .go { margin-top: 0; padding-top: 0; }
+.dl-next { font-size: calc(12.5px * var(--text-scale)); font-variant-numeric: tabular-nums; color: var(--ink-2); }

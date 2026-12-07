@@ -18,6 +18,7 @@
 // for a few seconds.
 
 import { readStore, writeStore, removeStore, jsonGet, jsonSet } from "./store.js";
+import { readDate } from "./daily-clock.js";
 
 const SHARED_SOURCE = {
   id: "shared",
@@ -324,7 +325,8 @@ export async function loadLessonByTopic(topicId) {
 }
 
 // ---------- The daily schedule ----------
-// Each day has one daily read. A day the manifest schedules gets that read.
+// Each day has one daily read; a new day's read appears at 00:05 Paris time
+// (daily-clock.js). A day the manifest schedules gets that read.
 // The built-in schedule fills dates the downloaded one doesn't cover (so an
 // app with newer starter reads isn't held back by an older published
 // schedule). A day nothing schedules -- a gap, or after the schedule runs
@@ -380,7 +382,7 @@ function chooseRead(date, lib, ahead, picks) {
 }
 
 /** The read for a date (today by default): { date, topicId, path, from, revision?, today }. */
-async function dailyRead(info, date = isoDate()) {
+async function dailyRead(info, date = readDate()) {
   const days = await scheduledReads(info);
   const exact = days.find((d) => d.date === date);
   if (exact) return { ...exact, today: true };
@@ -404,7 +406,7 @@ async function dailyRead(info, date = isoDate()) {
 /** Topic ids of the daily reads for today and the next scheduled days (soonest first). */
 export async function upcomingDailyTopics(n = 3) {
   const info = await getManifest();
-  const today = isoDate();
+  const today = readDate();
   const current = await dailyRead(info, today);
   const ahead = (await scheduledReads(info)).filter((d) => d.date > today && d.topicId !== current?.topicId);
   return [...(current ? [current] : []), ...ahead].slice(0, n).map((d) => ({ topicId: d.topicId, date: d.date, today: d === current }));
@@ -426,8 +428,9 @@ export async function loadDay(kind, date = null) {
 
   if (kind === "daily-learn") {
     // Today's read (or the one for the date asked for); see "The daily schedule".
-    const read = await dailyRead(info, date || todayISO);
-    if (!read) throw new Error(`No daily-learn content for ${date || todayISO}`);
+    const day = date || readDate();
+    const read = await dailyRead(info, day);
+    if (!read) throw new Error(`No daily-learn content for ${day}`);
     const lib = (await loadLibrary()).entries.find((e) => e.topicId === read.topicId);
     const r = await loadLessonFile({ topicId: read.topicId, path: read.path, revision: read.revision ?? lib?.revision }, read.from);
     return { ...r, date: read.date };

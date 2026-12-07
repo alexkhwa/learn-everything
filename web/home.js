@@ -6,7 +6,8 @@
 
 import { loadContent, formatShortDate, localISODate, selectedDate, mountNav, showAppVersion, ICONS } from "./common.js";
 import { contentStatus } from "./sources.js";
-import { getNews, savedNews } from "./news.js";
+import { getNews, savedNews, keepNewsFresh } from "./news.js";
+import { readDate, nextReadAt, formatWait } from "./daily-clock.js";
 import { startClock } from "./clock.js";
 import { mountDiscover } from "./discover.js";
 import "./tilt.js"; // cards tilt slightly towards the mouse
@@ -32,8 +33,8 @@ if (snap.wt) { text("wt-headline", snap.wt.headline); text("wt-desc", snap.wt.de
 if (snap.dl) { text("dl-title", snap.dl.title); text("dl-desc", snap.dl.desc); }
 
 // When a card shows an earlier day's content, say which day.
-const markDay = (id, iso) => {
-  $(id).textContent = iso && iso !== localISODate() ? ` · ${formatShortDate(iso)}` : "";
+const markDay = (id, iso, today = localISODate()) => {
+  $(id).textContent = iso && iso !== today ? ` · ${formatShortDate(iso)}` : "";
 };
 
 // The World Today card shows the live top story when there is one (refreshing it in
@@ -62,7 +63,7 @@ async function drawWorldToday() {
 
 function drawDailyLearn() {
   return loadContent("daily-learn", date).then(({ doc, date: day }) => {
-    markDay("dl-day", day);
+    markDay("dl-day", day, readDate()); // the daily read changes at 00:05 Paris time, not local midnight
     const title = doc.topic.title;
     const desc = `${doc.topic.subtitle ? doc.topic.subtitle + " \u00b7 " : ""}${doc.pages.length} pages \u00b7 ${doc.topic.estimatedMinutes} min`;
     text("dl-title", title);
@@ -71,6 +72,8 @@ function drawDailyLearn() {
     const go = $("dl-go");
     const badge = $("dl-badge");
     const saved = loadProgress(progressKey(doc.date, doc.topic.id));
+    go.innerHTML = `Start reading <span aria-hidden="true">\u2192</span>`;
+    badge.textContent = "New today";
     if (saved?.completed) {
       go.innerHTML = `Read it again <span aria-hidden="true">\u2192</span>`;
       badge.textContent = "Completed \u2713";
@@ -96,6 +99,21 @@ drawWorldToday();
 drawDailyLearn();
 // Gather the news when the app opens (if the saved copy is old); the card redraws when it arrives.
 getNews().catch((err) => console.warn("Couldn't gather the news:", err.message));
+keepNewsFresh(() => getNews()); // and again every 4 hours while the app stays open
+
+// Countdown to the next daily read (00:05 Paris time); the card redraws when it arrives.
+let shownFor = readDate();
+function drawCountdown() {
+  const el = $("dl-next");
+  const now = new Date();
+  if (readDate(now) !== shownFor) { shownFor = readDate(now); drawDailyLearn(); }
+  const at = nextReadAt(now);
+  el.textContent = `New read in ${formatWait(at - now)}`;
+  el.title = `The next read arrives at ${at.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })} your time (00:05 in Paris)`;
+}
+drawCountdown();
+setInterval(drawCountdown, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) drawCountdown(); });
 // Keep reads ready for offline (offline.js): a moment after the page is up, so it never slows it.
 setTimeout(() => import("./offline.js").then((m) => m.tidy()).catch((err) => console.warn("Couldn't tidy saved reads:", err.message)), 1500);
 mountDiscover($("discover")).catch((err) => console.error(err));
