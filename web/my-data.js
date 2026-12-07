@@ -7,7 +7,7 @@ import { clearRatings } from "./ratings.js";
 import { removeStore } from "./store.js";
 import { SETTINGS_ICONS as ICON } from "./icons.js";
 
-const KEYS = ["le:profile", "le:ratings", "le:daily-picks"]; // streak, reads and name; liked topics; which read each unscheduled day got
+const KEYS = ["le:profile", "le:ratings", "le:daily-picks"]; // streak, reads and name; liked topics; (le:daily-picks: left by 0.1.41, no longer used)
 const PREFIXES = ["le:learn:"];              // where the reader got to in each article
 
 export async function clearMyData() {

@@ -17,7 +17,7 @@
 // Nothing waits for the network except the very first launch, and then only
 // for a few seconds.
 
-import { readStore, writeStore, removeStore, jsonGet, jsonSet } from "./store.js";
+import { readStore, writeStore, removeStore } from "./store.js";
 import { readDate } from "./daily-clock.js";
 
 const SHARED_SOURCE = {
@@ -325,20 +325,20 @@ export async function loadLessonByTopic(topicId) {
 }
 
 // ---------- The daily schedule ----------
-// Each day has one daily read; a new day's read appears at 00:05 Paris time
-// (daily-clock.js). A day the manifest schedules gets that read.
-// The built-in schedule fills dates the downloaded one doesn't cover (so an
-// app with newer starter reads isn't held back by an older published
-// schedule). A day nothing schedules -- a gap, or after the schedule runs
-// out -- gets a read from the library the reader hasn't finished, chosen once
-// and remembered for that date (browser storage `le:daily-picks`), so it stays
-// the same all day and a new one comes the next day.
-
-const PICKS_KEY = "le:daily-picks";
-const KEEP_PICKS = 60; // dates of chosen reads remembered
+// Each day has one daily read, the same for every reader; a new day's read
+// appears at 00:05 Paris time everywhere (daily-clock.js).
+//   1. A day the published manifest schedules gets that read.
+//   2. The built-in schedule fills dates the published one doesn't cover (so
+//      an app isn't held back by an older published schedule).
+//   3. A day nothing schedules (a gap, or after the schedule runs out) gets a
+//      read from the library in a fixed order worked out from the library and
+//      the schedule alone -- never from what this reader has read -- so every
+//      reader with the same content gets the same read that day.
+// The published schedule is meant to run well ahead, so 3 is a safety net.
 
 const isoDate = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
 const byDate = (a, b) => a.date.localeCompare(b.date);
+const dayNumber = (iso) => Math.round(Date.parse(`${iso}T00:00:00Z`) / 86400000);
 
 /** Scheduled daily reads, soonest first: { date, topicId, path, from } (from: the manifest info its path is relative to). */
 async function scheduledReads(info) {
@@ -353,32 +353,41 @@ async function scheduledReads(info) {
   return [...own, ...fill].sort(byDate);
 }
 
-// A small, stable number from a string (picks vary by date but repeat for the same date).
-const hash = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+// A seeded shuffle (the same everywhere): mulberry32.
+function shuffled(list, seed) {
+  let a = seed >>> 0;
+  const rnd = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
+}
 
 /**
- * Choose the read for a date nothing schedules: a library read that isn't
- * finished, isn't coming up on a later scheduled day and wasn't picked
- * recently, preferring a different area from the day before. When every read
- * is finished, the one picked longest ago comes round again.
+ * The library in its fixed rotation order: sorted by topic id, shuffled with a
+ * fixed seed, then reordered so the same area never comes twice in a row where
+ * that can be avoided. Depends only on the library, so it is the same for everyone.
  */
-function chooseRead(date, lib, ahead, picks) {
-  const finished = new Set(jsonGet("le:profile")?.read ?? []);
-  const pickedOn = new Map(Object.entries(picks).filter(([d]) => d !== date).map(([d, t]) => [t, d]));
-  const notAhead = lib.filter((e) => !ahead.has(e.topicId));
-  const pool = notAhead.length ? notAhead : lib;
-  let candidates = pool.filter((e) => !finished.has(e.topicId) && !pickedOn.has(e.topicId));
-  if (!candidates.length) candidates = pool.filter((e) => !finished.has(e.topicId));
-  if (!candidates.length) {
-    // Everything is finished: the reads picked longest ago (or never) come round first.
-    const when = (e) => pickedOn.get(e.topicId) ?? "";
-    const oldest = pool.map(when).sort()[0];
-    candidates = pool.filter((e) => when(e) === oldest);
+function rotationOrder(lib) {
+  const rest = shuffled([...lib].sort((a, b) => a.topicId.localeCompare(b.topicId)), 20261207);
+  const out = [];
+  while (rest.length) {
+    const prev = out[out.length - 1]?.area;
+    const i = rest.findIndex((e) => e.area !== prev);
+    out.push(...rest.splice(i < 0 ? 0 : i, 1));
   }
-  const yesterday = lib.find((e) => e.topicId === picks[isoDate(new Date(new Date(`${date}T12:00:00`).getTime() - 86400000))]);
-  const varied = candidates.filter((e) => !yesterday || e.area !== yesterday.area);
-  const list = varied.length ? varied : candidates;
-  return list[hash(date) % list.length];
+  return out;
+}
+
+const NEAR_DAYS = 60; // a fallback read avoids topics scheduled this close to its date
+
+/** The read for a date nothing schedules: the same for every reader with the same library and schedule. */
+function rotationRead(date, lib, days) {
+  const n = dayNumber(date);
+  const near = new Set(days.filter((d) => Math.abs(dayNumber(d.date) - n) <= NEAR_DAYS).map((d) => d.topicId));
+  const order = rotationOrder(lib);
+  const pool = order.filter((e) => !near.has(e.topicId));
+  const list = pool.length >= 7 ? pool : order; // a small library: just go round all of it
+  return list[((n % list.length) + list.length) % list.length];
 }
 
 /** The read for a date (today by default): { date, topicId, path, from, revision?, today }. */
@@ -388,14 +397,7 @@ async function dailyRead(info, date = readDate()) {
   if (exact) return { ...exact, today: true };
   const lib = (await loadLibrary()).entries.filter((e) => e.lessonPath);
   if (lib.length) {
-    const picks = jsonGet(PICKS_KEY, {}) || {};
-    let e = lib.find((x) => x.topicId === picks[date]);
-    if (!e) {
-      const ahead = new Set(days.filter((d) => d.date > date).map((d) => d.topicId));
-      e = chooseRead(date, lib, ahead, picks);
-      picks[date] = e.topicId;
-      jsonSet(PICKS_KEY, Object.fromEntries(Object.entries(picks).sort(([a], [b]) => b.localeCompare(a)).slice(0, KEEP_PICKS)));
-    }
+    const e = rotationRead(date, lib, days);
     return { date, topicId: e.topicId, path: e.lessonPath, revision: e.revision, from: info, today: true, chosen: true };
   }
   // No library: the newest scheduled read before this date, or the first.
