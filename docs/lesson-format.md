@@ -64,7 +64,7 @@ Bold marks the words a reader should take away, and the app shows them in colour
 - Works the same in the summary sheet, callouts and every other text field.
 
 ### Animation (nothing to write)
-The app fades each block in as it scrolls into view, from just below or from the side, one direction per page. Lesson files need nothing for this: keep blocks short and in reading order, and the animation follows.
+The app fades each block in (opacity only) as it scrolls into view. Lesson files need nothing for this: keep blocks short and in reading order, and the animation follows.
 
 ## Sources and citations
 - **3-6 real sources** the writer actually opened (checked: fewer than 3 is an error; more than 6 a warning).

@@ -7,6 +7,27 @@ Newest first. Each entry: **symptom** (what you'd see), **cause**, **fix**, **gu
 ## Entry template
 
 ```
+### 2026-12-07 · The window could be nudged sideways and bounced back
+- Where: `web/styles.css`, `web/prefs.js`
+- Symptom: in the Mac app, a trackpad swipe moved the whole window's content sideways a little before it bounced back, which got in the way of scrolling.
+- Cause: macOS rubber-bands the page sideways as well as up and down, even when nothing is wider than the window.
+- Fix: `overscroll-behavior-x: none` and `overflow-x: clip` on the page; a mostly sideways swipe is stopped unless it is over a row that scrolls sideways.
+- Guard: `tests/feel.cjs` (Chromium and WebKit).
+
+### 2026-12-07 · No fade-in and no card tilt on the owner's Mac
+- Where: `web/reveal.js`, `web/tilt.js`, `web/styles.css`
+- Symptom: lesson text appeared without fading in, and the cards never tilted.
+- Cause: both were switched off when the computer asks for reduced motion (macOS "Reduce motion"), with no way to turn them back on in the app.
+- Fix: the fade is now opacity only (nothing moves), so it always runs; Settings > Card tilt (System / On / Off) lets "On" override Reduce motion.
+- Guard: `tests/feel.cjs`.
+
+### 2026-12-07 · The rating box at the end of a read was cramped
+- Where: `web/styles.css`
+- Symptom: "Did you enjoy this topic?" and the note under it almost touched the thumb buttons.
+- Cause: the finish page's rule `.done p { margin: 0 auto }` is more specific than `.rate-q` and `.rate-note`, so their margins (and colours) were ignored.
+- Fix: the rating rules are written as `.done .rate-q` / `.done .rate-note`, with a little more room.
+- Guard: `tests/feel.cjs` measures the gaps.
+
 ### 2026-12-07 · The daily read was always Plate Tectonics
 - Where: `web/sources.js`, `content/manifest.json`, the content repository's `main` branch
 - Symptom: every time the app opened, the daily read was Plate Tectonics, never the read scheduled for that day.

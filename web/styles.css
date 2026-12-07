@@ -540,6 +540,7 @@ button { font: inherit; color: inherit; }
   display: flex;
   gap: 8px;
   overflow-x: auto;
+  overscroll-behavior-x: none;
   padding: 14px 20px 14px;
   margin: 0 -20px;
   scrollbar-width: none;
@@ -1009,12 +1010,12 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink-3) 4
 
 .rate {
   margin: 8px auto 18px;
-  padding: 18px 20px 14px;
+  padding: 22px 20px 18px;
   max-width: 440px;
   border-radius: 18px;
   background: var(--subtle);
 }
-.rate-q { margin: 0 0 12px; font-weight: 700; color: var(--ink); }
+.done .rate-q { margin: 0 auto 18px; font-weight: 700; color: var(--ink); } /* ".done ..." so the finish page's own paragraph rule doesn't win */
 .rate-buttons { display: flex; justify-content: center; gap: 14px; }
 .thumb {
   width: 64px; height: 56px;
@@ -1034,7 +1035,7 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink-3) 4
 .thumb-up[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--on-accent); box-shadow: 0 3px 0 var(--blue-press); }
 .thumb-down[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--on-accent); box-shadow: 0 3px 0 var(--red-press); }
 .thumb[aria-pressed="true"] { animation: pop 0.3s ease; }
-.rate-note { margin: 10px 0 0; font-size: 13px; color: var(--ink-3); min-height: 18px; }
+.done .rate-note { margin: 16px auto 0; font-size: 13px; color: var(--ink-3); min-height: 18px; }
 
 .interests { margin: 22px 0 8px; padding-top: 18px; border-top: 1px solid var(--line); }
 .interests-title {
@@ -1250,7 +1251,7 @@ a.version-link:hover { color: var(--blue-text); }
 .carousel {
   display: flex; gap: 14px; overflow-x: auto; padding: 12px 2px 16px; margin: -8px -2px 0; /* room for a lifted, tilted card */
   scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding-left: 2px; /* no scrollbar: the row loops, so it would only show the jumps */
-  position: relative; overscroll-behavior-x: contain;
+  position: relative; overscroll-behavior-x: none;
 }
 .carousel:focus-visible { outline-offset: 0; }
 .bite {
@@ -1396,18 +1397,16 @@ html[data-splash] .splash { display: flex; }
 }
 .home-card.tilt-out, .bite.tilt-out { transition: transform 0.5s ease-out, border-color 0.15s ease, box-shadow 0.15s ease; }
 @media (prefers-reduced-motion: reduce) {
-  .home-card, .bite { transform: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
-  .home-card:hover { transform: none; }
+  html:not([data-tilt="on"]) .home-card, html:not([data-tilt="on"]) .bite { transform: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+  html:not([data-tilt="on"]) .home-card:hover { transform: none; }
 }
+html[data-tilt="off"] .home-card, html[data-tilt="off"] .bite { transform: none; }
 
 /* ---------- Fade-in as you scroll (Daily Read; see revealBlocks in daily-learn.js) ---------- */
-.reveal { opacity: 0; transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.reveal.from-up { transform: translateY(16px); }
-.reveal.from-left { transform: translateX(-24px); }
-.reveal.from-right { transform: translateX(24px); }
-.reveal.from-soft { transform: translateY(8px); transition-duration: 0.35s, 0.4s; }
-.reveal.shown { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+/* Opacity only: nothing moves, so it also runs when the system asks for reduced motion. */
+.reveal { opacity: 0; transition: opacity 0.6s ease; }
+.reveal.from-soft { transition-duration: 0.4s; }
+.reveal.shown { opacity: 1; }
 
 /* ---------- Coloured emphasis (**bold** and **bold**{red} in lesson text) ---------- */
 .dl-page strong.em { font-weight: 700; }
@@ -1508,3 +1507,10 @@ html[data-splash] .splash { display: flex; }
 .dl-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-top: auto; padding-top: 20px; }
 .dl-foot .go { margin-top: 0; padding-top: 0; }
 .dl-next { font-size: calc(12.5px * var(--text-scale)); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+/* ---------- The window never moves sideways ----------
+   The page is never wider than the window; this also stops the trackpad's sideways
+   rubber-band bounce (the up-and-down bounce stays). See also nudge-guard in prefs.js. */
+html, body { overscroll-behavior-x: none; }
+html { overflow-x: clip; }
+body { overflow-x: clip; }

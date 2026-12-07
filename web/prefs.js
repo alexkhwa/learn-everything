@@ -1,4 +1,4 @@
-// Saved preferences (theme, text size, font, clock) and applying them.
+// Saved preferences (theme, text size, font, clock, card tilt) and applying them.
 // Small on purpose: every page loads this. The Settings window itself is in
 // settings.js and is only loaded when someone opens it.
 
@@ -18,8 +18,9 @@ export const FONTS = [
   { id: "sans", name: "Inter", note: "Modern sans", family: "'Inter', system-ui, sans-serif" },
   { id: "hyperlegible", name: "Atkinson", note: "Extra readable", family: "'Atkinson Hyperlegible', sans-serif" },
 ];
-export const DEFAULTS = { theme: "system", size: 1, font: "serif", clock: "system" };
+export const DEFAULTS = { theme: "system", size: 1, font: "serif", clock: "system", tilt: "system" };
 const CLOCKS = ["system", "12", "24"];
+const TILTS = ["system", "on", "off"]; // "system": on unless the computer asks for reduced motion
 
 /**
  * Intl options for showing a time in the chosen clock format:
@@ -47,6 +48,7 @@ export function loadSettings() {
     size: Number.isInteger(s.size) && TEXT_SIZES[s.size] ? s.size : DEFAULTS.size,
     font: FONTS.some((f) => f.id === s.font) ? s.font : DEFAULTS.font,
     clock: CLOCKS.includes(s.clock) ? s.clock : DEFAULTS.clock,
+    tilt: TILTS.includes(s.tilt) ? s.tilt : DEFAULTS.tilt,
   };
 }
 
@@ -68,6 +70,8 @@ export function applySettings(s) {
   if (s.font === "serif") root.removeAttribute("data-font");
   else root.setAttribute("data-font", s.font);
   root.style.setProperty("--text-scale", String(TEXT_SIZES[s.size].scale));
+  if (s.tilt === "on" || s.tilt === "off") root.setAttribute("data-tilt", s.tilt);
+  else root.removeAttribute("data-tilt");
 
   // In the desktop app, match the window's title bar to the chosen theme.
   try {
@@ -93,3 +97,19 @@ document.addEventListener("click", async (e) => {
 
 // Apply on start so the page and the desktop title bar match the saved settings.
 applySettings(loadSettings());
+
+// Sideways guard: a trackpad swipe that is mostly sideways, over anything that
+// can't itself scroll sideways (the Explore row and the section chips can), is
+// stopped, so the window never shifts or bounces sideways. Up-and-down is untouched.
+const scrollsSideways = (el) => {
+  for (; el && el !== document.body; el = el.parentElement) {
+    if (el.scrollWidth > el.clientWidth + 1) {
+      const ox = getComputedStyle(el).overflowX;
+      if (ox === "auto" || ox === "scroll") return true;
+    }
+  }
+  return false;
+};
+window.addEventListener("wheel", (e) => {
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !e.ctrlKey && !scrollsSideways(e.target)) e.preventDefault();
+}, { passive: false });

@@ -1,14 +1,14 @@
-// Fade-in as you scroll: elements fade in as they come into view, from just
-// below or from one side. Used by the Daily Read (a direction per page) and,
-// more gently, by World Today. Off when the system asks for reduced motion.
+// Fade-in as you scroll: elements fade in (opacity only, nothing moves) as they
+// come into view. Used by the Daily Read and, more quickly, by World Today.
+// Because nothing moves, it also runs when the system asks for reduced motion.
 
 /**
  * Watch `items` and fade each in when it comes into view.
- * `dir`: "up" | "left" | "right" | "soft" (World Today: a shorter, gentler rise).
+ * `dir`: "up" | "left" | "right" (all the same plain fade) | "soft" (World Today: quicker).
  * Returns the observer (call .disconnect() when the items are replaced), or null.
  */
 export function revealOnScroll(items, dir = "up") {
-  if (!items.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+  if (!items.length || !("IntersectionObserver" in window)) return null;
   for (const el of items) el.classList.add("reveal", `from-${dir}`);
   const observer = new IntersectionObserver((entries) => {
     // Elements that come into view together appear one after another.

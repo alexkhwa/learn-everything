@@ -70,6 +70,16 @@ function buildDialog() {
           </div>
         </fieldset>
 
+        <fieldset>
+          <legend>Card tilt</legend>
+          <div class="seg tilt-seg">
+            ${radio("tilt", "system", s.tilt === "system", "System")}
+            ${radio("tilt", "on", s.tilt === "on", "On")}
+            ${radio("tilt", "off", s.tilt === "off", "Off")}
+          </div>
+          <p class="clock-sync-note">Cards lean towards the pointer. System turns this off when your computer's Reduce motion setting is on${matchMedia("(prefers-reduced-motion: reduce)").matches ? " (it is on now, so choose On to see the tilt)" : ""}.</p>
+        </fieldset>
+
         <section class="interests" aria-labelledby="interests-title">
           <h3 class="interests-title" id="interests-title">Your interests</h3>
           <div id="interests-body"><p class="interests-empty">Loading…</p></div>
@@ -123,6 +133,7 @@ function buildDialog() {
     size: Number(form.elements.size.value),
     font: form.elements.font.value,
     clock: form.elements.clock.value,
+    tilt: form.elements.tilt.value,
   });
   // Live preview of the current time in the chosen format.
   const showClockNow = () => {
@@ -149,6 +160,7 @@ function buildDialog() {
     form.elements.size.value = String(DEFAULTS.size);
     form.elements.font.value = DEFAULTS.font;
     form.elements.clock.value = DEFAULTS.clock;
+    form.elements.tilt.value = DEFAULTS.tilt;
     form.dispatchEvent(new Event("change"));
   });
   // Saved for offline (offline.js, loaded only when Settings opens).
