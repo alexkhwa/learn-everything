@@ -24,6 +24,7 @@ const MAX_CARDS = 15;
 const SURPRISE_SHARE = 0.2;
 const SIGNAL_WEIGHT = 5; // how strongly liked tags pull a bite towards the front
 
+const SAVE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-down" d="M12 4v11m-5-5 5 5 5-5"/><path class="i-done" d="M5 12.5l4.5 4.5L19 7.5"/><path d="M5 20h14"/></svg>';
 const THUMB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 18.2 21H7"/></svg>';
 
 /** How much the profile likes a bite: -1 (tags disliked) to +1 (tags liked). */
@@ -90,6 +91,7 @@ function renderCard(b, areaNames) {
       <p class="bite-text">${inline(b.text)}</p>
       <div class="bite-foot">
         ${link}
+        ${!b.preview ? `<button type="button" class="bite-save" data-save aria-pressed="false" aria-label="Save ${esc(b.title)} for offline reading" title="Save for offline reading">${SAVE_ICON}</button>` : ""}
         <span class="bite-rate" role="group" aria-label="Rate ${esc(b.title)}">
           <button type="button" class="thumb thumb-up" data-rating="up" aria-pressed="false" aria-label="Thumbs up: more like this">${THUMB}</button>
           <button type="button" class="thumb thumb-down" data-rating="down" aria-pressed="false" aria-label="Thumbs down: less like this">${THUMB}</button>
@@ -131,6 +133,7 @@ export async function mountDiscover(root) {
     body.innerHTML = picks.length ? `<div class="carousel" tabindex="0" aria-label="Topics for you">${picks.map((b) => renderCard(b, areaNames)).join("")}</div>` : renderEmpty();
     buildLoop();
     updateArrows();
+    showSaved().catch(() => {});
   };
 
   const carousel = () => body.querySelector(".carousel");
@@ -237,6 +240,32 @@ export async function mountDiscover(root) {
   });
 
   // Thumbs on a card feed the same interests profile as the end of a lesson.
+  // The download button: save a read for offline (offline.js), or remove a read saved by hand.
+  // Every copy of the card in the looping row shows the same state.
+  const showSaved = async () => {
+    const { offlineIndex } = await import("./offline.js");
+    const reads = offlineIndex().reads;
+    body.querySelectorAll(".bite-save").forEach((b) => {
+      const r = reads[b.closest(".bite").dataset.topic];
+      b.setAttribute("aria-pressed", String(!!r?.pinned));
+      b.dataset.state = r ? (r.pinned ? "saved" : "ready") : "";
+      b.title = r?.pinned ? "Saved for offline reading (tap to remove)" : r ? "Ready offline (tap to keep it saved)" : "Save for offline reading";
+    });
+  };
+  window.addEventListener("le:offlinechange", () => showSaved().catch(() => {}));
+  body.addEventListener("click", async (e) => {
+    const save = e.target.closest(".bite-save");
+    if (!save) return;
+    e.preventDefault();
+    const id = save.closest(".bite").dataset.topic;
+    const copies = [...body.querySelectorAll(".bite")].filter((c) => c.dataset.topic === id).map((c) => c.querySelector(".bite-save"));
+    copies.forEach((b) => { b.dataset.state = "saving"; b.disabled = true; });
+    try { const { togglePinned } = await import("./offline.js"); await togglePinned(id); }
+    catch (err) { console.error(err); copies.forEach((b) => { b.title = "Couldn't save it: check your connection"; }); }
+    copies.forEach((b) => { b.disabled = false; });
+    await showSaved().catch(() => {});
+  });
+
   body.addEventListener("click", async (e) => {
     const btn = e.target.closest(".bite .thumb");
     if (!btn) return;

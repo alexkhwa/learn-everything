@@ -118,7 +118,7 @@ export function renderBlocks(blocks, { citeFor, base } = {}) {
           const dims = b.width && b.height ? ` width="${b.width}" height="${b.height}"` : "";
           const cap = b.caption ? `<span class="img-caption">${inline(b.caption)}</span>` : "";
           const credit = b.credit ? `<span class="img-credit">${creditLine(b.credit)}</span>` : "";
-          return `<figure class="b-image"><img src="${esc(safeUrl(b.url, base))}" alt="${esc(b.alt)}" loading="lazy" decoding="async"${dims} onerror="this.closest('figure').hidden=true">${cap || credit || c ? `<figcaption>${cap}${credit}${c}</figcaption>` : ""}</figure>`;
+          return `<figure class="b-image"><img src="${esc(/^data:image\/(jpeg|png|webp);base64,/.test(b.url) ? b.url : safeUrl(b.url, base))}" alt="${esc(b.alt)}" loading="lazy" decoding="async"${dims} onerror="this.closest('figure').hidden=true">${cap || credit || c ? `<figcaption>${cap}${credit}${c}</figcaption>` : ""}</figure>`;
         }
         case "bigNumber":
           return `<div class="b-bignum"><div class="num">${esc(b.value)}</div><div class="lab">${inline(b.label)}${c}</div></div>`;

@@ -5,6 +5,7 @@ import { saveQuizResult } from "./results.js";
 import { recordRead } from "./profile.js";
 import { progressKey, loadProgress, saveProgress } from "./progress.js";
 import { revealOnScroll } from "./reveal.js";
+import { useSavedPictures, openedRead, finishedRead } from "./offline.js";
 
 carryDate();
 
@@ -432,6 +433,7 @@ function go(i) {
 continueBtn.addEventListener("click", () => {
   if (continueBtn.disabled) return;
   if (finished) {
+    finishedRead(doc.topic.id); // finished and closed: its saved copy makes way for another read
     location.href = document.querySelector('a[aria-label="Close read"]').href;
     return;
   }
@@ -480,6 +482,8 @@ window.addEventListener("scroll", () => {
 
 try {
   ({ doc, base } = await loadContent("daily-learn"));
+  await useSavedPictures(doc, base); // pictures saved for offline, where there are any
+  openedRead(doc.topic.id);
   const library = await loadLibrary();
   areaNames = Object.fromEntries(Object.entries(library.areas).map(([id, a]) => [id, a.name]));
   published = new Set(library.entries.filter((e) => e.topicId !== doc.topic.id).map((e) => e.topicId));
@@ -491,3 +495,7 @@ try {
   action.hidden = true;
   showError(stage, err);
 }
+
+// Leaving a finished read any other way (the close button, the back key, quitting)
+// also counts as closing it.
+window.addEventListener("pagehide", () => { if (doc && state.completed) finishedRead(doc.topic.id); });

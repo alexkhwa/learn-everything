@@ -75,6 +75,18 @@ function buildDialog() {
           <div id="interests-body"><p class="interests-empty">Loading…</p></div>
         </section>
 
+        <section class="interests" aria-labelledby="offline-title">
+          <h3 class="interests-title" id="offline-title">Saved for offline</h3>
+          <p class="interests-summary">Reads are kept on this device, text and pictures, so they open instantly without a connection. A finished read makes way for a new one.</p>
+          <div class="storage-bar" role="meter" aria-labelledby="offline-title" aria-valuemin="0" id="storage-bar"><span id="storage-fill"></span></div>
+          <p class="storage-text" id="storage-text">…</p>
+          <label class="storage-limit">Storage limit <strong id="storage-cap"></strong>
+            <input type="range" id="storage-range">
+          </label>
+          <p class="interests-where">When the limit is lowered, the daily reads are kept first and other reads fit in after.</p>
+          <button type="button" class="btn-secondary" id="storage-refresh">Update saved reads now</button>
+        </section>
+
         <section class="interests" aria-labelledby="ai-title">
           <h3 class="interests-title" id="ai-title">Experimental</h3>
           <label class="ai-toggle"><input type="checkbox" id="ai-summaries"> <span><strong>Summaries written on this device</strong><br>World Today stories get a short summary written by a small AI model that runs inside the app. Nothing is sent to an AI service. The first time, it downloads the model (<span id="ai-size"></span>), then works offline. Summaries can contain mistakes, so they are labelled.</span></label>
@@ -139,6 +151,37 @@ function buildDialog() {
     form.elements.clock.value = DEFAULTS.clock;
     form.dispatchEvent(new Event("change"));
   });
+  // Saved for offline (offline.js, loaded only when Settings opens).
+  import("./offline.js").then((off) => {
+    const range = dialog.querySelector("#storage-range");
+    Object.assign(range, { min: off.CAPACITY.min, max: off.CAPACITY.max, step: off.CAPACITY.step });
+    const mb = (b) => (b / 1e6 < 10 ? (b / 1e6).toFixed(1) : Math.round(b / 1e6));
+    const draw = () => {
+      const ix = off.offlineIndex();
+      const used = off.usedBytes(ix);
+      const n = Object.keys(ix.reads).length;
+      const pinned = Object.values(ix.reads).filter((r) => r.pinned).length;
+      range.value = String(ix.capacityMB);
+      dialog.querySelector("#storage-cap").textContent = `${ix.capacityMB} MB`;
+      dialog.querySelector("#storage-fill").style.width = `${Math.min(100, (used / (ix.capacityMB * 1e6)) * 100)}%`;
+      const bar = dialog.querySelector("#storage-bar");
+      bar.setAttribute("aria-valuemax", String(ix.capacityMB));
+      bar.setAttribute("aria-valuenow", String(mb(used)));
+      dialog.querySelector("#storage-text").textContent = `${n} read${n === 1 ? "" : "s"} saved${pinned ? ` (${pinned} saved by you)` : ""} · ${mb(used)} MB of ${ix.capacityMB} MB`;
+    };
+    draw();
+    window.addEventListener("le:offlinechange", draw);
+    range.addEventListener("input", () => { dialog.querySelector("#storage-cap").textContent = `${range.value} MB`; });
+    range.addEventListener("change", () => off.setCapacity(Number(range.value)).then(draw));
+    const refresh = dialog.querySelector("#storage-refresh");
+    refresh.addEventListener("click", async () => {
+      refresh.disabled = true; refresh.textContent = "Updating…";
+      await off.tidy().catch(() => {});
+      refresh.disabled = false; refresh.textContent = "Update saved reads now";
+      draw();
+    });
+  }).catch(() => {});
+
   // Experimental on-device summaries (ai.js, loaded only when used).
   const aiBox = dialog.querySelector("#ai-summaries");
   const aiStatus = dialog.querySelector("#ai-status");

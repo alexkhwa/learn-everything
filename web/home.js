@@ -96,6 +96,8 @@ drawWorldToday();
 drawDailyLearn();
 // Gather the news when the app opens (if the saved copy is old); the card redraws when it arrives.
 getNews().catch((err) => console.warn("Couldn't gather the news:", err.message));
+// Keep reads ready for offline (offline.js): a moment after the page is up, so it never slows it.
+setTimeout(() => import("./offline.js").then((m) => m.tidy()).catch((err) => console.warn("Couldn't tidy saved reads:", err.message)), 1500);
 mountDiscover($("discover")).catch((err) => console.error(err));
 
 const showStatus = () => contentStatus().then((s) => {

@@ -323,6 +323,20 @@ export async function loadLessonByTopic(topicId) {
   throw new Error("This lesson isn't available yet.");
 }
 
+/** Topic ids of the daily reads for today and the next scheduled days (soonest first). */
+export async function upcomingDailyTopics(n = 3) {
+  const info = await getManifest();
+  const t = new Date();
+  const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  const days = [...info.manifest.days].filter((d) => d.dailyLearn && d.topicId).sort((a, b) => a.date.localeCompare(b.date));
+  const current = [...days].reverse().find((d) => d.date <= today); // today's read (or the newest before today)
+  const ahead = days.filter((d) => d.date > today);
+  return [...(current ? [current] : []), ...ahead].slice(0, n).map((d) => ({ topicId: d.topicId, date: d.date, today: d === current }));
+}
+
+/** Forget the saved copy of a read's text (it downloads again if opened). */
+export const removeSavedLesson = (topicId) => removeStore(`lesson-${topicId}.json`);
+
 const FIELD = { "world-today": "worldToday", "daily-learn": "dailyLearn" };
 
 /**
