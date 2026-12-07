@@ -10,7 +10,8 @@
 //     and another downloaded in its place. Its streak, count, rating and quiz
 //     score stay in the profile, and it can be downloaded again to re-read.
 //   - A read opened but not opened again for UNFINISHED_DAYS is removed, and
-//     the place in it forgotten (never today's read or a read saved by hand).
+//     the place in it forgotten (never today's read or a read saved by hand); it
+//     isn't saved again automatically for SKIP_DAYS.
 //   - Pictures are downloaded once, resized, and kept in the app's own storage
 //     (the data folder in the desktop and mobile apps); the page shows them from
 //     there. Nothing is added to the content repository.
@@ -27,6 +28,8 @@ export const CAPACITY = { min: 20, max: 500, step: 10, default: 100 }; // MB
 const DAILY_AHEAD = 3;                    // today and the next two scheduled days
 const INDEX = "le:offline";
 const PENDING = "le:offline-finished";    // reads finished and closed, removed on the next tidy-up
+const SKIP = "le:offline-skip";           // reads cleared as forgotten: not saved again for SKIP_DAYS
+const SKIP_DAYS = 7;
 const IMAGE_MAX_WIDTH = 900;
 const PICTURE_GAP_MS = 400;               // a pause between picture downloads, to be gentle on Wikimedia
 const BACKOFF_MS = 15 * 60 * 1000;        // if a picture server says "too many requests", wait this long
@@ -189,13 +192,18 @@ export function tidy() {
     // 2. Opened but not finished, and not opened again for a while.
     for (const [id, r] of Object.entries(offlineIndex().reads)) {
       if (r.pinned || id === todayId || done.has(id)) continue;
-      if (r.lastOpened && Date.now() - r.lastOpened > UNFINISHED_DAYS * DAY) await removeRead(id, { forgetPlace: true });
+      if (r.lastOpened && Date.now() - r.lastOpened > UNFINISHED_DAYS * DAY) {
+        await removeRead(id, { forgetPlace: true });
+        jsonSet(SKIP, { ...jsonGet(SKIP, {}), [id]: Date.now() + SKIP_DAYS * DAY }); // don't fetch it straight back
+      }
     }
+    const skip = Object.fromEntries(Object.entries(jsonGet(SKIP, {})).filter(([, until]) => until > Date.now()));
+    jsonSet(SKIP, skip);
 
     // 3. Top up: daily reads first, then the best Explore picks.
     const wanted = [...daily.map((d) => d.topicId).filter((id) => !done.has(id))];
     const picks = await explorePicks(done).catch(() => []);
-    for (const id of picks) if (!wanted.includes(id)) wanted.push(id);
+    for (const id of picks) if (!wanted.includes(id) && !skip[id]) wanted.push(id);
     const auto = () => Object.values(offlineIndex().reads).filter((r) => !r.pinned).length;
     for (const id of wanted) {
       if (auto() >= TARGET && !daily.some((d) => d.topicId === id)) break;
@@ -230,6 +238,7 @@ export function tidy() {
 async function explorePicks(done) {
   const [{ buildCarousel }, ratingsMod, lib] = await Promise.all([import("./discover.js"), import("./ratings.js"), loadLibrary()]);
   const [ratings, { profile }] = await Promise.all([ratingsMod.loadRatings(), ratingsMod.currentProfile()]);
-  const excluded = new Set([...done, ...ratings.ratings.map((r) => r.topicId)]);
+  const scheduled = (await upcomingDailyTopics(99).catch(() => [])).map((d) => d.topicId); // saved as daily reads instead
+  const excluded = new Set([...done, ...ratings.ratings.map((r) => r.topicId), ...scheduled]);
   return buildCarousel({ bites: lib.entries, profile, excluded, rng: () => 0.5 }).filter((b) => !b.preview).map((b) => b.topicId);
 }

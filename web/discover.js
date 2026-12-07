@@ -2,7 +2,8 @@
 //
 // It shows "bites" (short trailer cards for topics), and the ones that have a
 // read come first, so every card you can open is up front:
-//   - the unread, unrated reads are all shown (up to MAX_CARDS), ordered by the
+//   - the unread, unrated reads are all shown (up to MAX_CARDS), except today's and
+//     upcoming daily reads, which are kept for their day; ordered by the
 //     interests profile built from ratings (see ratings.js), with some randomness
 //     and about one in five a surprise, so the profile keeps learning,
 //   - if there are fewer than MIN_CARDS of those, "coming soon" teasers for topics
@@ -15,7 +16,7 @@
 // same place among the real cards.
 
 import { esc, inline } from "./common.js";
-import { loadLibrary } from "./sources.js";
+import { loadLibrary, upcomingDailyTopics } from "./sources.js";
 import { completedTopicIds } from "./progress.js";
 import { loadRatings, currentProfile, rateTopic, loadCatalogue } from "./ratings.js";
 
@@ -117,7 +118,10 @@ export async function mountDiscover(root) {
   const prev = root.querySelector("#discover-prev");
   const next = root.querySelector("#discover-next");
 
-  const [lib, ratings, { profile }] = await Promise.all([loadLibrary(), loadRatings(), currentProfile()]);
+  const [lib, ratings, { profile }, upcoming] = await Promise.all([loadLibrary(), loadRatings(), currentProfile(), upcomingDailyTopics(99).catch(() => [])]);
+  // Today's and upcoming daily reads are kept for their day: reading one early from
+  // Explore would leave nothing new on that day's Daily Read.
+  const scheduled = new Set(upcoming.map((d) => d.topicId));
   let bites = lib.entries;
   const areaNames = Object.fromEntries(Object.entries(lib.areas).map(([id, a]) => [id, a.name]));
   let touched = false; // has the reader rated a card yet in this view?
@@ -125,7 +129,7 @@ export async function mountDiscover(root) {
   let shortRow = false; // fewer reads than MIN_CARDS, so teasers will help once the catalogue is loaded
 
   const draw = () => {
-    const excluded = new Set([...read, ...ratings.ratings.map((r) => r.topicId)]);
+    const excluded = new Set([...read, ...ratings.ratings.map((r) => r.topicId), ...scheduled]);
     const picks = buildCarousel({ bites, profile, excluded });
     shortRow = picks.length < MIN_CARDS;
     root.dataset.state = picks.length ? "cards" : "caught-up";
