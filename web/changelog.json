@@ -6,9 +6,10 @@
     {
       "version": "0.1.38",
       "date": "2026-12-07",
-      "title": "Daily reads kept for their day",
+      "title": "Explore cards with pictures",
       "changes": [
-        "Explore no longer offers today's or upcoming daily reads, so the Daily Read is always new on its day",
+        "Each Explore card has a picture for its subject at the top (a flask for science, an open book for history, a colosseum for ancient civilisations, and so on), drawn in shades of that subject's own colour, with the subject label to match",
+        "Today's and upcoming daily reads appear in Explore too. If you've already read one, its card says \"Already read\" in grey and sits at the end of the row",
         "A read cleared because it wasn't opened for three days isn't downloaded again automatically for a week"
       ]
     },

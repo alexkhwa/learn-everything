@@ -2,13 +2,15 @@
 //
 // It shows "bites" (short trailer cards for topics), and the ones that have a
 // read come first, so every card you can open is up front:
-//   - the unread, unrated reads are all shown (up to MAX_CARDS), except today's and
-//     upcoming daily reads, which are kept for their day; ordered by the
+//   - the unread, unrated reads are all shown (up to MAX_CARDS), ordered by the
 //     interests profile built from ratings (see ratings.js), with some randomness
 //     and about one in five a surprise, so the profile keeps learning,
 //   - if there are fewer than MIN_CARDS of those, "coming soon" teasers for topics
 //     that have no read yet fill the end of the row (they can be rated, not opened).
 // A card opens its read when you click it. "Refresh" draws a new order.
+// Today's and upcoming daily reads always appear, even when already read or rated;
+// once read they say "Already read" (in grey, at the end of the row).
+// Each card has a picture for its area at the top (area-art.js).
 // The row loops: past the last card comes the first again, and before the first
 // comes the last, so it never stops at either end. It is the same cards going
 // round (no new ones are loaded). To do that the row holds copies of the cards on
@@ -18,6 +20,7 @@
 import { esc, inline } from "./common.js";
 import { loadLibrary, upcomingDailyTopics } from "./sources.js";
 import { completedTopicIds } from "./progress.js";
+import { areaArt } from "./area-art.js";
 import { loadRatings, currentProfile, rateTopic, loadCatalogue } from "./ratings.js";
 
 const MIN_CARDS = 10; // teasers fill the row up to this many when there are fewer reads
@@ -80,13 +83,15 @@ export function buildCarousel({ bites, profile, excluded = new Set(), rng = Math
 function renderCard(b, areaNames) {
   const area = areaNames[b.area] ?? b.area;
   const href = `daily-learn.html?topic=${encodeURIComponent(b.topicId)}`;
-  const link = !b.preview
-    ? `<a class="bite-go" href="${href}" tabindex="-1" aria-hidden="true">Read it <span aria-hidden="true">→</span></a>`
-    : `<span class="bite-soon">Coming soon</span>`;
+  const link = b.preview ? `<span class="bite-soon">Coming soon</span>`
+    : b.done ? `<span class="bite-read">Already read</span>`
+    : `<a class="bite-go" href="${href}" tabindex="-1" aria-hidden="true">Read it <span aria-hidden="true">→</span></a>`;
+  const art = areaArt(b.area);
   // For a read, the title is the link and it stretches over the whole card (see .bite-link in styles.css).
   const title = !b.preview ? `<a class="bite-link" href="${href}">${esc(b.title)}</a>` : esc(b.title);
   return `
-    <article class="bite${b.preview ? " bite-preview" : ""}" data-topic="${esc(b.topicId)}">
+    <article class="bite${b.preview ? " bite-preview" : ""}${b.done ? " bite-done" : ""}" data-topic="${esc(b.topicId)}" style="--h:${art.hue}">
+      <div class="bite-art">${art.art}</div>
       <span class="bite-area">${esc(area)}</span>
       <h3 class="bite-title">${title}</h3>
       <p class="bite-text">${inline(b.text)}</p>
@@ -119,8 +124,7 @@ export async function mountDiscover(root) {
   const next = root.querySelector("#discover-next");
 
   const [lib, ratings, { profile }, upcoming] = await Promise.all([loadLibrary(), loadRatings(), currentProfile(), upcomingDailyTopics(99).catch(() => [])]);
-  // Today's and upcoming daily reads are kept for their day: reading one early from
-  // Explore would leave nothing new on that day's Daily Read.
+  // Today's and upcoming daily reads stay in Explore even when read or rated (marked "Already read").
   const scheduled = new Set(upcoming.map((d) => d.topicId));
   let bites = lib.entries;
   const areaNames = Object.fromEntries(Object.entries(lib.areas).map(([id, a]) => [id, a.name]));
@@ -129,8 +133,9 @@ export async function mountDiscover(root) {
   let shortRow = false; // fewer reads than MIN_CARDS, so teasers will help once the catalogue is loaded
 
   const draw = () => {
-    const excluded = new Set([...read, ...ratings.ratings.map((r) => r.topicId), ...scheduled]);
-    const picks = buildCarousel({ bites, profile, excluded });
+    const excluded = new Set([...read, ...ratings.ratings.map((r) => r.topicId)].filter((id) => !scheduled.has(id)));
+    const picked = buildCarousel({ bites, profile, excluded }).map((b) => ({ ...b, done: read.has(b.topicId) }));
+    const picks = [...picked.filter((b) => !b.done), ...picked.filter((b) => b.done)];
     shortRow = picks.length < MIN_CARDS;
     root.dataset.state = picks.length ? "cards" : "caught-up";
     refresh.hidden = !picks.length;

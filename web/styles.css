@@ -1478,3 +1478,27 @@ html[data-splash] .splash { display: flex; }
 .storage-limit { display: block; font-size: 13px; font-weight: 700; color: var(--ink-3); }
 .storage-limit strong { color: var(--blue-text); margin-left: 4px; }
 .storage-limit input { display: block; width: 100%; margin: 8px 0 2px; accent-color: var(--blue); }
+
+/* ---------- Card art: a picture per topic area (area-art.js) ---------- */
+/* Three shades of the area's hue, slightly greyed, so every card is one colour family. */
+.bite-art {
+  --bg: hsl(var(--h) 42% 94%); --a1: hsl(var(--h) 38% 83%); --a2: hsl(var(--h) 34% 64%); --a3: hsl(var(--h) 32% 42%);
+  height: 118px; margin: -18px -18px 6px; border-radius: 18px 18px 0 0; background: var(--bg); overflow: hidden;
+  display: grid; place-items: center;
+}
+.bite-art svg { width: 100%; height: 100%; }
+.bite-art .a1 { fill: var(--a1); } .bite-art .a2 { fill: var(--a2); } .bite-art .a3 { fill: var(--a3); }
+.bite-art .s0, .bite-art .s1, .bite-art .s2, .bite-art .s3 { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bite-art .s0 { stroke: var(--bg); } .bite-art .s1 { stroke: var(--a2); } .bite-art .s2 { stroke: var(--a3); } .bite-art .s3 { stroke: var(--a3); stroke-width: 4; }
+:root[data-theme="dark"] .bite-art { --bg: hsl(var(--h) 22% 19%); --a1: hsl(var(--h) 22% 30%); --a2: hsl(var(--h) 28% 46%); --a3: hsl(var(--h) 34% 66%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bite-art { --bg: hsl(var(--h) 22% 19%); --a1: hsl(var(--h) 22% 30%); --a2: hsl(var(--h) 28% 46%); --a3: hsl(var(--h) 34% 66%); } }
+.bite-preview .bite-art { opacity: 0.7; }
+.bite-text { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+/* Already read (a daily read finished early) */
+.bite-read { font-size: 13px; font-weight: 650; color: var(--ink-3); }
+.bite-done .bite-art { filter: grayscale(0.6); opacity: 0.75; }
+.bite-done .bite-title, .bite-done .bite-text { color: var(--ink-3); }
+/* The area label takes the card's colour too */
+.bite[style*="--h"] .bite-area { background: hsl(var(--h) 40% 92%); color: hsl(var(--h) 38% 34%); }
+:root[data-theme="dark"] .bite[style*="--h"] .bite-area { background: hsl(var(--h) 22% 22%); color: hsl(var(--h) 40% 74%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bite[style*="--h"] .bite-area { background: hsl(var(--h) 22% 22%); color: hsl(var(--h) 40% 74%); } }

@@ -25,5 +25,5 @@ const OLD_MANIFEST = "{\"schemaVersion\": 1, \"kind\": \"manifest\", \"name\": \
   { const {ctx,p}=await page(async(p)=>{ await p.goto(U+'whats-new.html'); await p.evaluate(async()=>{ const m=await import('/ratings.js'); for (const id of ['rosetta-stone','monty-hall-problem','operation-mincemeat','ship-of-theseus','octopus-intelligence','john-snow-broad-street','voyager-golden-record']) await m.rateTopic(id,'up'); }); });
     await p.goto(U); await p.waitForTimeout(4500); const c=await cards(p); const firstTeaser=c.findIndex(x=>x.preview);
     out('3. 7 of 15 rated: cards / readable / teasers', c.length+' / '+c.filter(x=>!x.preview).length+' / '+c.filter(x=>x.preview).length);
-    out('   all readable before every teaser:', c.slice(firstTeaser).every(x=>x.preview)); await p.screenshot({path:(process.argv[2]||require('os').tmpdir())+'/carousel-reads.png',clip:{x:230,y:560,width:1070,height:330}}); await ctx.close(); }
+    out('   all readable before every teaser:', firstTeaser < 0 || c.slice(firstTeaser).every(x=>x.preview)); await p.screenshot({path:(process.argv[2]||require('os').tmpdir())+'/carousel-reads.png',clip:{x:230,y:560,width:1070,height:330}}); await ctx.close(); }
   console.log('errors', errs); await b.close(); })();

@@ -238,7 +238,7 @@ export function tidy() {
 async function explorePicks(done) {
   const [{ buildCarousel }, ratingsMod, lib] = await Promise.all([import("./discover.js"), import("./ratings.js"), loadLibrary()]);
   const [ratings, { profile }] = await Promise.all([ratingsMod.loadRatings(), ratingsMod.currentProfile()]);
-  const scheduled = (await upcomingDailyTopics(99).catch(() => [])).map((d) => d.topicId); // saved as daily reads instead
+  const scheduled = (await upcomingDailyTopics(99).catch(() => [])).map((d) => d.topicId); // saved as daily reads instead (when not read yet)
   const excluded = new Set([...done, ...ratings.ratings.map((r) => r.topicId), ...scheduled]);
   return buildCarousel({ bites: lib.entries, profile, excluded, rng: () => 0.5 }).filter((b) => !b.preview).map((b) => b.topicId);
 }
