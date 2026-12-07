@@ -6,15 +6,22 @@
     {
       "version": "0.1.38",
       "date": "2026-12-07",
+      "title": "Daily reads kept for their day",
+      "changes": [
+        "Explore no longer offers today's or upcoming daily reads, so the Daily Read is always new on its day",
+        "A read cleared because it wasn't opened for three days isn't downloaded again automatically for a week"
+      ]
+    },
+    {
+      "version": "0.1.37",
+      "date": "2026-12-07",
       "title": "Reads ready offline",
       "changes": [
         "The app keeps reads ready on your device, text and pictures, so they open instantly, with or without a connection: today's and the next daily reads first, then reads you save, then the best Explore picks (about ten in all)",
         "A download button on each Explore card saves that read for offline; tap it again to remove it",
         "A read you finish (to the last page) and close makes way for a new one. Your streak, count, rating and quiz score are kept, and you can download it again to re-read",
         "A read you opened but haven't come back to for three days is cleared to make room (never today's read, or one you saved yourself)",
-        "Settings has a storage bar for saved reads and a limit you can raise or lower (20 to 500 MB, 100 MB to start). When it's lowered, the daily reads are kept first",
-        "Explore no longer offers today's or upcoming daily reads, so the Daily Read is always new on its day",
-        "A read cleared because it wasn't opened for three days isn't downloaded again automatically for a week"
+        "Settings has a storage bar for saved reads and a limit you can raise or lower (20 to 500 MB, 100 MB to start). When it's lowered, the daily reads are kept first"
       ]
     },
     {
