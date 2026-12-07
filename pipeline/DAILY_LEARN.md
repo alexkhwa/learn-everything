@@ -16,7 +16,12 @@ You are writing tomorrow-but-one's Daily Read lesson for the Learn Everything ap
 - The date is today + 2 days (YYYY-MM-DD, Paris time). If `manifest.json` already has that date, stop: nothing to do.
 
 ### 2. Research
-- Open and read **3 to 6 real sources** about the topic (encyclopaedias, museums, universities, official histories, reputable news). Only cite sources you actually opened and read.
+- Open and read **5 to 8 real sources** (never more than 10) about the topic, of several kinds. Only cite sources you actually opened and read. The validator's `--strict-sources` rules (see "Sources and citations" in `docs/lesson-format.md`) must pass:
+  - Wikipedia under a quarter of the sources (at most 1 of 5 to 8). Start from it if you like, then follow its references to better ones.
+  - At least 3 publishers, and at least 2 expert or primary sources: the museum or archive that holds the object or papers, a university or government page, a journal article, an original document or first-hand account, a book by an expert.
+  - Also look for: Britannica or another edited encyclopedia, long-form journalism (Smithsonian Magazine, BBC, The Guardian, The New York Times, History Today), and for science a journal or the agency that did the work (NASA, a national geological survey).
+  - Set each source's `type`.
+- Find **at least one direct quote** from someone who was there, and **at least one point where sources disagree** or a myth is corrected. These are what make a lesson more than an encyclopedia summary.
 - Write down the facts you will use, each with the source it came from. Where sources disagree, or a story is a legend, say so in the lesson; never state it as fact.
 
 ### 3. Write the lesson
@@ -36,7 +41,7 @@ Follow `docs/lesson-format.md` in the app repository exactly. In short:
 ### 5. Schedule it and check it
 - Add the day to `manifest.json` `days`: `{ "date": "<date>", "dailyLearn": "lessons/<topic-id>/lesson.json", "topicId": "<topic-id>" }`, keep `days` sorted, set `latest` to the newest date.
 - In `topics.json`, set that topic's `"used"` to `true` (edit only that line).
-- From the app repository run `node tools/update-library.mjs ../learn-everything-content-public` and then `node tools/validate.mjs ../learn-everything-content-public`. Fix every error; fix warnings where you can (word counts especially).
+- From the app repository run `node tools/update-library.mjs ../learn-everything-content-public` and then `node tools/validate.mjs ../learn-everything-content-public`, and check the new lesson with `node tools/validate.mjs --strict-sources ../learn-everything-content-public/lessons/<topic-id>/lesson.json`. Fix every error; fix warnings where you can (word counts especially).
 
 ### 6. Publish for review
 - From the app repository run `npm run publish -- -m "Daily Read for <date>: <title>"`. This scans for private information and pushes to the content repository's **`review`** branch, never `main`. The owner merges `review` into `main` on GitHub.

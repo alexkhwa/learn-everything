@@ -97,6 +97,17 @@
         },
         "accessedAt": {
           "$ref": "#/$defs/date"
+        },
+        "type": {
+          "description": "What kind of source this is (tools/sourcing.mjs). Optional: the validator guesses from the address when it is missing.",
+          "enum": [
+            "primary",
+            "scholarly",
+            "institution",
+            "journalism",
+            "reference",
+            "book"
+          ]
         }
       }
     },

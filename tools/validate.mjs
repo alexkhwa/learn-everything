@@ -13,6 +13,13 @@ import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { readJson } from "./util.mjs";
+import { sourcingReport } from "./sourcing.mjs";
+
+// --strict-sources: the source-diversity rules (tools/sourcing.mjs) are errors, not warnings.
+// The lesson studio uses it when a lesson is approved; new lessons must pass it.
+const ARGS = process.argv.slice(2);
+const STRICT_SOURCES = ARGS.includes("--strict-sources");
+const PATHS = ARGS.filter((a) => !a.startsWith("--"));
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -299,9 +306,9 @@ function semanticChecks(doc, file) {
       for (const b of p.blocks) if (b.type === "paragraph" && !b.sourceIds?.length) errors.push(`page "${p.id}": a paragraph has no source ("${b.text.slice(0, 40)}…")`);
     }
 
-    // Sources: 3 to 6 is the target.
-    if (doc.sources.length < 3) errors.push(`needs at least 3 sources, has ${doc.sources.length}`);
-    else if (doc.sources.length > 6) warnings.push(`has ${doc.sources.length} sources; 3 to 6 is the target`);
+    // Sources: several kinds, not one encyclopedia (tools/sourcing.mjs).
+    if (doc.sources.length < 1) errors.push("needs sources");
+    for (const p of sourcingReport(doc).problems) (p.rule && STRICT_SOURCES ? errors : warnings).push(`sources: ${p.text}`);
 
     // Length: about 6 to 7 minutes of reading (at about 215 words a minute).
     const plain = (t) => String(t ?? "").replace(/\*\*?/g, "");
@@ -346,8 +353,8 @@ function semanticChecks(doc, file) {
 
 // Arguments may be files or folders (searched for .json files), e.g. a
 // checkout of the content repository.
-const files = process.argv.length > 2
-  ? process.argv.slice(2).flatMap((p) => (statSync(resolve(p)).isDirectory() ? findJson(resolve(p)) : [resolve(p)]))
+const files = PATHS.length
+  ? PATHS.flatMap((p) => (statSync(resolve(p)).isDirectory() ? findJson(resolve(p)) : [resolve(p)]))
   : [...findJson(join(root, "content")), join(root, "web", "changelog.json")];
 
 let failed = 0;
@@ -381,7 +388,7 @@ for (const file of files) {
 }
 
 // The news feed hosts the app may fetch must match web/news-sources.js (only when validating the app).
-if (process.argv.length <= 2) {
+if (!PATHS.length) {
   const { FEED_HOSTS } = await import(pathToFileURL(join(root, "web", "news-sources.js")).href);
   const cap = readJson(join(root, "src-tauri", "capabilities", "default.json"));
   const allowed = (cap.permissions.find((p) => p?.identifier === "http:default")?.allow || []).map((a) => new URL(a.url.replace("/*", "/")).host);
@@ -395,7 +402,7 @@ if (process.argv.length <= 2) {
 }
 
 // The loading-screen lines (only checked when validating the app's own files).
-if (process.argv.length <= 2) {
+if (!PATHS.length) {
   const { QUOTES, APP_LINES } = await import(pathToFileURL(join(root, "web", "loading-lines.js")).href);
   const problems = [];
   for (const q of QUOTES) {

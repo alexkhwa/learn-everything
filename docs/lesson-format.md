@@ -67,7 +67,13 @@ Bold marks the words a reader should take away, and the app shows them in colour
 The app fades each block in (opacity only) as it scrolls into view. Lesson files need nothing for this: keep blocks short and in reading order, and the animation follows.
 
 ## Sources and citations
-- **3-6 real sources** the writer actually opened (checked: fewer than 3 is an error; more than 6 a warning).
+- **5 to 10 real sources, 5 to 8 ideally,** that the writer actually opened. A lesson is a synthesis of several kinds of sources, not a retelling of one encyclopedia. The rules (in `tools/sourcing.mjs`; warnings by default, errors with `validate.mjs --strict-sources`, which the studio requires before a lesson can be approved):
+  - **Wikipedia under a quarter of the sources** (at most 1 of 5 to 8, 2 of 9 or 10). Use it to find better sources, not to carry the lesson.
+  - **At least 3 different publishers.**
+  - **At least 2 expert or primary sources**: original documents and first-hand accounts, scholarly work, museums, archives, libraries, universities, government agencies, books by experts.
+  - **No single source behind more than 40% of the citations**, and each story page should draw on at least two sources.
+  - Each source may say what kind it is: `"type": "primary" | "scholarly" | "institution" | "journalism" | "reference" | "book"`. Without it, the checker guesses from the address.
+- **Something an encyclopedia summary wouldn't give**: at least one direct quote from someone who was there (a letter, a diary, a transcript, an interview), and at least one point where sources disagree, or a common myth corrected, with who says what.
 - **Every paragraph cites at least one source** by id (**checked**). Quotes are short and attributed. Disputed or legendary claims are labelled as such in the text, never stated as fact.
 
 ## Images (Wikimedia Commons, with credits)
