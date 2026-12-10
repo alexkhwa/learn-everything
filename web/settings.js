@@ -103,6 +103,12 @@ function buildDialog() {
           <p class="interests-where" id="ai-status" role="status"></p>
         </section>
 
+        <section class="interests" aria-labelledby="privacy-title">
+          <h3 class="interests-title" id="privacy-title">Privacy</h3>
+          <label class="ai-toggle"><input type="checkbox" id="telemetry-on"> <span><strong>Share anonymous usage</strong><br>When you open the app, what you read and for how long, and what you share, so the app can be improved. No name, email or location; never sold or shared. <a href="privacy.html">Privacy policy</a></span></label>
+          <details class="telemetry-log"><summary>See what's been recorded</summary><p class="interests-where" id="telemetry-id"></p><ol id="telemetry-events"></ol></details>
+        </section>
+
         <section class="about" aria-labelledby="about-title">
           <h3 class="interests-title" id="about-title">About</h3>
           <p class="about-name">Learn Everything</p>
@@ -193,6 +199,22 @@ function buildDialog() {
       draw();
     });
   }).catch(() => {});
+
+  // Privacy: anonymous usage information (telemetry.js).
+  import("./telemetry.js").then((t) => {
+    const box = dialog.querySelector("#telemetry-on");
+    const list = dialog.querySelector("#telemetry-events");
+    const draw = () => {
+      box.checked = t.consent() === true;
+      dialog.querySelector("#telemetry-id").textContent = t.consent() === true ? `Installation id: ${t.installId()}. The last ${Math.min(20, t.recentEvents().length)} events, newest first:` : "Off: nothing is recorded or sent.";
+      list.innerHTML = t.consent() === true ? t.recentEvents().slice(-20).reverse().map((e) => {
+        const props = Object.entries(e.props).filter(([k]) => k !== "install").map(([k, v]) => `${k}: ${v}`).join(", ");
+        return `<li><b>${e.event.replace(/_/g, " ")}</b> ${new Date(e.at).toLocaleString()}${props ? ` · ${props.replace(/[<>&]/g, "")}` : ""}</li>`;
+      }).join("") : "";
+    };
+    box.addEventListener("change", () => { t.setConsent(box.checked); draw(); });
+    draw();
+  });
 
   // Experimental on-device summaries (ai.js, loaded only when used).
   const aiBox = dialog.querySelector("#ai-summaries");

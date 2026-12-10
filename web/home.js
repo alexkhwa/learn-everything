@@ -1,3 +1,4 @@
+import { startTelemetry, consent, setConsent } from "./telemetry.js";
 // The home page: today's two cards, the clock and the "for you" carousel.
 //
 // To feel instant, the last headlines seen are saved as a snapshot and drawn
@@ -17,6 +18,20 @@ import { jsonGet, jsonSet } from "./store.js";
 import { progressKey, loadProgress } from "./progress.js";
 
 mountNav("home");
+startTelemetry("home"); // anonymous usage, only with permission (telemetry.js)
+
+// Asked once: may the app send anonymous usage information? (Settings › Privacy changes it.)
+{
+  const box = document.getElementById("consent");
+  if (consent() === null) box.hidden = false;
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-consent]");
+    if (!b) return;
+    setConsent(b.dataset.consent === "yes");
+    box.hidden = true;
+    if (b.dataset.consent === "yes") startTelemetry("home");
+  });
+}
 showAppVersion();
 document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon]));
 const date = selectedDate();

@@ -1541,3 +1541,16 @@ body { overflow-x: clip; }
 .rv-q .qz-prompt { font-size: calc(19px * var(--text-scale)); margin-bottom: 14px; }
 .rv-q .qz-opt { padding: 11px 14px; font-size: calc(15.5px * var(--text-scale)); }
 .rv-q .qz-explain { font-size: calc(14.5px * var(--text-scale)); }
+
+/* ---------- Asking about anonymous usage (telemetry.js) ---------- */
+.consent { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin: 0 0 22px; padding: 18px 20px; border-radius: 18px; border: 2px solid var(--line); background: var(--surface); }
+.consent[hidden] { display: none; }
+.consent h2 { font-size: calc(17px * var(--text-scale)); margin: 0 0 4px; }
+.consent p { margin: 0; color: var(--ink-2); max-width: 560px; }
+.consent-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.telemetry-log summary { cursor: pointer; color: var(--blue-text); margin-top: 10px; }
+.telemetry-log ol { margin: 6px 0 0; padding-left: 20px; font-size: 13px; color: var(--ink-2); max-height: 220px; overflow: auto; }
+/* The privacy policy page */
+.privacy { max-width: 720px; padding-top: 32px; padding-bottom: 80px; }
+.privacy h2 { font-size: calc(20px * var(--text-scale)); margin: 28px 0 8px; }
+.privacy li { margin-bottom: 6px; }

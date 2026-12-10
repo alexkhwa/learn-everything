@@ -1,3 +1,4 @@
+import { startTelemetry } from "./telemetry.js";
 // World Today: live headlines gathered on this device from the news feeds
 // (news.js), with the outlets' own summaries and "Read more" links. If the news
 // can't be reached and nothing is saved yet, the built-in example briefing is shown.
@@ -14,6 +15,7 @@ let matchers = [];
 let links = new Map();
 
 mountNav("world-today");
+startTelemetry("world-today"); // anonymous usage, only with permission (telemetry.js)
 const app = document.getElementById("app");
 
 const ago = (t) => {

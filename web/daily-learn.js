@@ -8,6 +8,14 @@ import { revealOnScroll } from "./reveal.js";
 import { useSavedPictures, openedRead, finishedRead } from "./offline.js";
 import { shareSection, wireShare } from "./share.js";
 import { addCards } from "./review.js";
+import { startTelemetry, track } from "./telemetry.js";
+
+startTelemetry("daily-learn");
+// Reading time: seconds the read was on screen (telemetry.js, only with permission).
+let readSeconds = 0, readSince = document.hidden ? null : Date.now();
+document.addEventListener("visibilitychange", () => { if (document.hidden && readSince) { readSeconds += (Date.now() - readSince) / 1000; readSince = null; } else if (!document.hidden) readSince = Date.now(); });
+const secondsSoFar = () => Math.round(readSeconds + (readSince ? (Date.now() - readSince) / 1000 : 0));
+let finishTracked = false;
 
 carryDate();
 
@@ -428,6 +436,12 @@ function show(direction) {
     wireRating();
     wireResultCard();
     addCards(doc); // its questions come back in the daily review (review.js)
+    if (!finishTracked) {
+      finishTracked = true;
+      const quiz = doc.pages.find((p) => p.type === "quiz");
+      const qs = quiz ? quizScore(quiz) : null;
+      track("read_finished", { topic: doc.topic.id, seconds: secondsSoFar(), ...(qs?.complete ? { quizScore: qs.score, quizTotal: qs.total } : {}), new: !!readResult?.isNew });
+    }
     stage.querySelector("#review").addEventListener("click", () => {
       finished = false;
       go(0);
@@ -507,6 +521,7 @@ try {
   ({ doc, base } = await loadContent("daily-learn"));
   await useSavedPictures(doc, base); // pictures saved for offline, where there are any
   openedRead(doc.topic.id);
+  track("read_started", { topic: doc.topic.id, area: doc.topic.area });
   const library = await loadLibrary();
   areaNames = Object.fromEntries(Object.entries(library.areas).map(([id, a]) => [id, a.name]));
   published = new Set(library.entries.filter((e) => e.topicId !== doc.topic.id).map((e) => e.topicId));
@@ -521,4 +536,7 @@ try {
 
 // Leaving a finished read any other way (the close button, the back key, quitting)
 // also counts as closing it.
-window.addEventListener("pagehide", () => { if (doc && state.completed) finishedRead(doc.topic.id); });
+window.addEventListener("pagehide", () => {
+  if (doc && state.completed) finishedRead(doc.topic.id);
+  if (doc && !finishTracked) track("read_left", { topic: doc.topic.id, seconds: secondsSoFar(), page: state.current + 1, pages: doc.pages.length });
+});

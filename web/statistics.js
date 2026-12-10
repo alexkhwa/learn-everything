@@ -1,3 +1,4 @@
+import { startTelemetry } from "./telemetry.js";
 // Statistics: a ranking of the topic tags by score, where the score is the number
 // of thumbs up minus the number of thumbs down. Positive scores are green,
 // negative red. Built from the ratings on this device (ratings.js).
@@ -7,6 +8,7 @@ import { currentProfile, prettyTag } from "./ratings.js";
 import { pageReady } from "./splash.js";
 
 mountNav("statistics");
+startTelemetry("statistics"); // anonymous usage, only with permission (telemetry.js)
 const body = document.getElementById("stats-body");
 
 /** [{ rank, tag, score }], highest score first. Tags with equal scores share a rank (1, 2, 2, 4). */

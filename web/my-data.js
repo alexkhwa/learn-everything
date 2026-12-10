@@ -19,6 +19,7 @@ export async function clearMyData() {
   } catch {}
   await clearRatings().catch(() => {});        // liked topics and interests (a file in the app's data folder)
   await removeStore("quiz-results.json");      // quiz scores
+  (await import("./telemetry.js")).resetTelemetry(); // a new anonymous install id; the queue and log emptied
   window.dispatchEvent(new CustomEvent("le:profilechange"));
 }
 

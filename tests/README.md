@@ -21,6 +21,9 @@ node tests/offline.cjs            # reads saved for offline: topped up, open off
 node tests/daily-rotation.cjs      # a new daily read every day, the same for every reader: old one-day live edition, built-in schedule, after the schedule runs out
 node tests/daily-countdown.cjs     # the daily read changes at 00:05 Paris time in any time zone; the card's countdown and live switch; summer time
 node tests/feel.cjs                # trackpad feel: no sideways movement or bounce, opacity fade-in, rating box spacing, Card tilt setting (also BROWSER=webkit)
+node tests/headlines.cjs           # Behind the headline: strong matches link World Today stories to lessons, weak ones don't, each lesson once
+node tests/review.cjs              # Remember?: two questions a day from finished reads; right ones come back later, missed ones the next day
+node tests/telemetry.cjs           # anonymous usage: asked once, nothing without a yes, the events sent, Settings shows and stops it, privacy page
 node tests/ai-summaries.cjs       # optional: downloads the ~290 MB model; on-device World Today summaries, labelled, cached
 ```
 

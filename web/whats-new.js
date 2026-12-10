@@ -1,8 +1,10 @@
+import { startTelemetry } from "./telemetry.js";
 // "What's new": the running record of versions, from changelog.json.
 import { mountNav, esc, formatDate, getAppInfo, showAppVersion, showError } from "./common.js";
 import { pageReady } from "./splash.js";
 
 mountNav(null);
+startTelemetry("whats-new"); // anonymous usage, only with permission (telemetry.js)
 showAppVersion();
 const list = document.getElementById("changelog");
 

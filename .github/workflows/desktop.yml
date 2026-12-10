@@ -176,7 +176,7 @@ jobs:
         run: |
           mapfile -d '' files < <(find artifacts -type f \( -name '*.exe' -o -name '*.dmg' \) -print0)
           printf 'Publishing: %s\n' "${files[@]}"
-          notes="Windows: download the file ending Windows-…-Setup.exe and run it (or Windows-…-Portable.exe to run without installing). Mac: download the file starting Learn-Everything-Mac, open it and drag Learn Everything into Applications. The app is not code-signed yet, so on first launch Windows SmartScreen says More info > Run anyway, and on a Mac you right-click the app, choose Open, then Open again."
+          notes="Windows: download the file ending Windows-…-Setup.exe and run it (or Windows-…-Portable.exe to run without installing). Mac: download the file starting Learn-Everything-Mac, open it and drag Learn Everything into Applications. The app is not code-signed yet, so on first launch Windows SmartScreen says More info > Run anyway, and on a Mac you right-click the app, choose Open, then Open again. To skip that on a Mac (also for every update), install from Terminal instead: curl -fsSL https://raw.githubusercontent.com/alexkhwa/learn-everything/claude/friendly-fermi-e5nsnq/tools/install-mac.sh | bash"
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             gh release create "$GITHUB_REF_NAME" "${files[@]}" --title "Learn Everything $GITHUB_REF_NAME" --notes "$notes"
           else

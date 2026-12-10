@@ -8,6 +8,15 @@ A daily app with two parts: a short briefing on world events, and a guided lesso
 - Later: iPhone (iOS) and Samsung / Android, from the same codebase
 - Goal: one shared codebase across all platforms where possible
 
+### Installing on a Mac without the "can't be opened" prompt
+The app isn't notarised by Apple (that needs a paid Apple Developer account), so a copy downloaded in a browser is quarantined and macOS asks before opening it, for every new build. Installing from Terminal avoids that: files curl downloads aren't quarantined, and the app is signed ad hoc, which is all Apple Silicon needs. One command installs or updates to the newest build:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/alexkhwa/learn-everything/claude/friendly-fermi-e5nsnq/tools/install-mac.sh | bash
+```
+
+(`tools/install-mac.sh`: finds the newest Mac build on the `latest` release, copies the app into /Applications, replacing the old one, and opens it.) The prompt-free route for everyone else is notarisation: an Apple Developer account ($99 a year) and signing in CI.
+
 ## Tab 1: World Today
 Live headlines from around the world, gathered by the app itself when it opens (if the saved copy is over 4 hours old), every 4 hours while it stays open, and when you press Refresh. No server and no AI: everything happens on the device, on every platform the app runs on (Mac, Windows, and later iPhone and Android).
 
@@ -47,6 +56,14 @@ Each day the app picks one topic and teaches it as a short sequence of pages.
 - [`pipeline/DAILY_LEARN.md`](pipeline/DAILY_LEARN.md): the instructions for the daily lesson-writing task
 - [`docs/bug-log.md`](docs/bug-log.md): a record of larger bugs, their causes, fixes and the tests that now guard against them (not used by the app)
 - [`docs/stress-test-2026-12-01.md`](docs/stress-test-2026-12-01.md): stress test results and the fixes they led to
+
+## Sharing, review and Behind the headline
+- **Result card** (`web/share.js`): the end of a read offers a card to share: the story, quiz squares (🟩 right, ⬜ wrong) and the streak, as text or as a picture drawn on the device (Share where the system has a share sheet, Copy text, Copy picture). The text ends with where to get the app (`SHARE_URL`).
+- **Behind the headline** (`web/headlines.js`): a World Today story links to a lesson that explains its background. A lesson's `newsHooks` (a few specific words, set when it's written) match on one hit; otherwise the catalogue keywords need two hits, ignoring common news words. Each lesson is linked from one story at most.
+- **Remember?** (`web/review.js`): a finished read's quiz and check questions become review cards; the home page asks two a day from different reads, chosen once a day. Right: the card comes back after 1, 2, 4, 8, 16, 32, then 64 days; wrong: the next day (and first in line). Kept on the device; Clear my Data removes it.
+
+## Privacy and usage data
+Everything about the reader stays on the device. If they agree (asked once on the home page; Settings › Privacy changes it and shows the recent events), the app sends anonymous usage events: app opened, page views and time on page, reads started, finished (time and quiz score) or left, shares, review answers and Behind the headline taps, with the app version, kind of computer, language, a launch id and a random install id. Nothing personal. Sent to Aptabase (EU, privacy-first analytics) once `TELEMETRY.appKey` in `web/telemetry.js` is set; until then nothing leaves the device. The policy is `web/privacy.html` (in the app) and `PRIVACY.md`.
 
 ## Settings
 A Settings window (sidebar, phone tab bar, or the gear in a lesson) offers:
