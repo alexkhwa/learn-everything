@@ -1,11 +1,13 @@
 import { loadContent, esc, inline, renderBlocks, renderSourceItem, creditLine, sampleBanner, showError, carryDate } from "./common.js";
 import { getRating, rateTopic } from "./ratings.js";
-import { loadLibrary } from "./sources.js";
+import { loadLibrary, upcomingDailyTopics } from "./sources.js";
 import { saveQuizResult } from "./results.js";
 import { recordRead } from "./profile.js";
 import { progressKey, loadProgress, saveProgress } from "./progress.js";
 import { revealOnScroll } from "./reveal.js";
 import { useSavedPictures, openedRead, finishedRead } from "./offline.js";
+import { shareSection, wireShare } from "./share.js";
+import { addCards } from "./review.js";
 
 carryDate();
 
@@ -279,6 +281,7 @@ function renderDone() {
         </div>
         <p class="rate-note" id="rate-note">Your answer helps build your interests profile.</p>
       </div>
+      ${shareSection()}
       <button class="btn-secondary" id="review">Read it again</button>
     </div>`;
 }
@@ -307,6 +310,24 @@ async function wireRating() {
       console.error(err);
     }
   });
+}
+
+// ---------- Result card to share (share.js) ----------
+
+async function wireResultCard() {
+  const quiz = doc.pages.find((p) => p.type === "quiz");
+  const answers = quiz ? answersFor(quiz) : [];
+  const qs = quiz ? questionsOf(quiz) : [];
+  const today = (await upcomingDailyTopics(1).catch(() => []))[0];
+  const isDaily = today?.topicId === doc.topic.id;
+  wireShare(stage.querySelector("#share"), {
+    title: doc.topic.title, area: doc.topic.area,
+    date: isDaily ? today.date : null, isDaily,
+    quiz: answers.every((a) => a != null) && qs.length ? qs.map((q, i) => answers[i] === q.answerIndex) : null,
+    streak: readResult?.streak ?? 0,
+  }, (method) => window.dispatchEvent(new CustomEvent("le:shared", { detail: { topicId: doc.topic.id, method } })));
+  const q = stage.querySelector(".share-q");
+  if (q && !isDaily) q.textContent = "Share this read";
 }
 
 // ---------- Progress bar ----------
@@ -405,6 +426,8 @@ function show(direction) {
 
   if (finished) {
     wireRating();
+    wireResultCard();
+    addCards(doc); // its questions come back in the daily review (review.js)
     stage.querySelector("#review").addEventListener("click", () => {
       finished = false;
       go(0);

@@ -1514,3 +1514,30 @@ html[data-tilt="off"] .home-card, html[data-tilt="off"] .bite { transform: none;
 html, body { overscroll-behavior-x: none; }
 html { overflow-x: clip; }
 body { overflow-x: clip; }
+
+/* ---------- Result card to share (share.js) ---------- */
+.share { margin: 0 auto 18px; padding: 22px 20px 18px; max-width: 440px; border-radius: 18px; background: var(--subtle); text-align: center; }
+.done .share-q { margin: 0 auto 14px; font-weight: 700; color: var(--ink); }
+.share-preview { display: block; width: 100%; max-width: 280px; margin: 0 auto 14px; border-radius: 14px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12); }
+.share-text { margin: 0 auto 14px; padding: 12px 14px; max-width: 320px; text-align: left; white-space: pre-wrap; word-break: break-word; font: 13.5px/1.55 var(--ui, system-ui, sans-serif); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink-2); }
+.share-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.done .share-note { margin: 12px auto 0; font-size: 13px; color: var(--ink-3); min-height: 18px; }
+
+/* ---------- Behind the headline (headlines.js) ---------- */
+.wt-behind { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 10px; padding: 7px 12px; border-radius: 10px; background: var(--subtle); color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.35; }
+.wt-behind:hover { background: color-mix(in srgb, var(--blue) 16%, var(--subtle)); }
+.wt-behind-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue-text); }
+.wt-behind-title { font-weight: 600; font-family: var(--reading); }
+
+/* ---------- Daily review: Remember? (review.js) ---------- */
+.review { margin: 34px 0 6px; }
+.rv-head h2 { font-family: var(--reading); font-size: calc(24px * var(--text-scale)); margin: 0; }
+.rv-sub { margin: 4px 0 14px; color: var(--ink-3); }
+.rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.rv-q { background: var(--surface); border: 2px solid var(--line); border-radius: 20px; padding: 18px 18px 20px; }
+.rv-from { margin: 0 0 8px; font-size: 12.5px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+.rv-from a { color: var(--blue-text); text-decoration: none; }
+.rv-from a:hover { text-decoration: underline; }
+.rv-q .qz-prompt { font-size: calc(19px * var(--text-scale)); margin-bottom: 14px; }
+.rv-q .qz-opt { padding: 11px 14px; font-size: calc(15.5px * var(--text-scale)); }
+.rv-q .qz-explain { font-size: calc(14.5px * var(--text-scale)); }

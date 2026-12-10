@@ -7,7 +7,7 @@ import { clearRatings } from "./ratings.js";
 import { removeStore } from "./store.js";
 import { SETTINGS_ICONS as ICON } from "./icons.js";
 
-const KEYS = ["le:profile", "le:ratings", "le:daily-picks"]; // streak, reads and name; liked topics; (le:daily-picks: left by 0.1.41, no longer used)
+const KEYS = ["le:profile", "le:ratings", "le:daily-picks", "le:review"]; // streak, reads and name; liked topics; (le:daily-picks: left by 0.1.41, no longer used)
 const PREFIXES = ["le:learn:"];              // where the reader got to in each article
 
 export async function clearMyData() {
@@ -38,6 +38,7 @@ export function openMyDataHelp() {
           <li><strong>Articles read</strong>, and where you were up to in each one</li>
           <li><strong>Liked topics</strong> and the interests built from your thumbs up and down</li>
           <li>Your quiz scores and your name in the profile</li>
+          <li>Your daily review questions and how well you remembered them</li>
         </ul>
         <p>It keeps your appearance settings (theme, text size, font, clock) and the articles already downloaded.</p>
         <p>All of this is stored on this device only. Nothing is ever sent to GitHub or anywhere else, so someone you share the app with starts from zero, and clearing it here cannot be undone.</p>

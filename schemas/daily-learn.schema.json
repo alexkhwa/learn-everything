@@ -94,6 +94,16 @@
       "description": "Raised each time a published lesson is corrected, so apps that saved an older copy download the new one. Starts at 1.",
       "type": "integer",
       "minimum": 1
+    },
+    "newsHooks": {
+      "description": "Behind the headline: a few words or short phrases that, in a news headline or summary, mean this lesson explains the background (for example \"earthquake\", \"opec\", \"oil embargo\"). Specific, lower case; not common words. The app links a World Today story to the lesson when one appears.",
+      "type": "array",
+      "maxItems": 12,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9 '\\-]{1,39}$"
+      }
     }
   },
   "$defs": {

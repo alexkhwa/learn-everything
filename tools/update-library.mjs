@@ -49,6 +49,7 @@ for (const dir of existsSync(lessonsDir) ? readdirSync(lessonsDir).sort() : []) 
   entries.push({
     topicId: t.id, title: lesson.topic.title, area: t.area, tags: t.tags, text: lesson.bite.text,
     lessonPath: `lessons/${dir}/lesson.json`, revision: lesson.revision ?? 1, lessonDate: scheduled ?? lesson.date,
+    ...(lesson.newsHooks?.length ? { newsHooks: lesson.newsHooks } : {}),
   });
 }
 entries.sort((a, b) => b.lessonDate.localeCompare(a.lessonDate) || a.topicId.localeCompare(b.topicId));

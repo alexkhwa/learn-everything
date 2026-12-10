@@ -5,7 +5,8 @@
 // them as soon as it is read.
 
 import { loadContent, formatShortDate, localISODate, selectedDate, mountNav, showAppVersion, ICONS } from "./common.js";
-import { contentStatus } from "./sources.js";
+import { contentStatus, loadLessonByTopic } from "./sources.js";
+import { mountReview, addCards, reviewedTopics } from "./review.js";
 import { getNews, savedNews, keepNewsFresh } from "./news.js";
 import { readDate, nextReadAt, formatWait } from "./daily-clock.js";
 import { startClock } from "./clock.js";
@@ -97,6 +98,19 @@ window.addEventListener("le:profilechange", drawStreak);
 
 drawWorldToday();
 drawDailyLearn();
+
+// Daily review: two questions from finished reads (review.js). Reads finished
+// before the review existed get their questions added once, a moment after start.
+const redrawReview = mountReview($("review"));
+setTimeout(async () => {
+  const have = reviewedTopics();
+  const missing = loadProfile().read.filter((id) => !have.has(id)).slice(0, 8);
+  let added = 0;
+  for (const id of missing) {
+    try { added += addCards((await loadLessonByTopic(id)).doc, { dueNow: true }); } catch {}
+  }
+  if (added) redrawReview();
+}, 1200);
 // Gather the news when the app opens (if the saved copy is old); the card redraws when it arrives.
 getNews().catch((err) => console.warn("Couldn't gather the news:", err.message));
 keepNewsFresh(() => getNews()); // and again every 4 hours while the app stays open

@@ -7,6 +7,11 @@ import { formatTime } from "./prefs.js";
 import { savedNews, refreshNews, sizedImage, SECTIONS, isStale, keepNewsFresh } from "./news.js";
 import { revealOnScroll } from "./reveal.js";
 import { pageReady } from "./splash.js";
+import { lessonMatchers, linkStories } from "./headlines.js";
+
+// Behind the headline (headlines.js): stories that a lesson explains link to it.
+let matchers = [];
+let links = new Map();
 
 mountNav("world-today");
 const app = document.getElementById("app");
@@ -54,12 +59,14 @@ function renderStory(s, big = false) {
       ${s.summary ? `<p class="wt-story-text">${esc(s.summary)}</p>` : ""}
       <p class="wt-story-meta">From ${esc(s.from.join(", "))}${s.time ? ` · ${esc(ago(s.time))}` : ""}</p>
       ${more}
+      ${links.has(s) ? `<a class="wt-behind" href="daily-learn.html?topic=${esc(links.get(s).topicId)}" data-behind="${esc(links.get(s).topicId)}"><span class="wt-behind-label">Behind the headline</span><span class="wt-behind-title">${esc(links.get(s).title)}</span><span aria-hidden="true">→</span></a>` : ""}
     </article>`;
 }
 
 function renderLive(doc, { refreshing = false, note = "" } = {}) {
   const y = window.scrollY;
   const sections = SECTIONS.filter((s) => doc.sections[s.id]?.length);
+  links = linkStories(doc.sections, SECTIONS.map((s) => s.id), matchers);
   const updated = new Date(doc.fetchedAt);
   const count = sections.reduce((n, s) => n + doc.sections[s.id].length, 0);
   document.getElementById("meta").textContent = `${count} stories`;
@@ -264,4 +271,11 @@ keepNewsFresh(async () => {
   } catch (err) {
     console.warn("Couldn't refresh the news:", err.message);
   }
+});
+
+// Lessons to link to: loaded once; the briefing is drawn again when they arrive.
+lessonMatchers().then((m) => { matchers = m; if (current && m.length) renderLive(current); }).catch((err) => console.warn("Couldn't load lessons for Behind the headline:", err.message));
+app.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-behind]");
+  if (a) window.dispatchEvent(new CustomEvent("le:behind", { detail: { topicId: a.dataset.behind } }));
 });

@@ -89,6 +89,14 @@
           "lessonDate": {
             "description": "The day the lesson was scheduled for.",
             "$ref": "common.schema.json#/$defs/date"
+          },
+          "newsHooks": {
+            "description": "Copied from the lesson: words that link a news story to it (Behind the headline).",
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "string"
+            }
           }
         }
       }
