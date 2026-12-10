@@ -54,7 +54,7 @@ function sessionId() {
 function systemProps() {
   const ua = navigator.userAgent;
   const osName = /Mac OS X|Macintosh/.test(ua) ? "macOS" : /Windows/.test(ua) ? "Windows" : /Android/.test(ua) ? "Android" : /iPhone|iPad/.test(ua) ? "iOS" : /Linux/.test(ua) ? "Linux" : "Other";
-  return { isDebug: !window.__TAURI__, osName, osVersion: "", locale: navigator.language || "", appVersion, sdkVersion: "learn-everything-web@1" };
+  return { isDebug: /^(localhost|127\.0\.0\.1)$/.test(location.hostname), osName, osVersion: "", locale: navigator.language || "", appVersion, sdkVersion: "learn-everything-web@1" };
 }
 
 /** Record an event (ignored unless the reader said yes). Props: short strings and numbers only. */
@@ -63,7 +63,7 @@ export function track(eventName, props = {}) {
   if (s.consent !== true) return;
   const clean = {};
   for (const [k, v] of Object.entries(props)) if (typeof v === "number" || typeof v === "boolean" || (typeof v === "string" && v.length <= 80)) clean[k] = v;
-  const ev = { timestamp: new Date().toISOString(), sessionId: sessionId(), eventName, systemProps: systemProps(), props: { install: s.installId, ...clean } };
+  const ev = { timestamp: new Date().toISOString(), sessionId: sessionId(), eventName, systemProps: systemProps(), props: { install: s.installId, app: window.__TAURI__ ? "desktop" : "web", ...clean } };
   jsonSet(QUEUE, [...jsonGet(QUEUE, []), ev].slice(-MAX_QUEUE));
   jsonSet(LOG, [...jsonGet(LOG, []), { at: ev.timestamp, event: eventName, props: ev.props }].slice(-MAX_LOG));
   scheduleFlush();
